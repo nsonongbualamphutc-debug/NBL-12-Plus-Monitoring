@@ -357,6 +357,104 @@ kbd{font:500 12px var(--f-n);padding:1px 6px;border:1px solid var(--line2);borde
 @media print{.hdr,.bnav,.filters,.savebar,.btn,footer.ft{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}main{padding:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+/* =================== v1.1 — ธีมสว่างแบบเด่นชัด (Lotus Plum) =================== */
+:root{--plum:#2A0A1C;--plum2:#5C1338;--plum3:#8E1D4E;--grad:linear-gradient(120deg,#C2185B,#8E1D4E 55%,#5C1338);--grad-gold:linear-gradient(120deg,#E8B45A,#C08A2E);
+  --khit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 0L44 22L22 44L0 22Z' fill='none' stroke='%23fff' stroke-opacity='.09'/%3E%3Cpath d='M22 13L31 22L22 31L13 22Z' fill='%23fff' fill-opacity='.06'/%3E%3Ccircle cx='22' cy='22' r='2' fill='%23fff' fill-opacity='.12'/%3E%3C/svg%3E");
+  --khit-soft:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 0L44 22L22 44L0 22Z' fill='none' stroke='%23A3204F' stroke-opacity='.06'/%3E%3Cpath d='M22 15L29 22L22 29L15 22Z' fill='%23A3204F' fill-opacity='.035'/%3E%3C/svg%3E")}
+[data-theme=light]{--bg:#F5EEF3;--bg2:#F7EDF2;--line:#ECDDE6;--line2:#DCC3D1;--ink:#1F0E18;--ink2:#563D4B;--pri:#A3184F;--pri2:#C2185B;--pri-soft:#FCE4EE;
+  --sh:0 1px 0 rgba(255,255,255,.9) inset,0 2px 4px rgba(90,20,55,.04),0 12px 32px -14px rgba(120,20,70,.22);--sh2:0 30px 70px -24px rgba(90,15,50,.45)}
+[data-theme=light] body{background-color:#F5EEF3;background-image:radial-gradient(900px 520px at 100% -10%,rgba(194,24,91,.16),transparent 60%),radial-gradient(800px 480px at -10% 30%,rgba(232,180,90,.16),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(142,29,78,.10),transparent 60%),var(--khit-soft)}
+
+/* header: แถบม่วงเข้มพรีเมียม */
+[data-theme=light] .hdr{background:linear-gradient(95deg,rgba(42,10,28,.96),rgba(92,19,56,.95) 55%,rgba(142,29,78,.94));border-bottom:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px -18px rgba(42,10,28,.8)}
+[data-theme=light] .hdr .brand,[data-theme=light] .hdr .brand b{color:#fff}
+[data-theme=light] .hdr .brand small{color:rgba(255,255,255,.62)}
+[data-theme=light] .hdr .brand .mk{background:linear-gradient(140deg,#FFD9E6,#fff);color:#8E1D4E;box-shadow:0 6px 18px -6px rgba(255,140,180,.7)}
+[data-theme=light] .nav a{color:rgba(255,255,255,.78)}
+[data-theme=light] .nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+[data-theme=light] .nav a.on{background:#fff;color:#8E1D4E;box-shadow:0 6px 16px -8px rgba(0,0,0,.5)}
+[data-theme=light] .hdr .ib{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+[data-theme=light] .hdr .ib:hover{background:rgba(255,255,255,.18)}
+[data-theme=light] .hdr .pill{background:rgba(255,255,255,.12);color:#fff}
+[data-theme=light] .hdr .pill .dot{background:#7CF0B0;box-shadow:0 0 0 3px rgba(124,240,176,.25)}
+[data-theme=light] .hdr .pill.info .dot{background:#9CC8FF;box-shadow:0 0 0 3px rgba(156,200,255,.25)}
+[data-theme=light] .hdr .user{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+
+/* หัวเรื่องหน้า: แบนเนอร์ไล่สี + ลายขิด */
+[data-theme=light] .ph{position:relative;overflow:hidden;isolation:isolate;padding:26px 28px;border-radius:22px;color:#fff;margin:4px 0 20px;
+  background:var(--khit),radial-gradient(500px 220px at 92% 0,rgba(232,180,90,.45),transparent 70%),linear-gradient(115deg,#3A0C26,#7A1842 50%,#B3245C);box-shadow:var(--sh2)}
+[data-theme=light] .ph:after{content:"";position:absolute;right:-60px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);z-index:-1}
+[data-theme=light] .ph h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+[data-theme=light] .ph p{color:rgba(255,255,255,.84)}
+[data-theme=light] .ph p b{color:#FFE2A8}
+[data-theme=light] .ph .crumb,[data-theme=light] .ph .crumb a{color:rgba(255,255,255,.65)}
+[data-theme=light] .ph .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+[data-theme=light] .ph .btn:hover{background:rgba(255,255,255,.22)}
+[data-theme=light] .ph .btn.p{background:#fff;color:#8E1D4E;border-color:#fff}
+[data-theme=light] .ph .pill{background:rgba(255,255,255,.16);color:#fff}
+[data-theme=light] .ph a{color:#FFD3E2}
+
+/* การ์ด */
+[data-theme=light] .card{border:1px solid rgba(255,255,255,.7);background:linear-gradient(180deg,#fff,#FFFBFD)}
+.card>h3 svg,.ch h3 svg{width:30px;height:30px;padding:6px;border-radius:9px;background:var(--grad);color:#fff;stroke-width:2;flex:none}
+[data-theme=dark] .card>h3 svg,[data-theme=dark] .ch h3 svg{background:var(--pri-soft);color:var(--pri)}
+.sec-t h2{position:relative;padding-left:14px}
+.sec-t h2:before{content:"";position:absolute;left:0;top:.15em;bottom:.15em;width:5px;border-radius:4px;background:linear-gradient(var(--pri2),var(--gold))}
+
+/* KPI: แถบสีด้านบน ไอคอนทึบ ตัวเลขไล่สี */
+.kpi{padding-top:22px}
+.kpi:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--kc,var(--grad))}
+.kpi:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab,var(--kc2,var(--pri)) 14%,transparent),transparent 70%)}
+.kpi .k .ic{background:var(--kc,var(--grad))!important;color:#fff!important;box-shadow:0 8px 18px -8px var(--kc2,var(--pri))}
+[data-theme=light] .kpi .v{background:linear-gradient(100deg,#1F0E18,var(--kc2,#8E1D4E));-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme=light] .kpi .v small{-webkit-text-fill-color:var(--mute)}
+
+/* แถบตัวกรอง */
+[data-theme=light] .filters{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);border-left:4px solid var(--pri2)}
+[data-theme=light] .seg{background:#F3E4EC}
+[data-theme=light] .seg button.on{background:var(--grad);color:#fff;box-shadow:0 6px 14px -8px var(--pri)}
+
+/* ปุ่มหลัก */
+.btn.p{background:var(--grad);border-color:transparent;box-shadow:0 8px 20px -10px var(--pri)}
+.btn.p:hover{filter:brightness(1.08);background:var(--grad);color:#fff}
+[data-theme=dark] .btn.p{background:var(--pri);box-shadow:none}
+
+/* ตาราง */
+[data-theme=light] .t th{background:linear-gradient(180deg,#FBEFF5,#F5E3EC);color:#6E1A40}
+[data-theme=light] .t tfoot td{background:linear-gradient(90deg,#FBEFF5,#FDF4E6);color:#5C1338}
+[data-theme=light] .gridin th{background:linear-gradient(180deg,#FBEFF5,#F5E3EC);color:#6E1A40}
+
+/* หน้าแรก */
+[data-theme=light] .door{background:linear-gradient(180deg,#fff,#FFF8FB);border:1px solid rgba(255,255,255,.9)}
+.door:before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--dc,var(--grad))}
+.door:after{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,color-mix(in oklab,var(--dcc,var(--pri)) 16%,transparent),transparent 70%);pointer-events:none}
+.door .ic{box-shadow:0 12px 24px -10px var(--dcc,var(--pri));width:58px;height:58px;border-radius:17px}
+[data-theme=light] .pcard{background:linear-gradient(180deg,#fff 40%,color-mix(in oklab,var(--pc) 12%,#fff));border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh)}
+[data-theme=light] .pcard:hover{box-shadow:0 18px 36px -18px var(--pc)}
+.pcard:after{content:"";position:absolute;left:22%;right:22%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--pc)}
+[data-theme=light] .step{background:linear-gradient(180deg,#fff,#FFF8FB);box-shadow:var(--sh);border-color:rgba(255,255,255,.9)}
+.step:before{background:var(--grad)!important;box-shadow:0 8px 16px -8px var(--pri)}
+.hero .stats>div{padding-left:14px;border-left:2px solid rgba(255,215,160,.6)}
+
+/* หน้าสินค้า / พื้นที่กรอก */
+[data-theme=light] .phero{background:var(--khit-soft),radial-gradient(420px 220px at 100% 0,color-mix(in oklab,var(--pc) 22%,transparent),transparent 70%),linear-gradient(110deg,color-mix(in oklab,var(--pc) 18%,#fff),#fff 65%);border:1px solid rgba(255,255,255,.9);box-shadow:var(--sh)}
+[data-theme=light] .phero:before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--pc)}
+[data-theme=light] .side .pbox,[data-theme=light] .tabs,[data-theme=light] .pk,[data-theme=light] .ent,[data-theme=light] .lc,[data-theme=light] .ck,[data-theme=light] .formsec{box-shadow:var(--sh);border-color:rgba(236,221,230,.9)}
+[data-theme=light] .tabs a.on{background:var(--grad);color:#fff;box-shadow:0 8px 18px -10px var(--pri)}
+[data-theme=light] .tabs a.on .cnt{background:rgba(255,255,255,.22);color:#fff}
+[data-theme=light] .lc{background:linear-gradient(180deg,#fff,color-mix(in oklab,var(--pc,var(--pri)) 6%,#fff))}
+[data-theme=light] .insight li{background:linear-gradient(90deg,#FCEFF5,#FFF7EC)}
+[data-theme=light] .insight li .ic{background:var(--grad);color:#fff}
+[data-theme=light] .savebar{background:linear-gradient(95deg,#2A0A1C,#5C1338);color:#fff}
+[data-theme=light] .savebar .btn.g{color:#fff}
+[data-theme=light] .banner.demo{background:linear-gradient(90deg,#EAF2FD,#F6EEFB);border-color:#CFE0F6}
+[data-theme=light] footer.ft{background:linear-gradient(95deg,#2A0A1C,#5C1338);color:rgba(255,255,255,.7);border:0;margin-top:40px}
+[data-theme=light] footer.ft b{color:#fff}
+[data-theme=light] .bnav{background:rgba(42,10,28,.94)}
+[data-theme=light] .bnav a{color:rgba(255,255,255,.65)}[data-theme=light] .bnav a.on{color:#FFC2D8}
+@media (max-width:760px){[data-theme=light] .ph{padding:20px 18px;border-radius:18px}}
+@media print{.ph{color:#000!important;background:none!important;box-shadow:none!important}.ph h1,.ph p{color:#000!important}}
+
 </style>
 </head>
 <body>
@@ -371,7 +469,7 @@ kbd{font:500 12px var(--f-n);padding:1px 6px;border:1px solid var(--line2);borde
    GAS_URL : URL เว็บแอป Apps Script (ลงท้าย /exec) — เว้นว่าง = โหมดสาธิต (เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น)
    ======================================================== */
 const CONFIG = {
-  GAS_URL: '',
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbzIvDT1_SJUGRCviMZ0gvdRc4PlH2ud_c0RGZVMHoCTq4KfEaNDgjh0ZKr5l9cDhdxyag/exec',
   SITE: 'ระบบข้อมูลสินค้าอัตลักษณ์ 12Plus+',
   PROVINCE: 'จังหวัดหนองบัวลำภู',
   OWNER: 'สำนักงานสถิติจังหวัดหนองบัวลำภู',
@@ -972,7 +1070,7 @@ function viewHome(m) {
     <div class="step"><b>ตรวจสถานะแล้วกดบันทึก</b><p>ระบบเตือนค่าผิดปกติ แสดงความครบถ้วน และอัปเดตแดชบอร์ดทันทีหลังบันทึก</p></div>
   </div>`;
 }
-const door = (n, i, bg, t, d, li, href, go) => `<a class="door" href="${href}"><span class="n">${n}</span><span class="ic" style="background:${bg}">${ic(i)}</span><h3>${t}</h3><p>${d}</p><ul>${li.map(x => `<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul><span class="go">${go} ${ic('arrow')}</span></a>`;
+const door = (n, i, bg, t, d, li, href, go) => `<a class="door" href="${href}" style="--dc:${bg};--dcc:${(bg.match(/#[0-9A-Fa-f]{6}/) || ['#A3204F'])[0]}"><span class="n">${n}</span><span class="ic" style="background:${bg}">${ic(i)}</span><h3>${t}</h3><p>${d}</p><ul>${li.map(x => `<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul><span class="go">${go} ${ic('arrow')}</span></a>`;
 
 /* ====================== DASHBOARD: shared ====================== */
 function dashQ(q) {
@@ -1006,7 +1104,7 @@ function bindFilters(m) {
   const r = $('#reload', m); if (r) r.onclick = async () => { r.disabled = true; await loadData(true); render(); toast('โหลดข้อมูลล่าสุดแล้ว'); };
 }
 const delta = (cur, prev, lbl) => { if (!prev) return `<span class="d">ไม่มีข้อมูล${lbl}ให้เปรียบเทียบ</span>`; const c = (cur - prev) / prev * 100; return `<span class="d"><b class="${c >= 0 ? 'up' : 'down'}">${c >= 0 ? '▲' : '▼'} ${fmt(Math.abs(c), 1)}%</b> เทียบ${lbl}</span>`; };
-const kpi = (icon, k, v, unit, d, c) => `<div class="card kpi"><div class="k"><span class="ic" ${c ? `style="background:${alpha(c, .14)};color:${c}"` : ''}>${ic(icon)}</span>${k}</div><div class="v">${v}${unit ? `<small>${unit}</small>` : ''}</div>${d || ''}</div>`;
+const kpi = (icon, k, v, unit, d, c) => `<div class="card kpi" ${c ? `style="--kc:linear-gradient(120deg,${c},${alpha(c, .7)});--kc2:${c}"` : ''}><div class="k"><span class="ic">${ic(icon)}</span>${k}</div><div class="v">${v}${unit ? `<small>${unit}</small>` : ''}</div>${d || ''}</div>`;
 function mixOf(R) { // สัดส่วนช่องทาง ถ่วงด้วยรายได้
   const out = CHANNEL_MIX.map(([k, l]) => ({l, v: 0})); let base = 0;
   R.forEach(r => { const t = sum(CHANNEL_MIX.map(([k]) => r[k])); if (!t || !has(r.revenue)) return; base += N(r.revenue); CHANNEL_MIX.forEach(([k], i) => out[i].v += N(r.revenue) * (N(r[k]) || 0) / t); });
