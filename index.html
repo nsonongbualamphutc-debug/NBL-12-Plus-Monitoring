@@ -1,0 +1,1778 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ข้อมูล 12Plus+ หนองบัวลำภู</title>
+<meta name="description" content="ระบบกรอกข้อมูล แดชบอร์ดแสดงผล และแดชบอร์ดสถานะข้อมูล สินค้าอัตลักษณ์ 12Plus+ จังหวัดหนองบัวลำภู">
+<meta name="theme-color" content="#A3204F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:title" content="ข้อมูล 12Plus+ หนองบัวลำภู"><meta property="og:description" content="กรอกครั้งเดียว เห็นผลทันที — ระบบข้อมูลสินค้าอัตลักษณ์ 14 รายการ"><meta property="og:image" content="img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Sarabun:wght@400;500;600&display=swap">
+<script>try{var t=JSON.parse(localStorage.getItem('nbl12x-theme'));if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+:root{
+  --bg:#FBF5F8;--bg2:#F4E8EE;--card:#FFFFFF;--ink:#24121C;--ink2:#5E4552;--mute:#8C7381;--line:#EBDCE4;--line2:#DCC6D2;
+  --pri:#A3204F;--pri2:#C83C6E;--pri-soft:#FBE5ED;--gold:#B7862C;--ok:#1E8A55;--ok-soft:#E1F4EA;--warn:#B8740B;--warn-soft:#FDF1DC;
+  --bad:#C0352B;--bad-soft:#FCE6E3;--info:#2A6FB0;--info-soft:#E3EEF9;--gray-soft:#F1ECEF;
+  --sh:0 1px 2px rgba(60,20,40,.05),0 6px 22px -10px rgba(90,25,55,.18);--sh2:0 18px 50px -18px rgba(70,15,40,.35);
+  --r:16px;--r2:11px;--hdr:64px;
+  --f-h:'Kanit',system-ui,sans-serif;--f-b:'Sarabun','Kanit',system-ui,sans-serif;--f-n:'IBM Plex Sans Thai','Kanit',system-ui,sans-serif;
+  color-scheme:light;
+}
+[data-theme=dark]{
+  --bg:#120A0F;--bg2:#1B1017;--card:#1E131A;--ink:#F7E9F0;--ink2:#D2B8C5;--mute:#9E8492;--line:#33222C;--line2:#47303D;
+  --pri:#F06A9A;--pri2:#FF8DB4;--pri-soft:#3A1726;--gold:#E2B45A;--ok:#4CCB8A;--ok-soft:#12301F;--warn:#F0B048;--warn-soft:#3A2A10;
+  --bad:#FF7A6E;--bad-soft:#3D1714;--info:#6FB0F0;--info-soft:#14283C;--gray-soft:#2A1E25;
+  --sh:0 1px 2px rgba(0,0,0,.3),0 8px 26px -12px rgba(0,0,0,.6);--sh2:0 20px 60px -20px rgba(0,0,0,.8);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 var(--f-b);min-height:100vh;
+  background-image:radial-gradient(1200px 500px at 85% -120px,color-mix(in oklab,var(--pri) 9%,transparent),transparent 70%),radial-gradient(900px 420px at -10% 0,color-mix(in oklab,var(--gold) 7%,transparent),transparent 70%);background-attachment:fixed}
+h1,h2,h3,h4{font-family:var(--f-h);font-weight:600;line-height:1.25;margin:0;letter-spacing:-.005em}
+a{color:var(--pri);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+.num,.tnum{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+svg.i{width:1.1em;height:1.1em;flex:none;vertical-align:-.17em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:40;height:var(--hdr);display:flex;align-items:center;gap:18px;padding:0 max(18px,calc((100vw - 1320px)/2));
+  background:color-mix(in oklab,var(--card) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);min-width:0}.brand:hover{text-decoration:none}
+.brand .mk{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,var(--pri2),var(--pri) 60%,#6E1236);color:#fff;box-shadow:0 6px 16px -6px var(--pri)}
+.brand .mk svg{width:24px;height:24px}
+.brand b{display:block;font:600 15.5px/1.15 var(--f-h);white-space:nowrap}
+.brand small{display:block;font:400 12px/1.2 var(--f-b);color:var(--mute);white-space:nowrap}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{display:flex;align-items:center;gap:7px;padding:8px 13px;border-radius:10px;color:var(--ink2);font:500 14.5px var(--f-h);white-space:nowrap}
+.nav a:hover{background:var(--bg2);text-decoration:none;color:var(--ink)}
+.nav a.on{background:var(--pri-soft);color:var(--pri)}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font:500 12.5px var(--f-h);background:var(--gray-soft);color:var(--ink2);white-space:nowrap}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}.pill.warn{background:var(--warn-soft);color:var(--warn)}.pill.bad{background:var(--bad-soft);color:var(--bad)}.pill.info{background:var(--info-soft);color:var(--info)}.pill.pri{background:var(--pri-soft);color:var(--pri)}
+.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink2)}
+.ib:hover{border-color:var(--line2);color:var(--ink)}
+.user{display:flex;align-items:center;gap:8px;padding:4px 6px 4px 4px;border:1px solid var(--line);border-radius:99px;background:var(--card);cursor:pointer;font:500 13px var(--f-h)}
+.user span{white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.user img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--bg2)}
+.bnav{display:none}
+
+/* ---------- layout ---------- */
+main{max-width:1320px;margin:0 auto;padding:26px 18px 90px}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:6px 0 20px}
+.ph h1{font-size:clamp(24px,2.6vw,32px)}
+.ph p{margin:6px 0 0;color:var(--ink2);max-width:760px}
+.crumb{font:500 13px var(--f-h);color:var(--mute);margin-bottom:6px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.crumb a{color:var(--mute)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.span2{grid-column:span 2}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:20px;min-width:0}
+.card>h3,.ch{font-size:17px;display:flex;align-items:center;gap:8px}
+.ch{justify-content:space-between;margin-bottom:4px;flex-wrap:wrap}
+.ch h3{font-size:17px}
+.sub{color:var(--mute);font-size:13.5px;margin:2px 0 14px}
+.muted{color:var(--mute)}.small{font-size:13px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+hr.s{border:0;border-top:1px solid var(--line);margin:16px 0}
+
+/* ---------- buttons & inputs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--card);
+  color:var(--ink);font:500 14.5px var(--f-h);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .05s}
+.btn:hover{border-color:var(--pri);color:var(--pri);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.p:hover{background:var(--pri2);border-color:var(--pri2);color:#fff}
+[data-theme=dark] .btn.p{color:#2A0614}
+.btn.g{border-color:transparent;background:transparent;color:var(--ink2)}.btn.g:hover{background:var(--bg2);color:var(--ink)}
+.btn.d{color:var(--bad)}.btn.d:hover{border-color:var(--bad);background:var(--bad-soft)}
+.btn.sm{height:32px;padding:0 11px;font-size:13.5px;border-radius:8px}
+.btn.lg{height:48px;padding:0 22px;font-size:16px;border-radius:12px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.seg{display:inline-flex;padding:3px;border-radius:11px;background:var(--bg2);border:1px solid var(--line);gap:2px}
+.seg button{border:0;background:transparent;padding:6px 13px;border-radius:8px;font:500 14px var(--f-h);color:var(--ink2);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--card);color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.in,select.in,textarea.in{width:100%;height:42px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--card);outline:none;transition:border-color .15s,box-shadow .15s}
+textarea.in{height:auto;min-height:84px;padding:10px 12px;resize:vertical;line-height:1.55}
+select.in{padding-right:34px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238C7381' stroke-width='1.8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.in:focus{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in oklab,var(--pri) 18%,transparent)}
+.in.sm{height:34px;font-size:14px;border-radius:8px}
+.lbl{display:block;font:500 13.5px var(--f-h);color:var(--ink2);margin-bottom:6px}
+.lbl .req{color:var(--bad)}
+.hint{font-size:12.5px;color:var(--mute);margin-top:4px}
+.fld{min-width:0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh);margin-bottom:18px}
+.filters .fld{min-width:140px}
+.filters .lbl{font-size:12px;margin-bottom:4px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:99px;border:1px solid var(--line2);background:var(--card);font:500 13px var(--f-h);color:var(--ink2);cursor:pointer;user-select:none}
+.chip.on{background:var(--pri-soft);border-color:var(--pri);color:var(--pri)}
+.chip.static{cursor:default}
+.tag{display:inline-flex;align-items:center;padding:1px 8px;border-radius:6px;font:500 12px var(--f-h);background:var(--bg2);color:var(--ink2);white-space:nowrap}
+.tag.gi{background:linear-gradient(120deg,#E9C46A,#B7862C);color:#3A2600}
+
+/* ---------- KPI ---------- */
+.kpi{position:relative;overflow:hidden}
+.kpi .k{display:flex;align-items:center;gap:8px;color:var(--ink2);font:500 13.5px var(--f-h)}
+.kpi .k .ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--pri-soft);color:var(--pri)}
+.kpi .v{font:600 clamp(24px,2.3vw,31px)/1.15 var(--f-h);margin:10px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.kpi .v small{font-size:14px;font-weight:500;color:var(--mute);margin-left:4px}
+.kpi .d{font-size:13px;color:var(--mute)}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.bar{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--pri)}
+.bar.ok i{background:var(--ok)}.bar.warn i{background:var(--warn)}.bar.bad i{background:var(--bad)}
+
+/* ---------- table ---------- */
+.tw{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+.t th{position:sticky;top:0;z-index:1;background:var(--bg2);color:var(--ink2);font:500 13px var(--f-h);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.t tr:last-child td{border-bottom:0}
+.t tbody tr:hover td{background:color-mix(in oklab,var(--pri-soft) 45%,transparent)}
+.t .r{text-align:right}.t .c{text-align:center}
+.t tfoot td{background:var(--bg2);font:600 14px var(--f-h);border-top:1px solid var(--line2)}
+.pimg{width:36px;height:36px;border-radius:10px;object-fit:cover;background:var(--bg2);flex:none}
+.pn{display:flex;align-items:center;gap:10px;min-width:180px}
+.pn b{font:500 14.5px var(--f-h);display:block;line-height:1.25}
+.pn small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+.empty{display:grid;place-items:center;text-align:center;gap:8px;padding:34px 16px;color:var(--mute)}
+.empty .ei{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--bg2);color:var(--mute)}
+.empty .ei svg{width:26px;height:26px}
+.empty b{color:var(--ink2);font:500 16px var(--f-h)}
+
+/* ---------- home ---------- */
+.hero{position:relative;border-radius:24px;overflow:hidden;min-height:440px;display:flex;align-items:flex-end;padding:42px;color:#fff;box-shadow:var(--sh2);isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(28,6,18,.88) 0%,rgba(40,8,24,.66) 42%,rgba(40,8,24,.05) 78%)}
+.hero .eb{display:inline-flex;gap:8px;align-items:center;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font:500 13px var(--f-h);backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(30px,4.2vw,52px);font-weight:600;margin:16px 0 10px;max-width:740px;line-height:1.15}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#FFC2D8,#FFE2A8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:600px;margin:0 0 24px;color:rgba(255,255,255,.86);font-size:16.5px}
+.hero .btn{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff}
+.hero .btn.p{background:#fff;color:#7A1238;border-color:#fff}
+.hero .stats{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap}
+.hero .stats b{display:block;font:600 26px/1 var(--f-h)}.hero .stats span{font-size:13px;color:rgba(255,255,255,.75)}
+.doors{margin-top:22px}
+.door{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);color:var(--ink);position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.door:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:var(--pri);text-decoration:none}
+.door .n{font:600 13px var(--f-h);color:var(--pri);letter-spacing:.06em}
+.door .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff}
+.door .ic svg{width:26px;height:26px}
+.door h3{font-size:21px}
+.door p{margin:0;color:var(--ink2);font-size:14.5px}
+.door ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:14px;color:var(--ink2)}
+.door li{display:flex;gap:8px;align-items:flex-start}.door li svg{color:var(--ok);margin-top:4px}
+.door .go{margin-top:auto;font:500 14.5px var(--f-h);color:var(--pri);display:flex;align-items:center;gap:6px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.pcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-align:center;transition:transform .18s,border-color .18s;position:relative}
+.pcard:hover{transform:translateY(-2px);border-color:var(--pc,var(--pri));text-decoration:none}
+.pcard img{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 6px 14px -8px var(--pc)}
+.pcard b{font:500 14px/1.25 var(--f-h)}
+.pcard small{font-size:11.5px;color:var(--mute);line-height:1.25}
+.pcard .no{position:absolute;top:8px;left:10px;font:600 11px var(--f-h);color:var(--mute)}
+.pcard .st{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line);position:relative}
+.step:before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:#fff;font:600 14px var(--f-h);margin-bottom:10px}
+[data-theme=dark] .step:before{color:#2A0614}
+.step b{font:500 15.5px var(--f-h);display:block;margin-bottom:4px}
+.step p{margin:0;font-size:14px;color:var(--ink2)}
+.sec-t{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:34px 0 14px;flex-wrap:wrap}
+.sec-t h2{font-size:22px}.sec-t p{margin:4px 0 0;color:var(--mute);font-size:14px}
+
+/* ---------- product hero ---------- */
+.phero{display:flex;gap:22px;align-items:center;padding:22px;border-radius:22px;border:1px solid var(--line);margin-bottom:18px;position:relative;overflow:hidden;
+  background:linear-gradient(110deg,color-mix(in oklab,var(--pc) 16%,var(--card)),var(--card) 60%)}
+.phero img{width:104px;height:104px;border-radius:26px;object-fit:cover;box-shadow:0 14px 30px -14px var(--pc);flex:none}
+.phero h1{font-size:clamp(24px,2.8vw,32px)}
+.phero .en{font:400 14px var(--f-h);color:var(--mute);letter-spacing:.02em}
+.phero p{margin:8px 0 0;color:var(--ink2);font-size:14.5px;max-width:760px}
+.phero .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lineCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.lc{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);border-left:4px solid var(--pc,var(--pri))}
+.lc .g{font:500 11.5px var(--f-h);color:var(--mute)}
+.lc>b{display:block;font:500 14.5px/1.3 var(--f-h);margin:2px 0 6px}
+.lc .v{font:600 21px var(--f-h);font-variant-numeric:tabular-nums}
+.lc .v small{font-size:13px;color:var(--mute);font-weight:500}
+.lc .r{font-size:13px;color:var(--ink2)}
+.ent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ent{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:8px}
+.ent b{font:500 15px/1.35 var(--f-h)}
+.ent .l{display:flex;gap:7px;font-size:13.5px;color:var(--ink2);align-items:flex-start}
+.ent .l svg{margin-top:3px;color:var(--mute)}
+.insight{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.insight li{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--bg2);font-size:14.5px}
+.insight li .ic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--card);color:var(--pri)}
+.chartbox{position:relative;height:300px}.chartbox.tall{height:380px}.chartbox.short{height:230px}
+.hbars{display:grid;gap:9px}
+.hb{display:grid;grid-template-columns:minmax(120px,220px) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.hb .bar{height:10px}
+.hb .v{font:500 13.5px var(--f-h);font-variant-numeric:tabular-nums;min-width:70px;text-align:right}
+
+/* ---------- status ---------- */
+.stp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font:500 12.5px var(--f-h);white-space:nowrap}
+.stp:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.st-ok{background:var(--ok-soft);color:var(--ok)}.st-part{background:var(--warn-soft);color:var(--warn)}.st-none{background:var(--bad-soft);color:var(--bad)}.st-na{background:var(--gray-soft);color:var(--mute)}
+.heat{display:grid;grid-template-columns:minmax(150px,200px) repeat(12,minmax(34px,1fr));gap:4px;font-size:12.5px;min-width:640px}
+.heat .h{font:500 12px var(--f-h);color:var(--mute);text-align:center;padding:4px 0}
+.heat .n{display:flex;align-items:center;gap:8px;font:500 13px var(--f-h);padding-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.heat .n img{width:22px;height:22px;border-radius:6px}
+.heat .c{height:32px;border-radius:7px;display:grid;place-items:center;font:500 11.5px var(--f-h);color:var(--ink2);background:var(--gray-soft);cursor:default}
+.heat .c.l0{background:var(--bad-soft);color:var(--bad)}.heat .c.l1{background:var(--warn-soft);color:var(--warn)}.heat .c.l2{background:color-mix(in oklab,var(--ok) 28%,var(--card));color:var(--ok)}.heat .c.l3{background:var(--ok);color:#fff}
+.heat .c.fut{background:transparent;border:1px dashed var(--line2);color:var(--mute)}
+.ydots{display:flex;gap:5px}
+.ydots span{display:inline-grid;place-items:center;min-width:44px;height:24px;padding:0 6px;border-radius:7px;font:500 11.5px var(--f-h);background:var(--gray-soft);color:var(--mute)}
+.ydots span.on{background:var(--ok-soft);color:var(--ok)}.ydots span.part{background:var(--warn-soft);color:var(--warn)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.issue{display:flex;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px;align-items:flex-start}
+.issue:last-child{border:0}
+.issue .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.issue.w .ic{background:var(--warn-soft);color:var(--warn)}.issue.b .ic{background:var(--bad-soft);color:var(--bad)}.issue.i .ic{background:var(--info-soft);color:var(--info)}
+details.more summary{cursor:pointer;font:500 13.5px var(--f-h);color:var(--pri);list-style:none;padding:4px 0}
+details.more summary::-webkit-details-marker{display:none}
+
+/* ---------- entry ---------- */
+.ws{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}.ws>*{min-width:0}
+.side{position:sticky;top:calc(var(--hdr) + 16px);display:flex;flex-direction:column;gap:12px}
+.side .pbox{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--pc)}
+.side .pbox img{width:50px;height:50px;border-radius:14px}
+.side .pbox b{font:600 16px/1.2 var(--f-h);display:block}
+.tabs{display:flex;flex-direction:column;gap:3px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.tabs a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--ink2);font:500 14.5px var(--f-h)}
+.tabs a:hover{background:var(--bg2);text-decoration:none;color:var(--ink)}
+.tabs a.on{background:var(--pri-soft);color:var(--pri)}
+.tabs a .cnt{margin-left:auto;font-size:12px;color:var(--mute);background:var(--bg2);padding:1px 8px;border-radius:99px}
+.tabs a.on .cnt{background:var(--card)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pk{display:flex;gap:12px;align-items:center;padding:14px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--ink);cursor:pointer;text-align:left;transition:border-color .15s,transform .15s}
+.pk:hover{border-color:var(--pc);transform:translateY(-2px);text-decoration:none}
+.pk img{width:54px;height:54px;border-radius:14px;flex:none}
+.pk b{font:500 15px/1.25 var(--f-h);display:block}
+.pk small{color:var(--mute);font-size:12px;display:block;line-height:1.35}
+.pk .lk{margin-left:auto;color:var(--mute)}
+.gridin{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px}
+.gridin th{position:sticky;top:var(--hdr);z-index:2;background:var(--bg2);font:500 13px var(--f-h);color:var(--ink2);padding:9px 8px;text-align:left;border-bottom:1px solid var(--line2);white-space:nowrap}
+.gridin td{padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.gridin td.nm{padding-left:12px;min-width:220px}
+.gridin td.nm b{font:500 14px/1.3 var(--f-h);display:block}
+.gridin td.nm small{color:var(--mute);font-size:12px}
+.gridin input,.gridin select{width:100%;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:0 9px;outline:none;font-size:14.5px}
+.gridin input.r{text-align:right;font-variant-numeric:tabular-nums}
+.gridin input:focus,.gridin select:focus{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in oklab,var(--pri) 16%,transparent)}
+.gridin tr.dirty td{background:color-mix(in oklab,var(--warn-soft) 70%,transparent)}
+.gridin tr.saved td.st{color:var(--ok)}
+.gridin tr.err input.bad{border-color:var(--bad);background:var(--bad-soft)}
+.gridin td.st{width:34px;text-align:center;color:var(--mute)}
+.gridin tfoot td{background:var(--bg2);font:600 14px var(--f-h);padding:10px 8px;border-top:1px solid var(--line2)}
+.savebar{position:sticky;bottom:14px;z-index:20;display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--ink);color:var(--bg);box-shadow:var(--sh2)}
+.savebar .btn{border-color:transparent}
+.savebar .btn.g{color:var(--bg)}.savebar .btn.g:hover{background:rgba(255,255,255,.12)}
+.ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.linechips .chip b{font-weight:600;color:var(--ok)}
+.prog{display:flex;align-items:center;gap:10px}.prog .bar{flex:1}
+.check{display:grid;gap:10px}
+.ck{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.ck .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none}
+.ck.ok .ic{background:var(--ok-soft);color:var(--ok)}.ck.part .ic{background:var(--warn-soft);color:var(--warn)}.ck.none .ic{background:var(--bad-soft);color:var(--bad)}
+.ck b{font:500 15px var(--f-h);display:block}
+.ck small{color:var(--mute)}
+.formsec{border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;background:var(--card)}
+.formsec h4{font-size:15.5px;margin-bottom:2px}
+.formsec .sub{margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.fgrid .w2{grid-column:span 2}
+.cmpl{display:inline-flex;align-items:center;gap:6px;font:500 12.5px var(--f-h)}
+.ring{--p:0;width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--c,var(--ok)) calc(var(--p)*1%),var(--bg2) 0);display:grid;place-items:center;flex:none}
+.ring:after{content:attr(data-v);width:26px;height:26px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:600 9.5px var(--f-h);color:var(--ink2)}
+.drop{border:2px dashed var(--line2);border-radius:14px;padding:26px;text-align:center;color:var(--ink2);cursor:pointer;background:var(--bg2)}
+.drop.on{border-color:var(--pri);background:var(--pri-soft)}
+
+/* ---------- modal / toast ---------- */
+.ov{position:fixed;inset:0;z-index:80;background:rgba(20,6,14,.5);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:4vh 14px;overflow:auto;animation:fi .15s}
+.md{width:min(560px,100%);background:var(--card);border-radius:20px;box-shadow:var(--sh2);border:1px solid var(--line);animation:up .2s}
+.md.wide{width:min(980px,100%)}
+.md .mh{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.md .mh h3{font-size:18px}
+.md .mb{padding:20px 22px}
+.md .mf{display:flex;gap:10px;justify-content:flex-end;padding:14px 22px;border-top:1px solid var(--line);flex-wrap:wrap;position:sticky;bottom:0;background:var(--card);border-radius:0 0 20px 20px}
+@keyframes fi{from{opacity:0}}@keyframes up{from{transform:translateY(12px);opacity:0}}
+.toasts{position:fixed;right:18px;bottom:18px;z-index:99;display:grid;gap:8px}
+.toast{display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:var(--sh2);font:500 14px var(--f-h);animation:up .2s;max-width:380px}
+.toast.ok svg{color:#6EE7A8}.toast.bad svg{color:#FF9A90}
+.pin{display:flex;gap:8px;justify-content:center}
+.pin input{width:46px;height:56px;text-align:center;font:600 24px var(--f-h);border:1px solid var(--line2);border-radius:12px;background:var(--card);outline:none}
+.pin input:focus{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in oklab,var(--pri) 18%,transparent)}
+.banner{display:flex;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;margin-bottom:16px;font-size:14px;border:1px solid}
+.banner.demo{background:var(--info-soft);border-color:color-mix(in oklab,var(--info) 30%,transparent);color:var(--ink)}
+.banner.demo svg{color:var(--info)}
+.banner.warn{background:var(--warn-soft);border-color:color-mix(in oklab,var(--warn) 30%,transparent)}
+.loading{display:grid;place-items:center;padding:80px 0;color:var(--mute);gap:12px}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--pri);animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.skel{background:linear-gradient(90deg,var(--bg2),var(--line),var(--bg2));background-size:200% 100%;animation:sk 1.3s infinite;border-radius:8px}
+@keyframes sk{to{background-position:-200% 0}}
+footer.ft{border-top:1px solid var(--line);margin-top:30px;padding:26px 18px 100px;color:var(--mute);font-size:13px;text-align:center;line-height:1.7}
+footer.ft b{color:var(--ink2);font:500 14px var(--f-h)}
+.guide h3{font-size:18px;margin:4px 0 10px}
+.guide ol,.guide ul{margin:0;padding-left:22px;display:grid;gap:6px}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--card);margin-bottom:8px}
+.faq summary{cursor:pointer;font:500 15px var(--f-h)}
+.faq p{margin:8px 0 0;color:var(--ink2)}
+kbd{font:500 12px var(--f-n);padding:1px 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:5px;background:var(--card)}
+.code{font:13px/1.5 ui-monospace,monospace;background:var(--bg2);padding:10px 12px;border-radius:10px;word-break:break-all}
+
+@media (max-width:1100px){.g5{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(2,1fr)}.strip{grid-template-columns:repeat(5,1fr)}.nav a span{display:none}.nav a{padding:9px}}
+@media (max-width:900px){
+  .ws{grid-template-columns:1fr}.side{position:static}.tabs{flex-direction:row;overflow:auto}.tabs a{white-space:nowrap}.tabs a .cnt{display:none}
+  .g3,.g2{grid-template-columns:1fr}.span2{grid-column:auto}.steps{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  :root{--hdr:58px}
+  .nav{display:none}.brand small{display:none}.hdr{gap:10px}.hdr-r .pill{display:none}
+  .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in oklab,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 11px var(--f-h);color:var(--mute);padding:4px 0}
+  .bnav a svg{width:22px;height:22px}.bnav a.on{color:var(--pri)}.bnav a:hover{text-decoration:none}
+  main{padding:18px 12px 100px}
+  .g4,.g5{grid-template-columns:repeat(2,1fr)}.strip{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:1fr}
+  .hero{padding:24px;min-height:520px}.hero:after{background:linear-gradient(0deg,rgba(28,6,18,.92) 30%,rgba(40,8,24,.4) 75%,rgba(40,8,24,.1))}
+  .phero{flex-direction:column;align-items:flex-start}.phero img{width:76px;height:76px}
+  .fgrid{grid-template-columns:1fr}.fgrid .w2{grid-column:auto}
+  .card{padding:16px}.hb{grid-template-columns:110px 1fr auto}
+  .gridin thead{display:none}.gridin,.gridin tbody,.gridin tr,.gridin td{display:block;width:100%}
+  .gridin tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:8px;background:var(--card)}
+  .gridin td{border:0;padding:4px}.gridin td.nm{padding:4px 4px 8px}
+  .gridin td[data-l]:before{content:attr(data-l);display:block;font:500 12px var(--f-h);color:var(--mute);margin-bottom:2px}
+  .gridin td.st{display:none}.gridin tfoot{display:block}.gridin tfoot tr{display:flex;flex-wrap:wrap}
+  .toasts{left:12px;right:12px;bottom:80px}.savebar{bottom:76px}.savebar .small,.savebar .btn.g{display:none}.brand span{min-width:0;overflow:hidden}.brand b{overflow:hidden;text-overflow:ellipsis}
+  .user span{display:none}.brand b{font-size:14px}.ctx{grid-template-columns:1fr 1fr}.ctx .fld[style]{grid-column:span 2!important}
+  .filters .fld{min-width:calc(50% - 5px);flex:1}
+}
+@media print{.hdr,.bnav,.filters,.savebar,.btn,footer.ft{display:none!important}body{background:#fff}.card{box-shadow:none;break-inside:avoid}main{padding:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<a class="sr" href="#main">ข้ามไปเนื้อหา</a>
+<header class="hdr" id="hdr"></header>
+<main id="main" tabindex="-1"></main>
+<nav class="bnav" id="bnav" aria-label="เมนูหลัก"></nav>
+<footer class="ft"><b>สำนักงานสถิติจังหวัดหนองบัวลำภู</b> ร่วมกับหน่วยงานเจ้าของข้อมูล 14 สินค้า<br>ศาลากลางจังหวัดหนองบัวลำภู ชั้น 2 ถ.หนองบัวลำภู–เลย ต.ลำภู อ.เมือง จ.หนองบัวลำภู 39000 · โทร 0 4231 6736 · saraban_nblamphu@nso.mail.go.th</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+/* ====================== ตั้งค่าหลัก ======================
+   GAS_URL : URL เว็บแอป Apps Script (ลงท้าย /exec) — เว้นว่าง = โหมดสาธิต (เก็บข้อมูลในเบราว์เซอร์นี้เท่านั้น)
+   ======================================================== */
+const CONFIG = {
+  GAS_URL: '',
+  SITE: 'ระบบข้อมูลสินค้าอัตลักษณ์ 12Plus+',
+  PROVINCE: 'จังหวัดหนองบัวลำภู',
+  OWNER: 'สำนักงานสถิติจังหวัดหนองบัวลำภู',
+  FORM_FOLDER: 'https://drive.google.com/drive/folders/1n4hDG8F1a_rD4ZrPVmcwW7cGwFqy5OXR',
+  DASH_URL: 'https://nsonongbualamphutc-debug.github.io/Dashboard-12-Product-Plus-NBLP/'
+};
+
+const DISTRICTS = ['เมืองหนองบัวลำภู','นากลาง','โนนสัง','ศรีบุญเรือง','สุวรรณคูหา','นาวัง'];
+const MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const MONTHS_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const YEAR_BACK = [2567, 2568, 2569];   // แบบรายงานรายปี (ย้อนหลัง 3 ปี)
+const STANDARDS = ['OTOP','มผช.','อย.','GAP','GMP','PGS','Organic Thailand','เกษตรอินทรีย์','ฮาลาล','GI','Q','HACCP','ISO'];
+const CHANNEL_ONLINE = ['Facebook','TikTok','LINE / LINE OA','Shopee','Lazada','เว็บไซต์ของกลุ่ม','Instagram','YouTube'];
+const CHANNEL_PLACE = ['หน้าร้าน/ที่ทำการกลุ่ม','ตลาดชุมชน','ตลาดนัด','ร้านค้าของฝาก/OTOP','งานแสดงสินค้า','ขายส่ง/พ่อค้าคนกลาง','ห้าง/โมเดิร์นเทรด','ส่งต่างจังหวัด','ส่งออก'];
+
+/* สินค้าเรียงตาม "สรุปรายการข้อมูลมูลค่าเพิ่ม 12Plus+" ของหน่วยงาน (ห้ามเรียงใหม่)
+   lines  : ชนิดสินค้า/ผลิตภัณฑ์ตามแบบรายงาน  (g = หมวดย่อย)
+   variety: สายพันธุ์ (มีเฉพาะสินค้าที่หน่วยงานขอเพิ่ม)
+   member : คำเรียกผู้รายงาน (กลุ่ม / ฟาร์ม / รายบุคคล) */
+const PRODUCTS = [
+ {id:'p01',no:1,name:'ข้าวหอมมรกต',en:'Emerald Fragrant Rice',color:'#3F8A3A',agency:'สำนักงานพาณิชย์จังหวัด',
+  member:'วิสาหกิจชุมชน / กลุ่มผู้ผลิต',units:['กิโลกรัม','ถุง','ตัน','กระสอบ'],
+  lines:[{n:'ข้าวหอมมรกต'},{n:'ข้าวฮาง'}],
+  note:'ข้าวกล้องสีเขียวอมน้ำตาล (ข้าวพรหมจรรย์) · หน่วยงานขอเพิ่ม: ข้าวฮาง และประมาณการผลผลิตเดือนถัดไป เพื่อให้พาณิชย์หาตลาดล่วงหน้า'},
+ {id:'p02',no:2,name:'อ้อย',en:'Sugarcane',color:'#7E9A1E',agency:'สำนักงานอุตสาหกรรมจังหวัด',
+  member:'วิสาหกิจชุมชน / ผู้ผลิต',units:['ลิตร','ขวด','กิโลกรัม','ก้อน'],
+  lines:[{n:'น้ำอ้อยสด'},{n:'อ้อยก้อน'},{n:'ไซรัปอ้อย'},{n:'สุรากลั่น'}]},
+ {id:'p03',no:3,name:'ควายงาม',en:'Show Buffalo',color:'#4D5A66',agency:'สำนักงานปศุสัตว์จังหวัด / อบจ.',
+  member:'วิสาหกิจชุมชน / ฟาร์ม / ผู้เลี้ยง',units:['ตัว','หลอด','โดส'],
+  lines:[{n:'ควายงามมีชีวิต'},{n:'น้ำเชื้อ'}],
+  note:'ควายงามเพื่อการประกวดและจำหน่ายน้ำเชื้อพันธุกรรม (ไม่ใช่เพื่อการบริโภค)'},
+ {id:'p04',no:4,name:'โคเนื้อ',en:'Premium Beef Cattle',color:'#9C3F27',agency:'สำนักงานปศุสัตว์จังหวัด',
+  member:'วิสาหกิจชุมชน / ฟาร์ม / ผู้เลี้ยง',units:['กิโลกรัม','ตัว','แพ็ก','หลอด'],
+  lines:[{n:'เนื้อวากิว'},{n:'เนื้อโคขุนตัดแต่ง/พรีเมี่ยม'},{n:'เนื้อแดดเดียว/เนื้อสวรรค์'},{n:'ไส้กรอก/ลูกชิ้นเนื้อ'},{n:'โคขุนมีชีวิต'},{n:'น้ำเชื้อ'}]},
+ {id:'p05',no:5,name:'ไก่พื้นเมือง',en:'Native Chicken',color:'#C2671B',agency:'สำนักงานปศุสัตว์จังหวัด',
+  member:'วิสาหกิจชุมชน / ฟาร์ม / ผู้เลี้ยง',units:['ตัว','กิโลกรัม','ฟอง','แผง'],
+  variety:['ประดู่หางดำ','เหลืองหางขาว'],
+  lines:[{n:'พ่อพันธุ์/แม่พันธุ์'},{n:'ไก่มีชีวิต/เชือดเป็นตัว'},{n:'ไข่ไก่'},{n:'ไก่ย่าง'},{n:'ไก่สวยงาม'}],
+  note:'หน่วยงานขอเพิ่ม: สายพันธุ์ (ประดู่หางดำ / เหลืองหางขาว)'},
+ {id:'p06',no:6,name:'ปลาน้ำจืด',en:'Freshwater Fish Products',color:'#22789B',agency:'สำนักงานประมงจังหวัด',
+  member:'วิสาหกิจชุมชน / ฟาร์ม / ผู้แปรรูป',units:['กิโลกรัม','แพ็ก','ตัว','กระปุก'],
+  lines:[{n:'ปลาส้ม'},{n:'ส้มไข่ปลา'},{n:'อาหารแปรรูปจากปลา (น้ำพริก/ปลาป่น/ข้าวเกรียบ)'},{n:'ปลาแดดเดียว/ปลารมควัน'},{n:'ปลาร้า'},{n:'ปลาแห้ง'},{n:'ลูกปลา/พันธุ์ปลาน้ำจืด'}],
+  note:'นำเสนอเป็นผลิตภัณฑ์แปรรูปจากปลา · หน่วยงานขอเพิ่ม: ปลาแห้ง'},
+ {id:'p07',no:7,name:'เห็ด',en:'Mushrooms',color:'#8A6440',agency:'สำนักงานเกษตรจังหวัด',
+  member:'วิสาหกิจชุมชน / ผู้เพาะ / ผู้แปรรูป',units:['กิโลกรัม','แพ็ก','ก้อน','ถุง'],
+  lines:[{g:'เห็ดสด',n:'เห็ดนางฟ้า'},{g:'เห็ดสด',n:'เห็ดฟาง'},{g:'เห็ดสด',n:'เห็ดบด'},{g:'เห็ดสด',n:'เห็ดนางรมเทา'},{g:'เห็ดสด',n:'เห็ดหูหนู'},{g:'เห็ดสด',n:'เห็ดขอนขาว'},{g:'เห็ดสด',n:'เห็ดหลินจือ/เห็ดแครง'},
+   {g:'แปรรูป',n:'ข้าวเกรียบเห็ด'},{g:'แปรรูป',n:'ชาเห็ด'},{g:'แปรรูป',n:'แหนมเห็ด/เห็ดสวรรค์/น้ำพริกเห็ด'},{g:'แปรรูป',n:'เห็ดกรอบ/เห็ดหยอง'},{g:'วัสดุเพาะ',n:'ก้อนเห็ด'}]},
+ {id:'p08',no:8,name:'ผักหวานป่า',en:'Wild Sweet Leaf',color:'#2C8A57',agency:'สำนักงานพัฒนาชุมชนจังหวัด',
+  member:'วิสาหกิจชุมชน / ผู้ผลิต / ผู้แปรรูป',units:['กิโลกรัม','แพ็ก','กล่อง','ต้น','โหล'],
+  lines:[{g:'แปรรูป',n:'ชาผักหวานป่า'},{g:'แปรรูป',n:'มัทฉะผักหวานป่า (ผงผักหวานป่า)'},{g:'แปรรูป',n:'คุกกี้ผักหวานป่า'},{g:'แปรรูป',n:'ข้าวเกรียบผักหวานป่า'},{g:'แปรรูป',n:'ไอศกรีมผักหวานป่า'},{g:'แปรรูป',n:'ผักหวานป่าอบแห้ง'},
+   {g:'ผลผลิตสด',n:'ผักหวานป่าสด'},{g:'พันธุ์',n:'เมล็ดพันธุ์'},{g:'พันธุ์',n:'ต้นพันธุ์'}],
+  note:'หน่วยงานขอเพิ่ม: ข้าวเกรียบ ผักหวานอบแห้ง ผักหวานสด ต้นพันธุ์ เมล็ดพันธุ์'},
+ {id:'p09',no:9,name:'กล้วย',en:'Banana',color:'#C49A12',agency:'สำนักงานเกษตรจังหวัด / พาณิชย์จังหวัด',
+  member:'วิสาหกิจชุมชน / ผู้ผลิต / ผู้แปรรูป',units:['กิโลกรัม','หวี','เครือ','แพ็ก','หน่อ'],
+  variety:['กล้วยหอม','กล้วยน้ำว้า'],
+  lines:[{g:'ผลสด',n:'ผลสด'},{g:'พันธุ์',n:'หน่อพันธุ์'},{g:'แปรรูป',n:'กล้วยฉาบ'},{g:'แปรรูป',n:'กล้วยตาก'},{g:'แปรรูป',n:'กล้วยหนึบ (ธัญพืช)'},{g:'แปรรูป',n:'เบเกอรี่'}],
+  note:'หน่วยงานขอเพิ่ม: สายพันธุ์ (กล้วยหอม / กล้วยน้ำว้า) และแยกชนิดหลัก ผลสด · หน่อพันธุ์ · แปรรูป'},
+ {id:'p10',no:10,name:'ผ้าฉนวนลุ่มภู',en:'Chanuan Lumphu Textile',color:'#4A5878',agency:'สำนักงานพัฒนาชุมชนจังหวัด',
+  member:'วิสาหกิจชุมชน / กลุ่มทอผ้า / ผู้แปรรูป',units:['ผืน','ชิ้น','ชุด','ใบ'],
+  lines:[{n:'ผ้าทอผืน'},{n:'ผ้าพันคอ/ผ้าคลุมไหล่'},{n:'เสื้อผ้าและเครื่องแต่งกายสำเร็จรูป'},{n:'กระเป๋า'}]},
+ {id:'p11',no:11,name:'ว่านอุษาลำภู',en:'Usa Lamphu Curcuma',color:'#C8344F',agency:'สำนักงานเกษตรและสหกรณ์จังหวัด',
+  member:'วิสาหกิจชุมชน / สวนเกษตร / ผู้ผลิตและแปรรูป',units:['ต้น','หัว','ดอก','ช่อ','ชิ้น'],
+  lines:[{n:'ต้นว่านอุษาลำภู (ไม้กระถาง/ต้นพร้อมปลูก)'},{n:'หัวพันธุ์/เหง้าพันธุ์'},{n:'ดอกว่านอุษาลำภู (ดอกสดตัดดอก)'},{n:'ผลิตภัณฑ์สมุนไพรและยา'},{n:'เครื่องสำอางและสปา'}]},
+ {id:'p12',no:12,name:'กาแฟภูซาง',en:'Phu Sang Coffee',color:'#7A4528',agency:'องค์การบริหารส่วนจังหวัด (อบจ.)',
+  member:'สมาชิกรายบุคคล (กลุ่มกาแฟเพื่อนภูซาง)',individual:true,units:['กิโลกรัม','แก้ว','ชิ้น','ถุง'],
+  group:'วิสาหกิจชุมชนกลุ่มกาแฟเพื่อนภูซาง ต.บุญทัน อ.สุวรรณคูหา',
+  lines:[{g:'ผลผลิต',n:'ผลสด (เชอร์รี่)'},{g:'ผลผลิต',n:'กาแฟทั้งเปลือก'},{g:'ผลผลิต',n:'สารกาแฟ'},{g:'กาแฟคั่ว',n:'กาแฟคั่ว-คั่วเข้ม'},{g:'กาแฟคั่ว',n:'กาแฟคั่ว-คั่วกลาง'},{g:'กาแฟคั่ว',n:'กาแฟคั่ว-คั่วอ่อน'},{g:'กาแฟคั่ว',n:'กาแฟคั่วบด'},{g:'ต่อยอด',n:'ผลิตภัณฑ์เครื่องสำอาง'},{g:'ต่อยอด',n:'กาแฟชง'}],
+  note:'รายงานรายบุคคล · หน่วยงานขอเพิ่ม: ผลิตภัณฑ์เครื่องสำอาง และกาแฟชง',
+  groupIssues:{
+   problems:['ขาดโรงสีที่แยกขนาดและสิ่งเจือปนคุณภาพสูง ต้องคัดด้วยมือก่อนคั่ว','ขาดความรู้ด้านการตลาด การสร้างแบรนด์ และช่องทางจำหน่าย','ขาดเงินทุนหมุนเวียนและเครื่องมือแปรรูป เช่น โรงคั่วมาตรฐาน','ข้อจำกัดเอกสารสิทธิ์ที่ดิน เข้าถึงการสนับสนุนแหล่งน้ำไม่ได้','เกษตรกรรายใหม่ขาดความรู้ดูแลต้นกาแฟและเตรียมขอรับรอง GAP'],
+   needs:['โรงสีคุณภาพสูงคัดเมล็ดและสิ่งเจือปน','พัฒนาแบรนด์สู่ออนไลน์และรูปแบบผลิตภัณฑ์','โรงคั่วที่ได้มาตรฐาน','แหล่งน้ำ เช่น สระ บ่อบาดาล','องค์ความรู้จัดการแปลง พันธุ์ ปุ๋ย และการขอรับรอง GAP'],
+   src:'ทำเนียบเครือข่ายกลุ่มกาแฟเพื่อนภูซาง (แบบรายงานของหน่วยงาน)'}},
+ {id:'p13',no:13,name:'GI คล้าศรีบุญเรือง',en:'GI Si Bun Rueang Khla Basketry',color:'#9A7130',gi:true,agency:'สำนักงานเกษตรจังหวัด / พาณิชย์จังหวัด',
+  member:'วิสาหกิจชุมชน / กลุ่มจักสานและหัตถกรรม',units:['ใบ','ชิ้น','ผืน','ชุด'],
+  lines:[{n:'กระติบข้าว'},{n:'ตะกร้า/กระเช้าของฝาก'},{n:'กระเป๋า'},{n:'เสื่อ/ผืนสาน/แผ่นรองจานและสิ่งทอจากเส้นคล้า'},{n:'พวงกุญแจ/ของที่ระลึก/ของชำร่วย'},{n:'บรรจุภัณฑ์รักษ์โลก'}]},
+ {id:'p14',no:14,name:'GI ผ้าขิดสลับหมี่',en:'GI Khit-Mudmee Textile',color:'#B92C75',gi:true,agency:'สำนักงานเกษตรจังหวัด / พาณิชย์จังหวัด',
+  member:'วิสาหกิจชุมชน / กลุ่มทอผ้า / ผู้แปรรูป',units:['ผืน','ชิ้น','ชุด','ใบ'],
+  lines:[{n:'ผ้าทอผืน'},{n:'ผ้าพันคอ/ผ้าคลุมไหล่'},{n:'เสื้อผ้าและเครื่องแต่งกายสำเร็จรูป'},{n:'กระเป๋า'}]}
+];
+const PMAP = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+
+/* ฟิลด์ทำเนียบเครือข่าย (ตรงกับชีต "ข้อมูลเครือข่าย-กลุ่มผู้ประกอบการ" ในแบบรายงาน) */
+const ENT_SECTIONS = [
+ {t:'ข้อมูลพื้นฐาน', d:'ชื่อ ที่ตั้ง และการติดต่อ', f:[
+  {k:'name',l:'ชื่อวิสาหกิจชุมชน / กลุ่ม / ผู้ประกอบการ',req:1,w:2},
+  {k:'kind',l:'ประเภทผู้รายงาน',type:'select',opt:['วิสาหกิจชุมชน','กลุ่มเกษตรกร','ฟาร์ม/ผู้เลี้ยง','ผู้ประกอบการ (นิติบุคคล)','สมาชิกรายบุคคล']},
+  {k:'member_status',l:'สถานะสมาชิก',type:'select',opt:['สมาชิกเดิม','สมาชิกใหม่ (เข้าร่วมปี 2569)'],only:'p12'},
+  {k:'district',l:'อำเภอ',type:'select',opt:DISTRICTS,req:1},
+  {k:'tambon',l:'ตำบล',ph:'เช่น หัวนา'},
+  {k:'address',l:'ที่อยู่',ph:'บ้านเลขที่ หมู่ ตำบล',w:2},
+  {k:'phone',l:'เบอร์โทรศัพท์ติดต่อ',ph:'08x-xxx-xxxx',type:'tel'},
+  {k:'contact',l:'ชื่อผู้ประสานงาน',ph:'ชื่อ-สกุล ประธาน/ผู้ประสาน'}]},
+ {t:'ผลิตภัณฑ์และการผลิต', d:'สินค้าที่ผลิต ราคา และกำลังการผลิต', f:[
+  {k:'products',l:'ผลิตภัณฑ์แปรรูป',type:'lines',w:2,hint:'เลือกได้หลายรายการ'},
+  {k:'process_form',l:'รูปแบบการแปรรูป / บรรจุภัณฑ์',ph:'เช่น บรรจุถุงสุญญากาศ'},
+  {k:'raw_source',l:'แหล่งวัตถุดิบ',type:'select',opt:['ปลูก/เลี้ยงเอง','รับซื้อจากสมาชิก','ปลูกเองและรับซื้อจากสมาชิก','รับซื้อจากภายนอก']},
+  {k:'price',l:'ราคาขายต่อหน่วย (บาท)',type:'num'},
+  {k:'price_unit',l:'หน่วยของราคาขาย',ph:'เช่น บาทต่อถุง (ถุงละ 1 กก.)'},
+  {k:'capacity',l:'กำลังการผลิตเฉลี่ยต่อเดือน',type:'num'},
+  {k:'capacity_unit',l:'หน่วยกำลังการผลิต',type:'unit'},
+  {k:'highlight',l:'จุดเด่นของผลิตภัณฑ์',type:'area',w:2},
+  {k:'method',l:'วิธีการผลิตโดยย่อ',type:'area',w:2}]},
+ {t:'พื้นที่ปลูกและศักยภาพ', d:'ตามทำเนียบเครือข่ายกาแฟ (กก./ปี)', only:'p12', f:[
+  {k:'area_rai',l:'พื้นที่ปลูก (ไร่)',type:'num'},
+  {k:'trees',l:'จำนวนต้น',type:'num'},
+  {k:'base_cherry',l:'ผลสด (เชอร์รี่) กก.',type:'num'},
+  {k:'base_parchment',l:'กาแฟทั้งเปลือก กก.',type:'num'},
+  {k:'base_green',l:'สารกาแฟ กก.',type:'num'},
+  {k:'base_roast',l:'กาแฟคั่ว/คั่วบด กก.',type:'num'}]},
+ {t:'มาตรฐานและการรับรอง', d:'ผลิตภัณฑ์ที่ได้รับรอง และชื่อมาตรฐาน', f:[
+  {k:'cert_products',l:'ผลิตภัณฑ์ที่ได้รับการรับรองมาตรฐาน',ph:'ระบุชื่อผลิตภัณฑ์',w:2},
+  {k:'standards',l:'มาตรฐานที่ได้รับ',type:'chips',opt:STANDARDS,w:2}]},
+ {t:'ช่องทางการจำหน่าย', d:'ออฟไลน์และออนไลน์', f:[
+  {k:'sale_place',l:'สถานที่จำหน่าย',type:'chips',opt:CHANNEL_PLACE,w:2},
+  {k:'online_channel',l:'ช่องทางออนไลน์',type:'chips',opt:CHANNEL_ONLINE,w:2},
+  {k:'online_link',l:'ลิงก์ช่องทางออนไลน์ (URL)',type:'url',ph:'https://',w:2}]},
+ {t:'ปัญหา อุปสรรค และความต้องการสนับสนุน', d:'ใช้วางแผนช่วยเหลือของจังหวัด', f:[
+  {k:'problems',l:'ปัญหา / อุปสรรค',type:'chipsarea',opt:['เงินทุน','การตลาด','บรรจุภัณฑ์','มาตรฐานสินค้า','เครื่องมือ/เครื่องจักร','วัตถุดิบ','แรงงาน','แหล่งน้ำ','องค์ความรู้'],w:2},
+  {k:'needs',l:'ความต้องการสนับสนุน',type:'chipsarea',opt:['เพิ่มช่องทางจำหน่าย (ออฟไลน์/ออนไลน์)','พัฒนาบรรจุภัณฑ์','ขอรับรองมาตรฐาน','เงินทุนหมุนเวียน','เครื่องมือแปรรูป','อบรมความรู้','สร้างแบรนด์'],w:2},
+  {k:'note',l:'หมายเหตุ',type:'area',w:2}]}
+];
+
+/* ทำเนียบเริ่มต้นจากแบบรายงานของหน่วยงาน (มีชื่อจริงเฉพาะ ข้าวหอมมรกต และ กาแฟภูซาง) */
+const SEED = (() => {
+  const t = a => (a.match(/ต\.([^\s]+)/) || [])[1] || '';
+  const rice = [
+   ['เมืองหนองบัวลำภู','วิสาหกิจชุมชนปลูกผักอินทรีย์โพธิ์ศรีสำราญ','314 หมู่ 13 ต.หัวนา','091-056-8544'],
+   ['เมืองหนองบัวลำภู','วิสาหกิจชุมชนกลุ่มข้าวคุณภาพบ้านข่าใหญ่','97 หมู่ 3 ต.หัวนา','083-361-6393'],
+   ['เมืองหนองบัวลำภู','วิสาหกิจชุมชนเกษตรอินทรีย์วิถีพอเพียงโนนม่วง','85 หมู่ 9 ต.หัวนา','097-301-9976'],
+   ['เมืองหนองบัวลำภู','วิสาหกิจชุมชนแปรรูปข้าวเหนียวแม่ยศ','ต.บ้านพร้าว','062-279-9566'],
+   ['โนนสัง','วิสาหกิจชุมชนกลุ่มเกษตรอินทรีย์บ้านหนองกุงจารย์ผาง','146 หมู่ 6 ต.หนองเรือ','086-436-3806'],
+   ['ศรีบุญเรือง','วิสาหกิจชุมชนกลุ่มผลิตข้าวฮางงอกบ้านห้วยบง','93/1 หมู่ 10 ต.โนนสะอาด','084-704-5798'],
+   ['ศรีบุญเรือง','วิสาหกิจศูนย์ข้าวชุมชนตำบลนากอก','1 หมู่ 20 ต.นากอก','082-853-6093'],
+   ['ศรีบุญเรือง','วิสาหกิจชุมชนแปลงใหญ่ข้าวศรีบุญเรือง','58 หมู่ 4 ต.ศรีบุญเรือง','089-886-5244'],
+   ['นากลาง','วิสาหกิจชุมชนกลุ่มข้าวฮางบ้านสุขสำราญ','159 หมู่ 16 ต.ฝั่งแดง','080-361-2957, 086-139-8251'],
+   ['นากลาง','วิสาหกิจชุมชนกลุ่มแปลงใหญ่ข้าวตำบลอุทัยสวรรค์','2/1 หมู่ 10 ต.อุทัยสวรรค์','086-220-0224'],
+   ['นาวัง','วิสาหกิจชุมชนข้าวฮางนาแก','146/1 หมู่ 7 ต.นาแก','080-768-1091'],
+   ['สุวรรณคูหา','วิสาหกิจชุมชนกลุ่มแปรรูปข้าวบ้านทุ่งน้อย','176 หมู่ 3 ต.บ้านโคก','061-332-8461'],
+   ['สุวรรณคูหา','วิสาหกิจชุมชนกลุ่มเกษตรชาวบ้านใช้น้ำบาดาลพลังงานแสงอาทิตย์ หมู่ 1','35 หมู่ 1 ต.นาสี','088-532-5596'],
+   ['สุวรรณคูหา','วิสาหกิจชุมชนกลุ่มนาแปลงใหญ่ในเขตปฏิรูปที่ดินบ้านกุดฮู-ชมภูทอง','223 หมู่ 3 ต.นาด่าน','084-816-0612'],
+   ['สุวรรณคูหา','วิสาหกิจชุมชนกลุ่มปลูกผักพอเพียง บ่อบาดาลพลังงานแสงอาทิตย์ หมู่ 10','13 หมู่ 10 ต.นาสี','065-116-7159'],
+   ['สุวรรณคูหา','วิสาหกิจชุมชนกลุ่มปลูกผักสวนครัวบ่อบาดาลพลังงานแสงอาทิตย์ หมู่ 1','41 หมู่ 1 ต.นาสี','092-904-0014'],
+   ['สุวรรณคูหา','วิสาหกิจชุมชนกลุ่มปลูกข้าวหมู่ที่ 4 ต.นาสี','302 หมู่ 4 ต.นาสี','065-346-4452']
+  ].map(r => ({pid:'p01',kind:'วิสาหกิจชุมชน',district:r[0],name:r[1],address:r[2],tambon:t(r[2]),phone:r[3]}));
+  Object.assign(rice[0], {products:'ข้าวหอมมรกต',process_form:'บรรจุถุงสุญญากาศ',price:200,price_unit:'บาทต่อถุง (ถุงละ 1 กก.)',
+   highlight:'ข้าวอัตลักษณ์พื้นถิ่นหนองบัวลำภู คุณค่าทางโภชนาการสูง',cert_products:'ข้าวหอมมรกต',standards:'OTOP',
+   sale_place:'ตลาดชุมชน',online_channel:'Facebook',problems:'เงินทุน, การตลาด, บรรจุภัณฑ์, มาตรฐานสินค้า',needs:'เพิ่มช่องทางจำหน่าย (ออฟไลน์/ออนไลน์)'});
+  // กาแฟ: [ชื่อ, ไร่, ต้น, ผลสด, ทั้งเปลือก, สาร, คั่ว, ใหม่?]  ('' = ไม่มีข้อมูลในทำเนียบ)
+  const cof = [
+   ['นางสาวจิราภรณ์ ศรีวิชา',15,2250,2250,1250,500],['นางสาวอุไรวรรณ มาแสง',10,1500,900,500,200],['นางคำปุ่น ผสมทรัพย์',13,1950,3150,1750,700],
+   ['นางสาวจิตร์ติลาภา แก้วขวา',3,450,'','',''],['นางสาวกาญจนา พิมสาลี',2,300,'','',''],['นางสาวพรรณี นาคลา',5,750,1350,750,300],
+   ['นายเปรมศักดิ์ ศรีวิชา',10,1500,2700,1500,600],['นายชายชัย มาแสง',10,1500,1350,750,300],['นายทองจันทร์ ศรีหลง',10,1500,3150,1750,700],
+   ['นายวิรุฬห์ เข็มพันธุ์',10,1500,225,125,50],['นางสอน ศรีบุรินทร์',15,2250,2250,1250,500],['นางสำรอง กลั่นกระโทก',10,1500,2250,1250,500],
+   ['นางอุไรวรรณ์ พิมพ์สุทธิ์',10,1500,'','',''],['นายจิรายุส กองแก้ว',1,150,'','',''],['นางสุภาพ อังคะคำมูล',25,3750,9000,5000,2000],
+   ['นายอิสระพงษ์ คล้ายขำ',60,9000,18000,10000,4000,1],['เสี่ยแอต',10,1500,'','','',1],['นางสวิง ศรีบุรินทร์',3,450,'','','',1],
+   ['นาย เกยเกม ศรีวิชา',4,600,'','','',1],['นายไท','','',1350,750,300,1],['นายศักดิ์ดา ปะทิตะตัง',50,7500,27000,15000,6000,1],
+   ['สวนตายาย',20,3000,9000,5000,2000,1],['นายสิทธิพล พลพุฒ',2,300,675,375,150,1]
+  ].map(r => ({pid:'p12',kind:'สมาชิกรายบุคคล',district:'สุวรรณคูหา',tambon:'บุญทัน',name:r[0],area_rai:r[1],trees:r[2],
+    base_cherry:r[3],base_parchment:r[4],base_green:r[5],member_status:r[6]?'สมาชิกใหม่ (เข้าร่วมปี 2569)':'สมาชิกเดิม'}));
+  return rice.concat(cof);
+})();
+
+/* ปัจจัยที่บันทึกในรายงานแต่ละครั้ง (นอกเหนือจากปริมาณ/รายได้) */
+const FACTORS = [
+ {g:'ธรรมชาติ',n:['สภาพอากาศ/ฝนตามฤดู','ภัยแล้ง/ขาดน้ำ','น้ำท่วม','โรค/แมลงศัตรูพืช','โรคระบาดสัตว์']},
+ {g:'ต้นทุนและการผลิต',n:['ราคาวัตถุดิบ/อาหารสัตว์','ราคาปุ๋ย/เวชภัณฑ์','แรงงานไม่พอ','เครื่องจักร/อุปกรณ์','ฤดูกาลผลผลิต','ขาดเงินทุนหมุนเวียน']},
+ {g:'ตลาดและการขาย',n:['ราคาตลาด','ความต้องการลูกค้า','คำสั่งซื้อพิเศษ/ออเดอร์ใหญ่','เทศกาล/งานแสดงสินค้า','การท่องเที่ยว','คู่แข่ง/สินค้าทดแทน','ช่องทางออนไลน์ใหม่']},
+ {g:'การสนับสนุน',n:['ได้รับงบ/โครงการภาครัฐ','อบรม/พัฒนาทักษะ','ได้รับมาตรฐานใหม่','บรรจุภัณฑ์ใหม่']}
+];
+const CHANNEL_MIX = [['ch_local','ในชุมชน/หน้าร้าน'],['ch_prov','ในจังหวัด'],['ch_out','ต่างจังหวัด'],['ch_online','ออนไลน์'],['ch_export','ส่งออก']];
+const IMPACT = ['เพิ่มขึ้น','คงที่','ลดลง'];
+
+/* ====================== utilities ====================== */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N = v => { if (v === '' || v === null || v === undefined) return null; const n = Number(String(v).replace(/,/g, '')); return isFinite(n) ? n : null; };
+const has = v => N(v) !== null;
+const fmt = (v, d = 0) => v === null || v === undefined || v === '' ? '–' : Number(v).toLocaleString('th-TH', {maximumFractionDigits: d, minimumFractionDigits: 0});
+const fmtB = v => v === null || v === undefined ? '–' : (Math.abs(v) >= 1e6 ? fmt(v / 1e6, 2) + ' ล้าน' : fmt(v, 0));
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const sum = a => a.reduce((s, x) => s + (N(x) || 0), 0);
+const uniq = a => [...new Set(a.filter(x => x !== '' && x !== null && x !== undefined))];
+const debounce = (f, t = 300) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => f(...a), t); }; };
+const now = new Date();
+const BE_NOW = now.getFullYear() + 543;
+const prevMonth = () => { const d = new Date(now.getFullYear(), now.getMonth() - 1, 1); return {y: d.getFullYear() + 543, m: d.getMonth() + 1}; };
+const addMonth = (y, m, k) => { const d = new Date(y - 543, m - 1 + k, 1); return {y: d.getFullYear() + 543, m: d.getMonth() + 1}; };
+const ym = (y, m) => MONTHS[m - 1] + ' ' + String(y).slice(2);
+const ymFull = (y, m) => MONTHS_FULL[m - 1] + ' ' + y;
+const thDate = s => { if (!s) return '–'; const d = new Date(s); if (isNaN(d)) return s; return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + String(d.getFullYear() + 543).slice(2) + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const ago = s => { if (!s) return 'ยังไม่มี'; const m = (Date.now() - new Date(s)) / 60000; if (m < 1) return 'เมื่อสักครู่'; if (m < 60) return Math.round(m) + ' นาทีที่แล้ว'; if (m < 1440) return Math.round(m / 60) + ' ชม.ที่แล้ว'; if (m < 43200) return Math.round(m / 1440) + ' วันที่แล้ว'; return thDate(s); };
+const img = id => 'img/icon-' + id.slice(1) + '.webp';
+const split = s => String(s || '').split(/\s*[,،\n]\s*/).map(x => x.trim()).filter(Boolean);
+const LS = {get(k, d) { try { const v = localStorage.getItem('nbl12x-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('nbl12x-' + k, JSON.stringify(v)); } catch (e) {} }, del(k) { try { localStorage.removeItem('nbl12x-' + k); } catch (e) {} }};
+
+const IC = {
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+ edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/>',
+ lotus:'<path d="M12 20c-4 0-8-2.5-9-6 3 0 5.5 1 7 2.6M12 20c4 0 8-2.5 9-6-3 0-5.5 1-7 2.6M12 20c-2.5-2-3.5-5-3.5-8S10 6 12 4c2 2 3.5 5 3.5 8s-1 6-3.5 8z"/><path d="M8.5 12c-1.8-1-3.6-1.4-5-1.2M15.5 12c1.8-1 3.6-1.4 5-1.2"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-3-5.5"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2.1 0 2.9 6 1.5 6 4.3 0 1.2-1.3 2.1-3 2.1-1.4 0-2.6-.6-3-1.6M12 6.5v1.5M12 16v1.5"/>',
+ check:'<path d="M4 12.5l5 5L20 6.5"/>',
+ checkc:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+ arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+ back:'<path d="M19 12H5M11 18l-6-6 6-6"/>',
+ phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+ pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ unlock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 7.5-2"/>',
+ alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+ dl:'<path d="M12 4v12M6 10l6 6 6-6M4 20h16"/>',
+ up:'<path d="M12 20V8M6 14l6-6 6 6M4 4h16"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ box:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/>',
+ refresh:'<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ store:'<path d="M3 9l2-5h14l2 5M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 13v7h14v-7"/>',
+ truck:'<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+ leaf:'<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z"/><path d="M5 19l8-8"/>',
+ sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+ print:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ logout:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/>',
+ file:'<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/>',
+ wand:'<path d="M15 4V2M15 10V8M11 6H9M21 6h-2M5 21L16 10M18 3l-1 1M13 9l-1 1"/>'
+};
+const ic = (n, cls = 'i') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
+
+function toast(msg, type = 'ok', ms = 3200) {
+  let w = $('.toasts'); if (!w) { w = document.createElement('div'); w.className = 'toasts'; document.body.append(w); }
+  const t = document.createElement('div'); t.className = 'toast ' + type; t.setAttribute('role', 'status');
+  t.innerHTML = ic(type === 'ok' ? 'checkc' : type === 'bad' ? 'alert' : 'info') + '<span>' + esc(msg) + '</span>';
+  w.append(t); setTimeout(() => t.remove(), ms);
+}
+function modal({title, body, foot = '', wide = false, onOpen, icon}) {
+  const ov = document.createElement('div'); ov.className = 'ov';
+  ov.innerHTML = `<div class="md ${wide ? 'wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+    <div class="mh">${icon ? `<span class="kpi"><span class="k"><span class="ic">${ic(icon)}</span></span></span>` : ''}<h3>${esc(title)}</h3><span class="sp"></span><button class="ib" data-x aria-label="ปิด">${ic('x')}</button></div>
+    <div class="mb">${body}</div>${foot ? `<div class="mf">${foot}</div>` : ''}</div>`;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', key); };
+  const key = e => { if (e.key === 'Escape') close(); };
+  ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-x]')) close(); });
+  document.addEventListener('keydown', key);
+  document.body.append(ov); onOpen && onOpen(ov, close);
+  return {el: ov, close};
+}
+function confirmBox(title, text, okLabel = 'ยืนยัน', danger = false) {
+  return new Promise(res => {
+    const m = modal({title, body: `<p style="margin:0">${text}</p>`, foot: `<button class="btn g" data-x>ยกเลิก</button><button class="btn ${danger ? 'd' : 'p'}" data-ok>${esc(okLabel)}</button>`,
+      onOpen: (ov, close) => { $('[data-ok]', ov).onclick = () => { close(); res(true); }; ov.addEventListener('click', e => { if (e.target.closest('[data-x]')) res(false); }); }});
+  });
+}
+function download(name, text, type = 'text/csv;charset=utf-8') {
+  const b = new Blob([type.startsWith('text/csv') ? '﻿' + text : text], {type});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const csvCell = v => { const s = String(v ?? ''); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+const toCSV = rows => rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+function parseCSV(text) {
+  const rows = []; let r = [], f = '', q = false;
+  text = text.replace(/^﻿/, '');
+  const sep = (text.split('\n')[0].match(/\t/g) || []).length > (text.split('\n')[0].match(/,/g) || []).length ? '\t' : ',';
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true; else if (c === sep) { r.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; r.push(f); rows.push(r); r = []; f = ''; }
+    else f += c;
+  }
+  if (f !== '' || r.length) { r.push(f); rows.push(r); }
+  return rows.filter(x => x.some(c => String(c).trim() !== ''));
+}
+
+/* ====================== API (GAS หรือ โหมดสาธิต) ====================== */
+const DEMO = !CONFIG.GAS_URL;
+const API = {
+  async get(action, params = {}) {
+    if (DEMO) return Demo.call(action, params);
+    const u = CONFIG.GAS_URL + '?' + new URLSearchParams({action, ...params, t: Date.now()});
+    try { const r = await fetch(u, {redirect: 'follow'}); return await r.json(); }
+    catch (e) { return API.jsonp(u); }
+  },
+  jsonp(u) {
+    return new Promise((res, rej) => {
+      const cb = 'cb' + Math.random().toString(36).slice(2); const s = document.createElement('script');
+      const tm = setTimeout(() => { cleanup(); rej(new Error('timeout')); }, 25000);
+      const cleanup = () => { clearTimeout(tm); delete window[cb]; s.remove(); };
+      window[cb] = d => { cleanup(); res(d); }; s.onerror = () => { cleanup(); rej(new Error('network')); };
+      s.src = u + '&callback=' + cb; document.head.append(s);
+    });
+  },
+  async post(action, body = {}) {
+    const payload = {action, token: Session.token(), ...body};
+    let r;
+    if (DEMO) r = await Demo.call(action, payload);
+    else {
+      try {
+        const x = await fetch(CONFIG.GAS_URL, {method: 'POST', body: JSON.stringify(payload), headers: {'Content-Type': 'text/plain;charset=utf-8'}, redirect: 'follow'});
+        r = await x.json();
+      } catch (e) { r = {ok: false, error: 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ — ตรวจสอบอินเทอร์เน็ต ข้อมูลที่กรอกยังเก็บไว้ในเครื่อง'}; }
+    }
+    if (r && r.auth === false) { Session.clear(); renderHeader(); }
+    return r;
+  }
+};
+
+/* ---- โหมดสาธิต: จำลองเซิร์ฟเวอร์ด้วย localStorage (PIN ทุกบัญชี = 123456) ---- */
+const Demo = {
+  db() { return LS.get('demo-db', null) || this.reset(); },
+  reset() { const db = {enterprises: [], reports: [], config: {}, log: []}; LS.set('demo-db', db); return db; },
+  save(db) { LS.set('demo-db', db); },
+  id: p => p + Math.random().toString(36).slice(2, 10),
+  ts: () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; },
+  user(tok) { const t = String(tok || '').split('.'); return t[0] === 'demo' ? {key: t[1], name: decodeURIComponent(t[2] || '')} : null; },
+  log(db, who, action, entity, ref, detail) { db.log.unshift({time: this.ts(), who, action, entity, ref, detail}); db.log = db.log.slice(0, 400); },
+  async call(action, q) {
+    await new Promise(r => setTimeout(r, 120));
+    const db = this.db();
+    if (action === 'ping') return {ok: true, version: 'demo'};
+    if (action === 'bootstrap') return {ok: true, version: 'demo', time: this.ts(), enterprises: db.enterprises, reports: db.reports, config: db.config};
+    if (action === 'login') {
+      if (String(q.pin) !== '123456') return {ok: false, error: 'รหัสผ่านไม่ถูกต้อง (โหมดสาธิตใช้ 123456)'};
+      const name = q.name || (q.key === 'admin' ? 'ผู้ดูแลระบบ' : 'เจ้าหน้าที่');
+      this.log(db, q.key + ':' + name, 'login', 'auth', q.key, ''); this.save(db);
+      return {ok: true, key: q.key, name, token: ['demo', q.key, encodeURIComponent(name)].join('.')};
+    }
+    const u = this.user(q.token); if (!u) return {ok: false, auth: false, error: 'กรุณาเข้าสู่ระบบ'};
+    const can = pid => u.key === 'admin' || u.key === pid, who = u.key + ':' + u.name;
+    if (action === 'saveEnterprise') {
+      const d = q.data; if (!can(d.pid)) return {ok: false, error: 'ไม่มีสิทธิ์'};
+      let o = db.enterprises.find(e => e.id === d.id);
+      const isNew = !o; if (!o) { o = {id: this.id('E'), created_at: this.ts(), status: 'active'}; db.enterprises.push(o); }
+      Object.assign(o, d, {id: o.id, updated_at: this.ts()}); if (!o.status) o.status = 'active';
+      this.log(db, who, isNew ? 'create' : 'update', 'enterprise', o.pid + '/' + o.id, o.name); this.save(db); return {ok: true, enterprise: o};
+    }
+    if (action === 'deleteEnterprise') {
+      const o = db.enterprises.find(e => e.id === q.id); if (!o || !can(o.pid)) return {ok: false, error: 'ไม่มีสิทธิ์'};
+      o.status = 'deleted'; o.updated_at = this.ts(); this.log(db, who, 'delete', 'enterprise', o.pid + '/' + o.id, o.name); this.save(db); return {ok: true};
+    }
+    if (action === 'saveReports') {
+      const key = r => [r.pid, r.eid, r.period, r.year, r.period === 'M' ? +r.month : '', r.line, r.variety || ''].join('|');
+      let c = 0, up = 0, rm = 0; const out = [], ts = this.ts();
+      q.rows.forEach(d => {
+        if (!can(d.pid)) return;
+        const o = {...d, period: d.period === 'Y' ? 'Y' : 'M'}; if (o.period === 'Y') { o.month = ''; o.forecast_qty = ''; }
+        REP_FIELDS_NUM.forEach(k => { o[k] = has(o[k]) ? N(o[k]) : ''; });
+        const i = db.reports.findIndex(r => key(r) === key(o));
+        const empty = REP_FIELDS_NUM.every(k => o[k] === '') && !o.note && !o.factors && !o.reason;
+        if (empty) { if (i >= 0) { db.reports.splice(i, 1); rm++; } return; }
+        o.updated_at = ts;
+        if (i >= 0) { o.id = db.reports[i].id; db.reports[i] = o; up++; } else { o.id = this.id('R'); db.reports.push(o); c++; }
+        out.push(o);
+      });
+      this.log(db, who, 'save', 'reports', (q.rows[0] || {}).pid || '', `เพิ่ม ${c} แก้ ${up} ลบ ${rm} รายการ`); this.save(db);
+      return {ok: true, created: c, updated: up, removed: rm, rows: out, time: ts};
+    }
+    if (action === 'saveConfig') { db.config[q.key] = q.value; this.save(db); return {ok: true}; }
+    if (action === 'getLog') return {ok: true, log: db.log.filter(l => u.key === 'admin' ? (!q.pid || String(l.who).startsWith(q.pid) || String(l.ref).startsWith(q.pid)) : String(l.who).startsWith(u.key))};
+    if (action === 'resetPin') return {ok: true, key: q.key, pin: '123456'};
+    if (action === 'importSeed') {
+      let n = 0; q.rows.forEach(d => { if (!db.enterprises.some(e => e.pid === d.pid && e.name === d.name)) { db.enterprises.push({...d, id: this.id('E'), status: 'active', created_at: this.ts(), updated_at: this.ts()}); n++; } });
+      this.log(db, who, 'import-seed', 'enterprise', '', n + ' รายการ'); this.save(db); return {ok: true, added: n};
+    }
+    return {ok: false, error: 'unknown'};
+  }
+};
+const REP_FIELDS_NUM = ['qty','revenue','forecast_qty','cost','sold_qty','stock_qty','ch_local','ch_prov','ch_out','ch_online','ch_export','workers','market_qty','market_price'];
+const REP_FIELDS_TXT = ['unit','factors','impact','reason','ready','note','reporter'];
+
+/* ====================== Session ====================== */
+const Session = {
+  get() { const s = LS.get('session', null); if (s && s.exp > Date.now()) return s; return null; },
+  token() { return (this.get() || {}).token || ''; },
+  set(r) { LS.set('session', {key: r.key, name: r.name, token: r.token, exp: Date.now() + 11.5 * 3600e3}); },
+  clear() { LS.del('session'); },
+  can(pid) { const s = this.get(); return !!s && (s.key === 'admin' || s.key === pid); },
+  label() { const s = this.get(); if (!s) return ''; return s.key === 'admin' ? 'ผู้ดูแลระบบ' : PMAP[s.key].name; }
+};
+
+/* ====================== Store ====================== */
+const DB = {ents: [], reps: [], cfg: {}, loaded: false, time: null, error: null};
+async function loadData(force) {
+  const cache = LS.get('cache', null);
+  if (!force && cache && !DB.loaded) { Object.assign(DB, cache, {loaded: true, stale: true}); }
+  try {
+    const r = await API.get('bootstrap');
+    if (!r || !r.ok) throw new Error((r && r.error) || 'โหลดข้อมูลไม่สำเร็จ');
+    DB.ents = r.enterprises || []; DB.reps = (r.reports || []).map(normRep); DB.cfg = r.config || {}; DB.time = r.time; DB.loaded = true; DB.stale = false; DB.error = null;
+    LS.set('cache', {ents: DB.ents, reps: DB.reps, cfg: DB.cfg, time: DB.time});
+  } catch (e) { DB.error = e.message; DB.loaded = true; }
+  return DB;
+}
+function normRep(r) { r.year = +r.year; r.month = r.month === '' || r.month === null ? '' : +r.month; return r; }
+const ents = (pid, all) => DB.ents.filter(e => (!pid || e.pid === pid) && (all || e.status !== 'deleted'));
+const entById = id => DB.ents.find(e => e.id === id);
+const linesOf = pid => { const p = PMAP[pid]; const extra = (DB.cfg['lines_' + pid] || []).map(n => ({g: 'เพิ่มโดยหน่วยงาน', n})); return p.lines.concat(extra); };
+const lineGroup = (pid, ln) => (linesOf(pid).find(l => l.n === ln) || {}).g || '';
+const repsM = (f = {}) => DB.reps.filter(r => r.period === 'M' && (!f.pid || r.pid === f.pid) && (!f.y || r.year === f.y) && (!f.m || r.month === f.m) && (!f.d || (entById(r.eid) || {}).district === f.d) && (entById(r.eid) || {status: 'x'}).status !== 'deleted');
+const repsY = (f = {}) => DB.reps.filter(r => r.period === 'Y' && (!f.pid || r.pid === f.pid) && (!f.y || r.year === f.y) && (!f.d || (entById(r.eid) || {}).district === f.d) && (entById(r.eid) || {status: 'x'}).status !== 'deleted');
+const reported = r => has(r.qty) || has(r.revenue);
+function lastReportMonth() {
+  const m = DB.reps.filter(r => r.period === 'M' && reported(r)).map(r => r.year * 100 + r.month);
+  if (!m.length) return prevMonth();
+  const x = Math.max(...m); return {y: Math.floor(x / 100), m: x % 100};
+}
+function lastUpdate(pid) {
+  const t = DB.reps.filter(r => !pid || r.pid === pid).map(r => r.updated_at).concat(DB.ents.filter(e => !pid || e.pid === pid).map(e => e.updated_at)).filter(Boolean).sort();
+  return t[t.length - 1] || '';
+}
+/* ความครบถ้วนของทำเนียบ (ฟิลด์หลัก) */
+const ENT_KEYS = ['district','address','phone','products','price','raw_source','highlight','standards','sale_place','online_channel','problems','needs'];
+function entComplete(e) {
+  const keys = e.pid === 'p12' ? ['district','tambon','area_rai','trees','phone','member_status'] : ENT_KEYS;
+  return pct(keys.filter(k => String(e[k] ?? '').trim() !== '').length, keys.length);
+}
+/* ความครบถ้วนของปัจจัยในรายงาน 1 แถว */
+const FACTOR_KEYS = [['ปริมาณ/รายได้', r => has(r.qty) && has(r.revenue)], ['ต้นทุน', r => has(r.cost)], ['ขาย/คงเหลือ', r => has(r.sold_qty) || has(r.stock_qty)],
+  ['ช่องทางตลาด', r => CHANNEL_MIX.some(([k]) => has(r[k]))], ['แรงงาน', r => has(r.workers)], ['ปัจจัยที่ส่งผล', r => !!(r.factors || r.impact)]];
+const factorScore = r => FACTOR_KEYS.filter(([, f]) => f(r)).length;
+
+/* สถานะรายงานของสินค้า pid ในเดือน y/m */
+function statusOf(pid, y, m) {
+  const E = ents(pid); const R = repsM({pid, y, m}).filter(reported);
+  const by = new Set(R.map(r => r.eid));
+  const n = E.length, k = E.filter(e => by.has(e.id)).length;
+  const p = n ? pct(k, n) : 0;
+  const cls = !n ? 'na' : p >= 80 ? 'ok' : k > 0 ? 'part' : 'none';
+  return {n, k, p, cls, label: {na: 'ยังไม่มีทำเนียบ', ok: 'ครบถ้วน', part: 'บางส่วน', none: 'ยังไม่รายงาน'}[cls], missing: E.filter(e => !by.has(e.id))};
+}
+function statusYear(pid, y) {
+  const E = ents(pid); const by = new Set(repsY({pid, y}).filter(reported).map(r => r.eid));
+  const k = E.filter(e => by.has(e.id)).length; return {n: E.length, k, p: E.length ? pct(k, E.length) : 0};
+}
+/* ตรวจคุณภาพข้อมูล */
+function qualityIssues(pid, y, m) {
+  const out = [];
+  const R = repsM({pid, y, m});
+  R.forEach(r => {
+    const e = entById(r.eid); if (!e) return; const p = PMAP[r.pid]; const who = `${p.name} · ${e.name} · ${r.line}`;
+    if (has(r.revenue) && !has(r.qty)) out.push({t: 'w', pid: r.pid, m: 'มีรายได้แต่ไม่ระบุปริมาณผลผลิต', who});
+    if (has(r.qty) && !r.unit) out.push({t: 'b', pid: r.pid, m: 'ระบุปริมาณแต่ไม่ระบุหน่วย', who});
+    if (has(r.qty) && !has(r.revenue)) out.push({t: 'i', pid: r.pid, m: 'มีปริมาณแต่ไม่ระบุรายได้', who});
+    if (has(r.sold_qty) && has(r.qty) && N(r.sold_qty) > N(r.qty) * 1.5) out.push({t: 'i', pid: r.pid, m: 'ปริมาณจำหน่ายสูงกว่าปริมาณผลิตมาก (ตรวจสอบว่ามีสต็อกเดิมหรือหน่วยตรงกัน)', who});
+    const mix = sum(CHANNEL_MIX.map(([k]) => r[k])); if (mix && Math.abs(mix - 100) > 2) out.push({t: 'w', pid: r.pid, m: `สัดส่วนช่องทางตลาดรวม ${fmt(mix)}% (ควรเท่ากับ 100%)`, who});
+    const pv = addMonth(r.year, r.month, -1);
+    const prev = DB.reps.find(x => x.period === 'M' && x.eid === r.eid && x.line === r.line && (x.variety || '') === (r.variety || '') && x.year === pv.y && x.month === pv.m);
+    if (prev && has(prev.revenue) && has(r.revenue) && N(prev.revenue) > 0) {
+      const ch = (N(r.revenue) - N(prev.revenue)) / N(prev.revenue);
+      if (Math.abs(ch) >= 1 && !r.reason) out.push({t: 'i', pid: r.pid, m: `รายได้เปลี่ยนจากเดือนก่อน ${ch > 0 ? '+' : ''}${fmt(ch * 100)}% แต่ยังไม่ระบุเหตุผล`, who});
+    }
+  });
+  (pid ? [PMAP[pid]] : PRODUCTS).forEach(p => {
+    const E = ents(p.id);
+    if (!E.length) out.push({t: 'b', pid: p.id, m: 'ยังไม่มีรายชื่อกลุ่ม/ผู้ประกอบการในทำเนียบ', who: p.name});
+    const noPhone = E.filter(e => !e.phone && !p.individual).length; if (noPhone) out.push({t: 'i', pid: p.id, m: `ไม่มีเบอร์โทรศัพท์ ${noPhone} ราย`, who: p.name + ' · ทำเนียบ'});
+  });
+  return out;
+}
+
+/* ====================== charts ====================== */
+const charts = new Map();
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const valueLabels = {
+  id: 'vl', afterDatasetsDraw(c, a, o) {
+    if (o === false || (c.options.plugins.vl || {}).off) return;
+    const {ctx} = c; ctx.save(); ctx.font = '500 11.5px Kanit'; ctx.fillStyle = css('--ink2');
+    c.data.datasets.forEach((ds, i) => {
+      const meta = c.getDatasetMeta(i); if (meta.hidden) return;
+      if (c.config.type === 'line' && i > 0) return;
+      meta.data.forEach((el, j) => {
+        const v = ds.data[j]; if (v === null || v === undefined || v === 0) return;
+        const t = fmtB(v); const horiz = c.options.indexAxis === 'y';
+        if (c.config.type === 'bar' && horiz) { ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(t, el.x + 6, el.y); }
+        else if (c.config.type === 'bar') { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(t, el.x, el.y - 4); }
+        else { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(t, el.x, el.y - 8); }
+      });
+    });
+    ctx.restore();
+  }
+};
+function mkChart(el, cfg) {
+  if (!el || !window.Chart) return;
+  if (charts.has(el)) charts.get(el).destroy();
+  const ink2 = css('--ink2'), line = css('--line');
+  Chart.defaults.font.family = 'Kanit, Sarabun, sans-serif'; Chart.defaults.color = ink2;
+  cfg.options = Object.assign({responsive: true, maintainAspectRatio: false, animation: {duration: 500},
+    plugins: {legend: {display: cfg.data.datasets.length > 1, position: 'bottom', labels: {boxWidth: 12, boxHeight: 12, usePointStyle: true}},
+      tooltip: {backgroundColor: css('--ink'), titleColor: css('--bg'), bodyColor: css('--bg'), padding: 12, cornerRadius: 10, titleFont: {weight: 600},
+        callbacks: {label: x => ' ' + (x.dataset.label ? x.dataset.label + ': ' : '') + fmt(x.raw, 2) + (cfg.unit ? ' ' + cfg.unit : '')}}}}, cfg.options || {});
+  const sc = cfg.options.scales || (cfg.options.scales = {});
+  ['x', 'y'].forEach(a => { sc[a] = Object.assign({grid: {color: line, drawTicks: false}, border: {display: false}, ticks: {padding: 8, callback: function (v) { const l = this.getLabelForValue(v); return typeof l === 'number' || (cfg.options.indexAxis === 'y' ? a === 'x' : a === 'y') ? fmtB(v) : (String(l).length > 22 ? String(l).slice(0, 21) + '…' : l); }}}, sc[a] || {}); });
+  cfg.plugins = (cfg.plugins || []).concat(valueLabels);
+  charts.set(el, new Chart(el, cfg));
+}
+const alpha = (hex, a) => hex + Math.round(a * 255).toString(16).padStart(2, '0');
+function hbars(items, {unit = 'บาท', color, max, limit = 10} = {}) {
+  items = items.filter(x => x.v > 0).sort((a, b) => b.v - a.v).slice(0, limit);
+  if (!items.length) return emptyBox('ยังไม่มีข้อมูลในช่วงที่เลือก', 'เมื่อหน่วยงานบันทึกรายงาน ตัวเลขจะแสดงที่นี่อัตโนมัติ');
+  const mx = max || items[0].v;
+  return `<div class="hbars">${items.map(x => `<div class="hb"><span title="${esc(x.l)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${x.h || esc(x.l)}</span><div class="bar"><i style="width:${Math.max(2, x.v / mx * 100)}%;background:${x.c || color || 'var(--pri)'}"></i></div><span class="v">${fmt(x.v, 2)}${unit ? ' <small class="muted">' + unit + '</small>' : ''}</span></div>`).join('')}</div>`;
+}
+const emptyBox = (t, d, icon = 'chart') => `<div class="empty"><span class="ei">${ic(icon)}</span><b>${esc(t)}</b>${d ? `<span class="small">${d}</span>` : ''}</div>`;
+const ring = (p, c) => `<span class="ring" style="--p:${p};--c:${c || (p >= 80 ? 'var(--ok)' : p >= 40 ? 'var(--warn)' : 'var(--bad)')}" data-v="${p}%"></span>`;
+const stPill = s => `<span class="stp st-${s.cls}">${s.label}</span>`;
+const barCls = p => p >= 80 ? 'ok' : p > 0 ? 'warn' : 'bad';
+
+/* ====================== shell & router ====================== */
+const NAV = [['#/', 'home', 'หน้าแรก'], ['#/dashboard', 'chart', 'แดชบอร์ดข้อมูล'], ['#/status', 'pulse', 'สถานะข้อมูล'], ['#/entry', 'edit', 'กรอกข้อมูล'], ['#/guide', 'book', 'คู่มือ']];
+function renderHeader() {
+  const s = Session.get(), r = route().path[0] || '';
+  const act = h => (h === '#/' ? r === '' : h === '#/' + r) ? 'on' : '';
+  $('#hdr').innerHTML = `
+   <a class="brand" href="#/" aria-label="หน้าแรก"><span class="mk">${ic('lotus')}</span><span><b>ข้อมูล 12Plus+ หนองบัวลำภู</b><small>ระบบกรอกและติดตามข้อมูลสินค้าอัตลักษณ์ 14 รายการ</small></span></a>
+   <nav class="nav">${NAV.map(([h, i, l]) => `<a href="${h}" class="${act(h)}">${ic(i)}<span>${l}</span></a>`).join('')}</nav>
+   <div class="hdr-r">
+     ${DEMO ? `<span class="pill info" title="ยังไม่ได้เชื่อม Google Sheets — ข้อมูลเก็บในเบราว์เซอร์นี้"><span class="dot"></span>โหมดสาธิต</span>`
+       : DB.error ? `<span class="pill bad" title="${esc(DB.error)}"><span class="dot"></span>ออฟไลน์</span>` : `<span class="pill ok" title="ข้อมูลล่าสุด ${esc(thDate(DB.time))}"><span class="dot"></span>เชื่อมต่อแล้ว</span>`}
+     ${s ? `<button class="user" id="uMenu" title="ออกจากระบบ"><img src="${s.key === 'admin' ? 'img/icon-192.png' : img(s.key)}" alt=""><span>${esc(s.name)}</span>${ic('logout')}</button>` : ''}
+     <a class="ib" href="#/settings" title="ตั้งค่าระบบ" aria-label="ตั้งค่า">${ic('gear')}</a>
+     <button class="ib" id="thm" title="สลับโหมดสว่าง/มืด" aria-label="สลับธีม">${ic(document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon')}</button>
+   </div>`;
+  $('#bnav').innerHTML = NAV.slice(0, 4).concat([['#/settings', 'gear', 'ตั้งค่า']]).map(([h, i, l]) => `<a href="${h}" class="${act(h)}">${ic(i)}<span>${l.replace('แดชบอร์ด', '').replace('ข้อมูล', '') || l}</span></a>`).join('');
+  $('#thm').onclick = () => { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; LS.set('theme', t); renderHeader(); render(); };
+  if ($('#uMenu')) $('#uMenu').onclick = async () => { if (await confirmBox('ออกจากระบบ', `ออกจากระบบบัญชี <b>${esc(Session.label())}</b> ?`, 'ออกจากระบบ')) { Session.clear(); renderHeader(); render(); toast('ออกจากระบบแล้ว'); } };
+}
+function route() {
+  const h = location.hash.replace(/^#\/?/, ''); const [p, q] = h.split('?');
+  return {path: p.split('/').filter(Boolean), q: Object.fromEntries(new URLSearchParams(q || ''))};
+}
+function go(path, q) { const s = q ? '?' + new URLSearchParams(Object.entries(q).filter(([, v]) => v !== '' && v !== undefined && v !== null)) : ''; location.hash = '#/' + path + s; }
+function setQ(patch) { const r = route(); go(r.path.join('/'), {...r.q, ...patch}); }
+let leaveGuard = null;
+async function render() {
+  const r = route(), m = $('#main'); const [a, b] = r.path;
+  charts.forEach(c => c.destroy()); charts.clear();
+  document.title = 'ข้อมูล 12Plus+ หนองบัวลำภู';
+  if (!a) viewHome(m);
+  else if (a === 'dashboard') b && PMAP[b] ? viewProduct(m, b, r.q) : viewDash(m, r.q);
+  else if (a === 'status') viewStatus(m, r.q);
+  else if (a === 'entry') b && PMAP[b] ? viewWorkspace(m, b, r.q) : viewEntryPick(m);
+  else if (a === 'guide') viewGuide(m);
+  else if (a === 'settings') viewSettings(m);
+  else m.innerHTML = emptyBox('ไม่พบหน้าที่ต้องการ', '<a href="#/">กลับหน้าแรก</a>', 'search');
+  renderHeader();
+}
+const demoBanner = () => DEMO ? `<div class="banner demo">${ic('info')}<div><b>โหมดสาธิต</b> — ยังไม่ได้เชื่อม Google Sheets ข้อมูลที่กรอกจะเก็บไว้ในเบราว์เซอร์นี้เท่านั้น (รหัสผ่านทุกบัญชี <b>123456</b>) · ตั้งค่าการเชื่อมต่อได้ที่ <a href="#/settings">หน้าตั้งค่า</a></div></div>` : DB.error ? `<div class="banner warn">${ic('alert')}<div>เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (${esc(DB.error)}) — แสดงข้อมูลที่เก็บไว้ล่าสุด <button class="btn sm" onclick="loadData(true).then(render)">${ic('refresh')} ลองใหม่</button></div></div>` : '';
+
+/* ====================== HOME ====================== */
+function viewHome(m) {
+  const lm = lastReportMonth(), E = ents(), Rm = repsM({y: lm.y, m: lm.m}).filter(reported);
+  const nRep = new Set(Rm.map(r => r.eid)).size;
+  m.innerHTML = `${demoBanner()}
+  <section class="hero"><img src="img/hero.webp" alt="" fetchpriority="high">
+    <div>
+      <span class="eb">${ic('lotus')} 12Plus+ เกษตรมูลค่าสูง · ${CONFIG.PROVINCE}</span>
+      <h1>ข้อมูลเดียวกัน ทั้งจังหวัด<br><em>กรอกครั้งเดียว เห็นผลทันที</em></h1>
+      <p>ระบบกลางสำหรับหน่วยงานเจ้าของข้อมูลทั้ง 14 สินค้าอัตลักษณ์ บันทึกทำเนียบเครือข่าย ผลผลิต รายได้ ต้นทุน ตลาด และปัจจัยที่ส่งผล แทนแบบฟอร์ม Excel เดิม แล้วแสดงผลเป็นแดชบอร์ดให้ผู้บริหารเห็นภาพรวมได้ทันที</p>
+      <div class="row"><a class="btn p lg" href="#/entry">${ic('edit')} เริ่มกรอกข้อมูล</a><a class="btn lg" href="#/dashboard">${ic('chart')} ดูแดชบอร์ด</a></div>
+      <div class="stats">
+        <div><b class="num">14</b><span>สินค้าอัตลักษณ์</span></div>
+        <div><b class="num">${fmt(E.length)}</b><span>กลุ่ม/ผู้ประกอบการในทำเนียบ</span></div>
+        <div><b class="num">${fmt(nRep)}</b><span>ส่งรายงานเดือน ${ym(lm.y, lm.m)}</span></div>
+        <div><b class="num">${DB.time ? ago(lastUpdate()) : '–'}</b><span>อัปเดตล่าสุด</span></div>
+      </div>
+    </div>
+  </section>
+  <div class="grid g3 doors">
+    ${door('01', 'chart', 'linear-gradient(140deg,#C83C6E,#7A1238)', 'แดชบอร์ดแสดงผลข้อมูล', 'ภาพรวมรายได้ ผลผลิต ตลาด และแนวโน้มของทั้ง 14 สินค้า แยกตามอำเภอ ชนิดสินค้า และช่วงเวลา', ['เลือกดูรายเดือน / รายปี / รายอำเภอ', 'กดที่สินค้าเพื่อเจาะลึกรายกลุ่ม', 'สรุปประเด็นสำคัญเป็นภาษาที่อ่านเข้าใจง่าย'], '#/dashboard', 'เปิดแดชบอร์ด')}
+    ${door('02', 'pulse', 'linear-gradient(140deg,#2FA36B,#11613C)', 'แดชบอร์ดสถานะข้อมูล', 'ติดตามว่าหน่วยงานใดส่งข้อมูลแล้ว ครบกี่ราย ข้อมูลล่าสุดเมื่อไร และมีจุดใดที่ต้องตรวจสอบ', ['สีเขียว เหลือง แดง ดูแล้วรู้ทันที', 'ตารางความครบถ้วน 12 เดือน', 'รายชื่อกลุ่มที่ยังไม่ส่ง พร้อมเบอร์ติดตาม'], '#/status', 'ดูสถานะข้อมูล')}
+    ${door('03', 'edit', 'linear-gradient(140deg,#D69A2D,#8A5A0B)', 'ระบบกรอกข้อมูล', 'ครบทุกส่วนตามแบบรายงานของหน่วยงาน กรอกทีละกลุ่มหรือทั้งเดือนในตารางเดียว พร้อมตรวจความถูกต้องให้อัตโนมัติ', ['ทำเนียบเครือข่าย · รายเดือน · รายปีย้อนหลัง', 'บันทึกต้นทุน ตลาด แรงงาน และปัจจัยที่ส่งผล', 'วางข้อมูลจาก Excel / นำเข้า-ส่งออก CSV'], '#/entry', 'เข้าสู่ระบบกรอกข้อมูล')}
+  </div>
+  <div class="sec-t"><div><h2>14 สินค้าอัตลักษณ์</h2><p>เรียงตามบัญชีรายการข้อมูลของหน่วยงาน · จุดสีมุมขวาคือสถานะรายงานเดือน ${ymFull(lm.y, lm.m)}</p></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>ครบถ้วน</span><span><i style="background:var(--warn)"></i>บางส่วน</span><span><i style="background:var(--bad)"></i>ยังไม่รายงาน</span><span><i style="background:var(--line2)"></i>ยังไม่มีทำเนียบ</span></div></div>
+  <div class="strip">${PRODUCTS.map(p => { const s = statusOf(p.id, lm.y, lm.m); return `<a class="pcard" href="#/dashboard/${p.id}" style="--pc:${p.color}"><span class="no">${p.no}</span><span class="st" style="background:var(--${{ok: 'ok', part: 'warn', none: 'bad', na: 'line2'}[s.cls]})" title="${s.label}"></span><img src="${img(p.id)}" alt="" loading="lazy"><b>${esc(p.name)}</b><small>${fmt(s.n)} ${p.individual ? 'ราย' : 'กลุ่ม'}</small></a>`; }).join('')}</div>
+  <div class="sec-t"><div><h2>ขั้นตอนการใช้งานสำหรับหน่วยงาน</h2><p>ใช้เวลาไม่เกิน 10 นาทีต่อเดือน</p></div><a class="btn sm" href="#/guide">${ic('book')} อ่านคู่มือฉบับเต็ม</a></div>
+  <div class="steps">
+    <div class="step"><b>เลือกสินค้าและเข้าสู่ระบบ</b><p>ใช้รหัส 6 หลักของหน่วยงาน (ได้รับจากสำนักงานสถิติจังหวัด) แต่ละรหัสแก้ไขได้เฉพาะสินค้าของตนเอง</p></div>
+    <div class="step"><b>ตรวจทำเนียบเครือข่าย</b><p>เพิ่ม/แก้ไขกลุ่ม ผู้ประกอบการ ที่อยู่ เบอร์โทร ราคา มาตรฐาน ช่องทางขาย ปัญหาและความต้องการ</p></div>
+    <div class="step"><b>บันทึกรายงานประจำเดือน</b><p>ปริมาณ รายได้ ต้นทุน ช่องทางตลาด แรงงาน ปัจจัยที่ส่งผล และประมาณการเดือนถัดไป</p></div>
+    <div class="step"><b>ตรวจสถานะแล้วกดบันทึก</b><p>ระบบเตือนค่าผิดปกติ แสดงความครบถ้วน และอัปเดตแดชบอร์ดทันทีหลังบันทึก</p></div>
+  </div>`;
+}
+const door = (n, i, bg, t, d, li, href, go) => `<a class="door" href="${href}"><span class="n">${n}</span><span class="ic" style="background:${bg}">${ic(i)}</span><h3>${t}</h3><p>${d}</p><ul>${li.map(x => `<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul><span class="go">${go} ${ic('arrow')}</span></a>`;
+
+/* ====================== DASHBOARD: shared ====================== */
+function dashQ(q) {
+  const lm = lastReportMonth();
+  return {view: q.view === 'Y' ? 'Y' : 'M', y: +q.y || lm.y, m: q.m === undefined ? lm.m : +q.m, d: q.d || ''};
+}
+function getReps(Q, pid) { return (Q.view === 'Y' ? repsY({pid, y: Q.y, d: Q.d}) : repsM({pid, y: Q.y, m: Q.m || undefined, d: Q.d})).filter(reported); }
+function prevReps(Q, pid) {
+  if (Q.view === 'Y') return repsY({pid, y: Q.y - 1, d: Q.d}).filter(reported);
+  if (!Q.m) return repsM({pid, y: Q.y - 1, d: Q.d}).filter(reported);
+  const p = addMonth(Q.y, Q.m, -1); return repsM({pid, y: p.y, m: p.m, d: Q.d}).filter(reported);
+}
+const periodLabel = Q => Q.view === 'Y' ? 'ปี ' + Q.y + ' (รายงานรายปี)' : Q.m ? ymFull(Q.y, Q.m) : 'ทั้งปี ' + Q.y + ' (สะสมรายเดือน)';
+const prevLabel = Q => Q.view === 'Y' || !Q.m ? 'ปีก่อน' : 'เดือนก่อน';
+function yearsAvail() { const ys = uniq(DB.reps.map(r => +r.year)).concat(YEAR_BACK, [BE_NOW]); return uniq(ys).sort((a, b) => b - a); }
+function filterBar(Q, extra = '') {
+  return `<div class="filters">
+    <div class="fld"><span class="lbl">มุมมองข้อมูล</span><div class="seg" data-f="view"><button data-v="M" class="${Q.view === 'M' ? 'on' : ''}">รายเดือน</button><button data-v="Y" class="${Q.view === 'Y' ? 'on' : ''}">รายปี</button></div></div>
+    <div class="fld"><label class="lbl" for="fy">ปี พ.ศ.</label><select id="fy" class="in sm" data-f="y">${yearsAvail().map(y => `<option ${y === Q.y ? 'selected' : ''}>${y}</option>`).join('')}</select></div>
+    ${Q.view === 'M' ? `<div class="fld"><label class="lbl" for="fm">เดือน</label><select id="fm" class="in sm" data-f="m"><option value="0" ${!Q.m ? 'selected' : ''}>ทั้งปี (สะสม)</option>${MONTHS_FULL.map((n, i) => `<option value="${i + 1}" ${Q.m === i + 1 ? 'selected' : ''}>${n}</option>`).join('')}</select></div>` : ''}
+    <div class="fld"><label class="lbl" for="fd">อำเภอ</label><select id="fd" class="in sm" data-f="d"><option value="">ทุกอำเภอ</option>${DISTRICTS.map(d => `<option ${d === Q.d ? 'selected' : ''}>${d}</option>`).join('')}</select></div>
+    ${extra}<span class="sp"></span>
+    <div class="fld" style="min-width:auto"><span class="lbl">&nbsp;</span><div class="row"><button class="btn sm g" onclick="window.print()" title="พิมพ์/บันทึก PDF">${ic('print')} พิมพ์</button><button class="btn sm" id="reload" title="โหลดข้อมูลล่าสุด">${ic('refresh')} รีเฟรช</button></div></div>
+  </div>`;
+}
+function bindFilters(m) {
+  $$('[data-f]', m).forEach(el => {
+    if (el.classList.contains('seg')) el.onclick = e => { const b = e.target.closest('button'); if (b) setQ({[el.dataset.f]: b.dataset.v, m: b.dataset.v === 'Y' ? '' : undefined}); };
+    else el.onchange = () => setQ({[el.dataset.f]: el.value});
+  });
+  const r = $('#reload', m); if (r) r.onclick = async () => { r.disabled = true; await loadData(true); render(); toast('โหลดข้อมูลล่าสุดแล้ว'); };
+}
+const delta = (cur, prev, lbl) => { if (!prev) return `<span class="d">ไม่มีข้อมูล${lbl}ให้เปรียบเทียบ</span>`; const c = (cur - prev) / prev * 100; return `<span class="d"><b class="${c >= 0 ? 'up' : 'down'}">${c >= 0 ? '▲' : '▼'} ${fmt(Math.abs(c), 1)}%</b> เทียบ${lbl}</span>`; };
+const kpi = (icon, k, v, unit, d, c) => `<div class="card kpi"><div class="k"><span class="ic" ${c ? `style="background:${alpha(c, .14)};color:${c}"` : ''}>${ic(icon)}</span>${k}</div><div class="v">${v}${unit ? `<small>${unit}</small>` : ''}</div>${d || ''}</div>`;
+function mixOf(R) { // สัดส่วนช่องทาง ถ่วงด้วยรายได้
+  const out = CHANNEL_MIX.map(([k, l]) => ({l, v: 0})); let base = 0;
+  R.forEach(r => { const t = sum(CHANNEL_MIX.map(([k]) => r[k])); if (!t || !has(r.revenue)) return; base += N(r.revenue); CHANNEL_MIX.forEach(([k], i) => out[i].v += N(r.revenue) * (N(r[k]) || 0) / t); });
+  return {items: out, base};
+}
+function factorCount(R) { const c = {}; R.forEach(r => split(r.factors).forEach(f => c[f] = (c[f] || 0) + 1)); return Object.entries(c).map(([l, v]) => ({l, v})); }
+function issueCount(E, k) { const c = {}; E.forEach(e => split(e[k]).forEach(f => c[f] = (c[f] || 0) + 1)); return Object.entries(c).map(([l, v]) => ({l, v})); }
+function mixDonut(el, mix) {
+  const cols = ['#A3204F', '#D69A2D', '#2A6FB0', '#2FA36B', '#7A4528'];
+  mkChart(el, {type: 'doughnut', data: {labels: mix.items.map(x => x.l), datasets: [{data: mix.items.map(x => Math.round(x.v)), backgroundColor: cols, borderWidth: 2, borderColor: css('--card')}]},
+    options: {cutout: '62%', scales: {x: {display: false}, y: {display: false}}, plugins: {vl: {off: true}, legend: {display: true, position: 'right'}, tooltip: {callbacks: {label: x => ` ${x.label}: ${fmt(x.raw)} บาท (${pct(x.raw, mix.base)}%)`}}}}});
+}
+
+/* ====================== DASHBOARD: overview ====================== */
+function viewDash(m, q) {
+  const Q = dashQ(q);
+  const R = getReps(Q), P = prevReps(Q);
+  const rev = sum(R.map(r => r.revenue)), prev = sum(P.map(r => r.revenue)), cost = sum(R.map(r => r.cost));
+  const E = ents().filter(e => !Q.d || e.district === Q.d);
+  const repE = new Set(R.map(r => r.eid));
+  const byP = PRODUCTS.map(p => ({p, v: sum(R.filter(r => r.pid === p.id).map(r => r.revenue)), n: ents(p.id).filter(e => !Q.d || e.district === Q.d).length, k: new Set(R.filter(r => r.pid === p.id).map(r => r.eid)).size}));
+  const withData = byP.filter(x => x.k > 0).length;
+  const fc = Q.view === 'M' && Q.m ? R.filter(r => has(r.forecast_qty)) : [];
+  const mix = mixOf(R), fac = factorCount(R);
+  m.innerHTML = `${demoBanner()}
+  <div class="ph"><div><div class="crumb"><a href="#/">หน้าแรก</a> › แดชบอร์ดแสดงผลข้อมูล</div><h1>ภาพรวม 14 สินค้าอัตลักษณ์</h1><p>ข้อมูล <b>${periodLabel(Q)}</b>${Q.d ? ' · อำเภอ' + esc(Q.d) : ' · ทุกอำเภอ'} — ตัวเลขทั้งหมดรวมจากรายงานที่หน่วยงานบันทึกในระบบ อัปเดตล่าสุด ${esc(ago(lastUpdate()))}</p></div></div>
+  ${filterBar(Q)}
+  <div class="grid g4">
+    ${kpi('coin', 'รายได้รวม', fmtB(rev), 'บาท', delta(rev, prev, prevLabel(Q)))}
+    ${kpi('users', 'กลุ่ม/รายที่ส่งรายงาน', fmt(repE.size), '/ ' + fmt(E.length), `<div class="prog" style="margin-top:6px"><div class="bar ${barCls(pct(repE.size, E.length))}"><i style="width:${pct(repE.size, E.length)}%"></i></div><b class="small">${pct(repE.size, E.length)}%</b></div>`, '#2A6FB0')}
+    ${kpi('box', 'สินค้าที่มีข้อมูลในช่วงนี้', withData, '/ 14 สินค้า', `<span class="d">ยังไม่มีข้อมูล ${14 - withData} สินค้า · <a href="#/status">ดูสถานะ</a></span>`, '#B7862C')}
+    ${cost ? kpi('target', 'กำไรขั้นต้น (รายได้ − ต้นทุน)', fmtB(rev - cost), 'บาท', `<span class="d">อัตรากำไร ${fmt(pct(rev - cost, rev))}% จากกลุ่มที่ระบุต้นทุน</span>`, '#1E8A55')
+      : kpi('truck', 'ประมาณการผลผลิตเดือนถัดไป', fmt(new Set(fc.map(r => r.eid)).size), 'กลุ่มแจ้งไว้', `<span class="d">ใช้ประสานหาตลาดล่วงหน้า (พาณิชย์จังหวัด)</span>`, '#1E8A55')}
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card span2"><div class="ch"><h3>${ic('chart')} รายได้แยกตามสินค้า</h3><span class="small muted">เรียงจากมากไปน้อย · กดแท่งเพื่อดูรายละเอียด</span></div><p class="sub">สินค้าที่ยังไม่มีข้อมูลจะไม่แสดง เพื่อไม่ให้สับสน</p>
+      ${rev ? '<div class="chartbox tall"><canvas id="cP"></canvas></div>' : emptyBox('ยังไม่มีรายงานรายได้ใน' + periodLabel(Q), 'ลองเลือกช่วงเวลาอื่น หรือดู <a href="#/status">สถานะข้อมูล</a> ว่าหน่วยงานใดยังไม่ส่ง')}</div>
+    <div class="card"><div class="ch"><h3>${ic('star')} ประเด็นสำคัญ</h3></div><p class="sub">สรุปอัตโนมัติจากข้อมูลช่วงที่เลือก</p><ul class="insight">${insights(Q, R, P, byP, E, repE, fac).map(x => `<li><span class="ic">${ic(x[0])}</span><span>${x[1]}</span></li>`).join('')}</ul></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card span2"><div class="ch"><h3>${ic('pulse')} แนวโน้มรายได้รายเดือน ปี ${Q.y}</h3><span class="small muted">รวมทุกสินค้า${Q.d ? ' · อ.' + esc(Q.d) : ''}</span></div><p class="sub">เส้นทึบ = ปีที่เลือก · เส้นประ = ปีก่อนหน้า (ใช้ดูทิศทางและฤดูกาล)</p><div class="chartbox"><canvas id="cT"></canvas></div></div>
+    <div class="card"><div class="ch"><h3>${ic('pin')} รายได้ตามอำเภอ</h3></div><p class="sub">อำเภอที่ไม่มีข้อมูลจะไม่แสดง</p>${hbars(DISTRICTS.map(d => ({l: d, v: sum(R.filter(r => (entById(r.eid) || {}).district === d).map(r => r.revenue))})))}</div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><div class="ch"><h3>${ic('truck')} ตลาดปลายทาง</h3></div><p class="sub">สัดส่วนรายได้ตามช่องทางที่หน่วยงานระบุ (ถ่วงด้วยรายได้)</p>${mix.base ? '<div class="chartbox short"><canvas id="cM"></canvas></div>' : emptyBox('ยังไม่มีการระบุช่องทางตลาด', 'กรอกในส่วน "ปัจจัยและรายละเอียด" ของรายงาน', 'truck')}</div>
+    <div class="card"><div class="ch"><h3>${ic('sliders')} ปัจจัยที่ส่งผลต่อการผลิต</h3></div><p class="sub">จำนวนครั้งที่ถูกระบุในรายงานช่วงนี้</p>${hbars(fac.slice(), {unit: 'ครั้ง', color: 'var(--gold)'})}</div>
+    <div class="card"><div class="ch"><h3>${ic('alert')} ปัญหาที่พบบ่อย (ทำเนียบ)</h3></div><p class="sub">จากข้อมูลทำเนียบเครือข่ายทุกสินค้า</p>${hbars(issueCount(E, 'problems').slice(0, 8), {unit: 'กลุ่ม', color: '#C0352B'})}</div>
+  </div>
+  <div class="card" style="margin-top:16px;padding:0">
+    <div style="padding:18px 20px 6px" class="ch"><h3>${ic('list')} สรุปรายสินค้า</h3><span class="small muted">${periodLabel(Q)}</span></div>
+    <div class="tw" style="border:0;border-radius:0 0 var(--r) var(--r)"><table class="t"><thead><tr><th>#</th><th>สินค้า</th><th>หน่วยงานเจ้าของข้อมูล</th><th class="r">ทำเนียบ</th><th class="r">ส่งรายงาน</th><th class="r">รายได้ (บาท)</th><th>ชนิดที่ขายดีที่สุด</th><th>อัปเดตล่าสุด</th><th></th></tr></thead>
+    <tbody>${byP.map(({p, v, n, k}) => { const RR = R.filter(r => r.pid === p.id); const top = Object.entries(RR.reduce((a, r) => (a[r.line] = (a[r.line] || 0) + (N(r.revenue) || 0), a), {})).sort((a, b) => b[1] - a[1])[0];
+      return `<tr><td class="muted">${p.no}</td><td><div class="pn"><img class="pimg" src="${img(p.id)}" alt=""><div><b>${esc(p.name)}</b>${p.gi ? '<span class="tag gi">GI</span>' : `<small>${esc(p.en)}</small>`}</div></div></td><td class="small">${esc(p.agency)}</td><td class="r num">${fmt(n)}</td>
+      <td class="r num">${n ? `${fmt(k)} <span class="muted">(${pct(k, n)}%)</span>` : '–'}</td><td class="r num"><b>${v ? fmt(v) : '<span class="muted">–</span>'}</b></td><td class="small">${top && top[1] ? esc(top[0]) : '<span class="muted">–</span>'}</td><td class="small muted">${esc(ago(lastUpdate(p.id)))}</td><td><a class="btn sm" href="#/dashboard/${p.id}?${new URLSearchParams({view: Q.view, y: Q.y, m: Q.m, d: Q.d})}">ดู ${ic('arrow')}</a></td></tr>`; }).join('')}</tbody>
+    <tfoot><tr><td></td><td>รวม 14 สินค้า</td><td></td><td class="r">${fmt(E.length)}</td><td class="r">${fmt(repE.size)}</td><td class="r">${fmt(rev)}</td><td colspan="3"></td></tr></tfoot></table></div></div>`;
+  bindFilters(m);
+  const sorted = byP.filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  if (rev) mkChart($('#cP'), {type: 'bar', unit: 'บาท', data: {labels: sorted.map(x => x.p.name), datasets: [{data: sorted.map(x => x.v), backgroundColor: sorted.map(x => x.p.color), borderRadius: 6, barThickness: 22}]},
+    options: {indexAxis: 'y', layout: {padding: {right: 70}}, plugins: {legend: {display: false}}, onClick: (e, el) => { if (el[0]) go('dashboard/' + sorted[el[0].index].p.id, {view: Q.view, y: Q.y, m: Q.m, d: Q.d}); }, onHover: (e, el) => e.native.target.style.cursor = el.length ? 'pointer' : ''}});
+  trendChart($('#cT'), Q, null);
+  if (mix.base) mixDonut($('#cM'), mix);
+}
+function trendChart(el, Q, pid, color) {
+  const series = y => MONTHS.map((_, i) => { const v = sum(repsM({pid, y, m: i + 1, d: Q.d}).filter(reported).map(r => r.revenue)); return v || null; });
+  const cur = series(Q.y), prv = series(Q.y - 1); const c = color || css('--pri');
+  mkChart(el, {type: 'line', unit: 'บาท', data: {labels: MONTHS, datasets: [
+    {label: 'ปี ' + Q.y, data: cur, borderColor: c, backgroundColor: alpha(c.startsWith('#') ? c : '#A3204F', .12), fill: true, tension: .35, pointRadius: 4, pointHoverRadius: 6, spanGaps: true, borderWidth: 2.5},
+    {label: 'ปี ' + (Q.y - 1), data: prv, borderColor: css('--mute'), borderDash: [5, 5], pointRadius: 2, tension: .35, spanGaps: true, borderWidth: 1.5}]},
+    options: {plugins: {legend: {display: true}}, scales: {y: {beginAtZero: true}}}});
+}
+function insights(Q, R, P, byP, E, repE, fac) {
+  const out = []; const rev = sum(R.map(r => r.revenue)), prev = sum(P.map(r => r.revenue));
+  if (!R.length) { out.push(['info', `ยังไม่มีรายงานใน${periodLabel(Q)} — ทำเนียบมี ${fmt(E.length)} กลุ่ม/ราย รอหน่วยงานบันทึกข้อมูล`]); out.push(['pulse', `ดูได้ที่ <a href="#/status">สถานะข้อมูล</a> ว่าหน่วยงานใดยังไม่ส่ง พร้อมรายชื่อติดตาม`]); return out; }
+  const top = byP.filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  if (top[0]) out.push(['star', `<b>${esc(top[0].p.name)}</b> สร้างรายได้สูงสุด ${fmtB(top[0].v)} บาท คิดเป็น ${pct(top[0].v, rev)}% ของทั้งหมด`]);
+  if (prev) { const c = (rev - prev) / prev * 100; out.push([c >= 0 ? 'up' : 'pulse', `รายได้รวม${c >= 0 ? 'เพิ่มขึ้น' : 'ลดลง'} <b class="${c >= 0 ? 'up' : 'down'}">${fmt(Math.abs(c), 1)}%</b> เมื่อเทียบ${prevLabel(Q)}`]); }
+  out.push(['users', `ส่งรายงานแล้ว ${fmt(repE.size)} จาก ${fmt(E.length)} กลุ่ม/ราย (${pct(repE.size, E.length)}%)${pct(repE.size, E.length) < 80 ? ' — ควรติดตามเพิ่มเพื่อให้ภาพรวมแม่นยำ' : ''}`]);
+  const f = fac.sort((a, b) => b.v - a.v)[0]; if (f) out.push(['sliders', `ปัจจัยที่ถูกระบุบ่อยที่สุดคือ <b>${esc(f.l)}</b> (${f.v} ครั้ง)`]);
+  const dec = R.filter(r => r.impact === 'ลดลง').length; if (dec) out.push(['alert', `มี ${dec} รายการที่หน่วยงานแจ้งว่าผลผลิต/ยอดขาย<b>ลดลง</b> — ดูเหตุผลได้ในหน้ารายสินค้า`]);
+  return out.slice(0, 5);
+}
+
+/* ====================== DASHBOARD: product ====================== */
+function viewProduct(m, pid, q) {
+  const p = PMAP[pid], Q = dashQ(q);
+  const R = getReps(Q, pid), P = prevReps(Q, pid), E = ents(pid).filter(e => !Q.d || e.district === Q.d);
+  const rev = sum(R.map(r => r.revenue)), prev = sum(P.map(r => r.revenue)), cost = sum(R.map(r => r.cost));
+  const repE = new Set(R.map(r => r.eid));
+  document.title = p.name + ' · ข้อมูล 12Plus+';
+  // แยกตามชนิดสินค้า + หน่วย
+  const lines = {}; R.forEach(r => { const k = r.line + (r.variety ? ' · ' + r.variety : ''); const o = lines[k] || (lines[k] = {l: r.line, v: r.variety, g: lineGroup(pid, r.line), rev: 0, q: {}, f: {}}); o.rev += N(r.revenue) || 0; if (has(r.qty)) o.q[r.unit || 'หน่วย'] = (o.q[r.unit || 'หน่วย'] || 0) + N(r.qty); if (has(r.forecast_qty)) o.f[r.unit || 'หน่วย'] = (o.f[r.unit || 'หน่วย'] || 0) + N(r.forecast_qty); });
+  const L = Object.values(lines).sort((a, b) => b.rev - a.rev);
+  const fc = Q.view === 'M' && Q.m ? R.filter(r => has(r.forecast_qty) || has(r.market_qty)) : [];
+  const mix = mixOf(R), fac = factorCount(R);
+  const yrs = YEAR_BACK.concat(uniq(repsY({pid}).map(r => r.year))).filter((v, i, a) => a.indexOf(v) === i).sort();
+  const yRev = yrs.map(y => sum(repsY({pid, y, d: Q.d}).filter(reported).map(r => r.revenue)));
+  m.innerHTML = `${demoBanner()}
+  <div class="crumb"><a href="#/">หน้าแรก</a> › <a href="#/dashboard?${new URLSearchParams({view: Q.view, y: Q.y, m: Q.m, d: Q.d})}">แดชบอร์ด</a> › ${esc(p.name)}</div>
+  <section class="phero" style="--pc:${p.color}"><img src="${img(pid)}" alt="">
+    <div style="flex:1;min-width:0"><span class="en">สินค้าลำดับที่ ${p.no} · ${esc(p.en)}</span><h1>${esc(p.name)} ${p.gi ? '<span class="tag gi">สินค้า GI</span>' : ''}</h1>
+      <p>${esc(p.note || 'ข้อมูลการผลิตและรายได้ตามแบบรายงานของหน่วยงาน')}</p>
+      <div class="meta"><span class="pill">${ic('book')} ${esc(p.agency)}</span><span class="pill">${ic('users')} ${fmt(ents(pid).length)} ${p.individual ? 'ราย' : 'กลุ่ม'} · ${esc(p.member)}</span><span class="pill">${ic('box')} ${linesOf(pid).length} ชนิดสินค้า</span><span class="pill">${ic('clock')} อัปเดต ${esc(ago(lastUpdate(pid)))}</span></div></div>
+    <div class="row">${Session.can(pid) ? `<a class="btn p" href="#/entry/${pid}">${ic('edit')} กรอกข้อมูล</a>` : `<a class="btn" href="#/entry/${pid}">${ic('lock')} หน่วยงานกรอกข้อมูล</a>`}</div>
+  </section>
+  ${filterBar(Q, `<div class="fld"><label class="lbl" for="fp">สินค้า</label><select id="fp" class="in sm">${PRODUCTS.map(x => `<option value="${x.id}" ${x.id === pid ? 'selected' : ''}>${x.no}. ${esc(x.name)}</option>`).join('')}</select></div>`)}
+  <div class="grid g4">
+    ${kpi('coin', 'รายได้', fmtB(rev), 'บาท', delta(rev, prev, prevLabel(Q)), p.color)}
+    ${kpi('users', 'ส่งรายงานแล้ว', fmt(repE.size), '/ ' + fmt(E.length) + (p.individual ? ' ราย' : ' กลุ่ม'), `<div class="prog" style="margin-top:6px"><div class="bar ${barCls(pct(repE.size, E.length))}"><i style="width:${pct(repE.size, E.length)}%"></i></div><b class="small">${pct(repE.size, E.length)}%</b></div>`, '#2A6FB0')}
+    ${kpi('target', 'ต้นทุนการผลิต', cost ? fmtB(cost) : '–', cost ? 'บาท' : '', cost ? `<span class="d">กำไรขั้นต้น <b class="${rev - cost >= 0 ? 'up' : 'down'}">${fmtB(rev - cost)}</b> บาท (${fmt(pct(rev - cost, rev))}%)</span>` : '<span class="d">ยังไม่มีการระบุต้นทุน</span>', '#B7862C')}
+    ${kpi('users', 'แรงงาน/สมาชิกที่ร่วมผลิต', fmt(sum(R.map(r => r.workers)) || null), sum(R.map(r => r.workers)) ? 'คน' : '', `<span class="d">รวมจากรายงานที่ระบุจำนวนแรงงาน</span>`, '#1E8A55')}
+  </div>
+  <div class="card" style="margin-top:16px"><div class="ch"><h3>${ic('box')} ผลผลิตและรายได้แยกตามชนิดสินค้า</h3><span class="small muted">${periodLabel(Q)}</span></div><p class="sub">ปริมาณแสดงแยกตามหน่วยที่หน่วยงานรายงาน (ไม่นำหน่วยต่างกันมารวมกัน) · เรียงตามรายได้</p>
+    ${L.length ? `<div class="lineCards" style="--pc:${p.color}">${L.map(x => `<div class="lc"><span class="g">${esc(x.g || 'ชนิดสินค้า')}${x.v ? ' · ' + esc(x.v) : ''}</span><b>${esc(x.l)}</b><div class="v">${Object.entries(x.q).map(([u, v]) => `${fmt(v, 2)} <small>${esc(u)}</small>`).join(' · ') || '–'}</div><div class="r">รายได้ <b>${fmt(x.rev)}</b> บาท${Object.keys(x.f).length ? ` · คาดเดือนหน้า ${Object.entries(x.f).map(([u, v]) => fmt(v, 2) + ' ' + esc(u)).join(', ')}` : ''}</div></div>`).join('')}</div>` : emptyBox('ยังไม่มีรายงานใน' + periodLabel(Q), 'ชนิดสินค้าที่รองรับ: ' + linesOf(pid).map(l => esc(l.n)).join(' · '))}</div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card span2"><div class="ch"><h3>${ic('pulse')} แนวโน้มรายได้รายเดือน ปี ${Q.y}</h3></div><p class="sub">เทียบกับปีก่อนหน้า (เส้นประ)</p><div class="chartbox"><canvas id="cT"></canvas></div></div>
+    <div class="card"><div class="ch"><h3>${ic('cal')} รายได้รายปี (ย้อนหลัง)</h3></div><p class="sub">จากแบบรายงานรายปี ${yrs[0]}–${yrs[yrs.length - 1]}</p>${sum(yRev) ? '<div class="chartbox short"><canvas id="cY"></canvas></div>' : emptyBox('ยังไม่มีรายงานรายปี', 'บันทึกได้ในแท็บ "รายงานรายปี"', 'cal')}</div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><div class="ch"><h3>${ic('pin')} รายได้ตามอำเภอ</h3></div><p class="sub">${periodLabel(Q)}</p>${hbars(DISTRICTS.map(d => ({l: d, v: sum(R.filter(r => (entById(r.eid) || {}).district === d).map(r => r.revenue))})), {color: p.color})}</div>
+    <div class="card"><div class="ch"><h3>${ic('truck')} ตลาดปลายทาง</h3></div><p class="sub">ถ่วงด้วยรายได้</p>${mix.base ? '<div class="chartbox short"><canvas id="cM"></canvas></div>' : emptyBox('ยังไม่มีการระบุช่องทางตลาด', '', 'truck')}</div>
+    <div class="card"><div class="ch"><h3>${ic('sliders')} ปัจจัยที่ส่งผล</h3></div><p class="sub">ที่หน่วยงานระบุในรายงาน</p>${hbars(fac, {unit: 'ครั้ง', color: 'var(--gold)'})}
+      ${R.filter(r => r.reason).length ? `<details class="more" style="margin-top:10px"><summary>อ่านเหตุผลที่หน่วยงานระบุ (${R.filter(r => r.reason).length})</summary><ul class="insight" style="margin-top:8px">${R.filter(r => r.reason).slice(0, 12).map(r => `<li><span class="ic">${ic(r.impact === 'ลดลง' ? 'alert' : r.impact === 'เพิ่มขึ้น' ? 'up' : 'info')}</span><span><b>${esc((entById(r.eid) || {}).name || '')}</b> · ${esc(r.line)}<br><span class="small">${esc(r.reason)}</span></span></li>`).join('')}</ul></details>` : ''}</div>
+  </div>
+  ${fc.length ? `<div class="card" style="margin-top:16px;padding:0"><div style="padding:18px 20px 4px"><div class="ch"><h3>${ic('truck')} ผลผลิตที่พร้อมจำหน่ายเดือนถัดไป · ${ymFull(addMonth(Q.y, Q.m, 1).y, addMonth(Q.y, Q.m, 1).m)}</h3></div><p class="sub">สำหรับประสานหาตลาดล่วงหน้า · ติดต่อกลุ่มได้โดยตรง</p></div>
+    <div class="tw" style="border:0;border-radius:0 0 var(--r) var(--r);max-height:440px"><table class="t"><thead><tr><th>กลุ่ม/ผู้ประกอบการ</th><th>อำเภอ</th><th>ชนิดสินค้า</th><th class="r">คาดว่าจะผลิตได้</th><th class="r">ต้องการให้ช่วยหาตลาด</th><th class="r">ราคาที่ต้องการ</th><th>พร้อมขาย</th><th>ติดต่อ</th></tr></thead><tbody>
+    ${fc.slice().sort((a, b) => (N(b.market_qty) || 0) - (N(a.market_qty) || 0)).map(r => { const e = entById(r.eid) || {}; return `<tr><td><b>${esc(e.name)}</b></td><td>${esc(e.district)}</td><td>${esc(r.line)}${r.variety ? ' · ' + esc(r.variety) : ''}</td><td class="r num">${fmt(r.forecast_qty, 2)} ${esc(r.unit)}</td><td class="r num">${has(r.market_qty) ? fmt(r.market_qty, 2) + ' ' + esc(r.unit) : '–'}</td><td class="r num">${has(r.market_price) ? fmt(r.market_price, 2) + ' บ./' + esc(r.unit || 'หน่วย') : '–'}</td><td>${esc(r.ready || '–')}</td><td>${e.phone ? `<a href="tel:${esc(String(e.phone).split(',')[0])}">${esc(e.phone)}</a>` : '–'}</td></tr>`; }).join('')}</tbody></table></div></div>` : ''}
+  <div class="card" style="margin-top:16px;padding:0"><div style="padding:18px 20px 4px" class="ch"><h3>${ic('list')} รายงานรายกลุ่ม</h3><span class="small muted">${periodLabel(Q)} · ${R.length} รายการ</span></div>
+    ${R.length ? `<div class="tw" style="border:0;border-radius:0 0 var(--r) var(--r);max-height:520px"><table class="t"><thead><tr><th>กลุ่ม/ผู้ประกอบการ</th><th>อำเภอ</th>${Q.view === 'M' && !Q.m ? '<th>เดือน</th>' : ''}<th>ชนิดสินค้า</th><th class="r">ปริมาณ</th><th class="r">รายได้ (บาท)</th><th class="r">ราคาเฉลี่ย/หน่วย</th><th class="r">ต้นทุน</th><th>ปัจจัย</th><th>ทิศทาง</th></tr></thead><tbody>
+    ${R.slice().sort((a, b) => (N(b.revenue) || 0) - (N(a.revenue) || 0)).map(r => { const e = entById(r.eid) || {}; return `<tr><td>${esc(e.name)}</td><td>${esc(e.district)}</td>${Q.view === 'M' && !Q.m ? `<td>${ym(r.year, r.month)}</td>` : ''}<td>${esc(r.line)}${r.variety ? ` <span class="tag">${esc(r.variety)}</span>` : ''}</td><td class="r num">${fmt(r.qty, 2)} <span class="muted small">${esc(r.unit)}</span></td><td class="r num"><b>${fmt(r.revenue)}</b></td><td class="r num">${has(r.qty) && has(r.revenue) && N(r.qty) ? fmt(N(r.revenue) / N(r.qty), 2) : '–'}</td><td class="r num">${fmt(r.cost)}</td><td class="small">${esc(split(r.factors).slice(0, 2).join(', ')) || '<span class="muted">–</span>'}</td><td>${r.impact ? `<span class="stp ${r.impact === 'เพิ่มขึ้น' ? 'st-ok' : r.impact === 'ลดลง' ? 'st-none' : 'st-na'}">${esc(r.impact)}</span>` : '–'}</td></tr>`; }).join('')}</tbody></table></div>` : `<div style="padding:0 20px 20px">${emptyBox('ยังไม่มีรายงาน', '')}</div>`}</div>
+  ${pid === 'p12' ? coffeePanel(E) : ''}
+  <div class="sec-t"><div><h2>ทำเนียบเครือข่าย${p.individual ? 'สมาชิก' : 'กลุ่ม/ผู้ประกอบการ'}</h2><p>${fmt(E.length)} ${p.individual ? 'ราย' : 'กลุ่ม'}${Q.d ? ' ในอำเภอ' + esc(Q.d) : ''} · ${esc(p.group || '')}</p></div><div class="row"><input class="in sm" id="eq" placeholder="ค้นหาชื่อ ตำบล หรือผลิตภัณฑ์" style="width:260px"></div></div>
+  <div class="ent-grid" id="eg"></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="ch"><h3>${ic('alert')} ปัญหาและอุปสรรค</h3></div><p class="sub">จากทำเนียบเครือข่าย</p>${p.groupIssues ? `<ul class="insight">${p.groupIssues.problems.map(x => `<li><span class="ic">${ic('alert')}</span><span>${esc(x)}</span></li>`).join('')}</ul><p class="small muted">ที่มา: ${esc(p.groupIssues.src)}</p>` : hbars(issueCount(E, 'problems'), {unit: 'กลุ่ม', color: '#C0352B'})}</div>
+    <div class="card"><div class="ch"><h3>${ic('target')} ความต้องการสนับสนุน</h3></div><p class="sub">ใช้วางแผนช่วยเหลือของจังหวัด</p>${p.groupIssues ? `<ul class="insight">${p.groupIssues.needs.map(x => `<li><span class="ic">${ic('target')}</span><span>${esc(x)}</span></li>`).join('')}</ul>` : hbars(issueCount(E, 'needs'), {unit: 'กลุ่ม', color: '#2A6FB0'})}</div>
+  </div>`;
+  bindFilters(m); $('#fp').onchange = e => go('dashboard/' + e.target.value, {view: Q.view, y: Q.y, m: Q.m, d: Q.d});
+  trendChart($('#cT'), Q, pid, p.color);
+  if (sum(yRev)) mkChart($('#cY'), {type: 'bar', unit: 'บาท', data: {labels: yrs.map(String), datasets: [{data: yRev.map(v => v || null), backgroundColor: yrs.map((_, i) => alpha(p.color, .45 + .55 * i / yrs.length)), borderRadius: 8, maxBarThickness: 46}]}, options: {plugins: {legend: {display: false}}, layout: {padding: {top: 18}}, scales: {y: {beginAtZero: true}}}});
+  if (mix.base) mixDonut($('#cM'), mix);
+  const drawE = () => { const t = ($('#eq').value || '').trim(); const list = E.filter(e => !t || [e.name, e.tambon, e.district, e.products].join(' ').includes(t)); $('#eg').innerHTML = list.length ? list.map(entCard).join('') : emptyBox('ไม่พบรายชื่อ', '', 'users'); };
+  $('#eq').oninput = debounce(drawE, 150); drawE();
+}
+function entCard(e) {
+  const p = PMAP[e.pid];
+  return `<div class="ent"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><b style="flex:1">${esc(e.name)}</b>${ring(entComplete(e))}</div>
+   <div class="l">${ic('pin')}<span>${esc([e.address, e.tambon && !String(e.address || '').includes(e.tambon) ? 'ต.' + e.tambon : '', 'อ.' + (e.district || '–')].filter(Boolean).join(' '))}</span></div>
+   ${e.phone ? `<div class="l">${ic('phone')}<a href="tel:${esc(String(e.phone).split(',')[0])}">${esc(e.phone)}</a></div>` : ''}
+   ${e.products ? `<div class="l">${ic('box')}<span>${esc(e.products)}${has(e.price) ? ` · <b>${fmt(e.price)}</b> ${esc(e.price_unit || 'บาท')}` : ''}</span></div>` : ''}
+   ${e.pid === 'p12' ? `<div class="l">${ic('leaf')}<span>${has(e.area_rai) ? fmt(e.area_rai) + ' ไร่' : '–'} · ${has(e.trees) ? fmt(e.trees) + ' ต้น' : '–'}${e.member_status ? ' · ' + esc(e.member_status) : ''}</span></div>` : ''}
+   ${e.standards || e.online_channel || e.sale_place ? `<div class="chips">${split(e.standards).map(s => `<span class="chip static on">${esc(s)}</span>`).join('')}${split(e.sale_place).concat(split(e.online_channel)).map(s => `<span class="chip static">${esc(s)}</span>`).join('')}</div>` : ''}
+   ${e.online_link ? `<div class="l">${ic('link')}<a href="${esc(e.online_link)}" target="_blank" rel="noopener">ช่องทางออนไลน์</a></div>` : ''}
+   ${!e.products && !e.phone && e.pid !== 'p12' ? `<span class="small muted">ข้อมูลทำเนียบยังไม่ครบ</span>` : ''}</div>`;
+}
+function coffeePanel(E) {
+  const s = k => sum(E.map(e => e[k]));
+  const old = E.filter(e => !String(e.member_status || '').includes('ใหม่')), nw = E.filter(e => String(e.member_status || '').includes('ใหม่'));
+  return `<div class="card" style="margin-top:16px"><div class="ch"><h3>${ic('leaf')} ศักยภาพการผลิตตามทำเนียบเครือข่าย</h3><span class="small muted">กลุ่มกาแฟเพื่อนภูซาง ต.บุญทัน อ.สุวรรณคูหา</span></div>
+   <p class="sub">ผลรวมจากตัวเลขในทำเนียบที่หน่วยงานส่ง (ทำเนียบไม่ได้ระบุปีของผลผลิต จึงแสดงแยกจากรายงานรายเดือน/รายปี)</p>
+   <div class="grid g5">${[['พื้นที่ปลูก', s('area_rai'), 'ไร่'], ['จำนวนต้น', s('trees'), 'ต้น'], ['ผลสด (เชอร์รี่)', s('base_cherry'), 'กก.'], ['กาแฟทั้งเปลือก', s('base_parchment'), 'กก.'], ['สารกาแฟ', s('base_green'), 'กก.']].map(([l, v, u]) => `<div class="lc" style="--pc:#7A4528"><span class="g">ตามทำเนียบ</span><b>${l}</b><div class="v">${fmt(v)} <small>${u}</small></div></div>`).join('')}</div>
+   <p class="small muted" style="margin:12px 0 0">สมาชิกเดิม ${old.length} ราย · สมาชิกใหม่ที่จะเข้าร่วมปี 2569 ${nw.length} ราย</p></div>`;
+}
+
+/* ====================== STATUS DASHBOARD ====================== */
+function viewStatus(m, q) {
+  const lm = lastReportMonth(); const y = +q.y || lm.y, mo = +q.m || lm.m;
+  const S = PRODUCTS.map(p => ({p, s: statusOf(p.id, y, mo), ys: YEAR_BACK.map(yy => statusYear(p.id, yy)), E: ents(p.id), up: lastUpdate(p.id)}));
+  const tot = S.reduce((a, x) => (a.n += x.s.n, a.k += x.s.k, a), {n: 0, k: 0});
+  const cnt = c => S.filter(x => x.s.cls === c).length;
+  const issues = qualityIssues(null, y, mo);
+  const dirC = Math.round(sum(ents().map(entComplete)) / Math.max(1, ents().length));
+  const factorAvg = (() => { const R = repsM({y, m: mo}).filter(reported); return R.length ? Math.round(sum(R.map(factorScore)) / R.length / FACTOR_KEYS.length * 100) : 0; })();
+  m.innerHTML = `${demoBanner()}
+  <div class="ph"><div><div class="crumb"><a href="#/">หน้าแรก</a> › แดชบอร์ดสถานะข้อมูล</div><h1>สถานะการส่งข้อมูลของหน่วยงาน</h1><p>ติดตามความครบถ้วนและความเป็นปัจจุบันของข้อมูล ${ymFull(y, mo)} — <b>สีเขียว</b> ส่งครบ ≥ 80% · <b>สีเหลือง</b> ส่งบางส่วน · <b>สีแดง</b> ยังไม่ส่ง · <b>สีเทา</b> ยังไม่มีทำเนียบ</p></div></div>
+  <div class="filters">
+    <div class="fld"><label class="lbl" for="sy">ปี พ.ศ.</label><select id="sy" class="in sm">${yearsAvail().map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl" for="sm">เดือนที่ตรวจสถานะ</label><select id="sm" class="in sm">${MONTHS_FULL.map((n, i) => `<option value="${i + 1}" ${mo === i + 1 ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <span class="sp"></span><div class="fld" style="min-width:auto"><span class="lbl">&nbsp;</span><div class="row"><button class="btn sm" id="exS">${ic('dl')} ส่งออกรายชื่อที่ยังไม่ส่ง</button><button class="btn sm" id="reload">${ic('refresh')} รีเฟรช</button></div></div>
+  </div>
+  <div class="grid g5">
+    ${kpi('pulse', 'ความครบถ้วนรวม', pct(tot.k, tot.n) + '%', '', `<div class="prog" style="margin-top:6px"><div class="bar ${barCls(pct(tot.k, tot.n))}"><i style="width:${pct(tot.k, tot.n)}%"></i></div></div><span class="d">${fmt(tot.k)} จาก ${fmt(tot.n)} กลุ่ม/ราย</span>`)}
+    ${kpi('checkc', 'ส่งครบถ้วน', cnt('ok'), 'สินค้า', '<span class="d">ส่งตั้งแต่ 80% ของทำเนียบ</span>', '#1E8A55')}
+    ${kpi('clock', 'ส่งบางส่วน', cnt('part'), 'สินค้า', '<span class="d">ควรติดตามเพิ่ม</span>', '#B8740B')}
+    ${kpi('alert', 'ยังไม่ส่ง / ไม่มีทำเนียบ', cnt('none') + ' / ' + cnt('na'), 'สินค้า', '<span class="d">ต้องประสานหน่วยงาน</span>', '#C0352B')}
+    ${kpi('sliders', 'ความครบของข้อมูลประกอบ', factorAvg + '%', '', `<span class="d">ปัจจัยในรายงาน · ทำเนียบครบ ${dirC}%</span>`, '#2A6FB0')}
+  </div>
+  <div class="card" style="margin-top:16px;padding:0"><div style="padding:18px 20px 4px" class="ch"><h3>${ic('list')} สถานะรายสินค้า</h3><div class="legend"><span><i style="background:var(--ok)"></i>ครบถ้วน</span><span><i style="background:var(--warn)"></i>บางส่วน</span><span><i style="background:var(--bad)"></i>ยังไม่ส่ง</span></div></div>
+  <div class="tw" style="border:0;border-radius:0 0 var(--r) var(--r)"><table class="t"><thead><tr><th>#</th><th>สินค้า / หน่วยงาน</th><th class="c">ทำเนียบ</th><th style="min-width:200px">รายงาน ${ym(y, mo)}</th><th class="c">สถานะ</th><th>รายงานรายปีย้อนหลัง</th><th>อัปเดตล่าสุด</th><th></th></tr></thead><tbody>
+  ${S.map(({p, s, ys, E, up}) => `<tr><td class="muted">${p.no}</td><td><div class="pn"><img class="pimg" src="${img(p.id)}" alt=""><div><b>${esc(p.name)}</b><small>${esc(p.agency)}</small></div></div></td>
+    <td class="c"><div class="row" style="justify-content:center;flex-wrap:nowrap">${ring(E.length ? Math.round(sum(E.map(entComplete)) / E.length) : 0)}<span class="small"><b>${fmt(E.length)}</b> ${p.individual ? 'ราย' : 'กลุ่ม'}</span></div></td>
+    <td>${s.n ? `<div class="prog"><div class="bar ${barCls(s.p)}"><i style="width:${s.p}%"></i></div><b class="small num">${s.k}/${s.n}</b></div>` : '<span class="small muted">—</span>'}</td>
+    <td class="c">${stPill(s)}</td>
+    <td><div class="ydots">${ys.map((x, i) => `<span class="${x.k && x.k >= x.n * .8 ? 'on' : x.k ? 'part' : ''}" title="ปี ${YEAR_BACK[i]}: ${x.k}/${x.n}">${YEAR_BACK[i]}</span>`).join('')}</div></td>
+    <td class="small ${up ? '' : 'muted'}">${esc(ago(up))}</td>
+    <td><div class="row" style="flex-wrap:nowrap">${s.missing.length && s.n ? `<button class="btn sm" data-miss="${p.id}">ยังไม่ส่ง ${s.missing.length}</button>` : ''}<a class="btn sm g" href="#/entry/${p.id}" title="กรอกข้อมูล">${ic('edit')}</a></div></td></tr>`).join('')}</tbody></table></div></div>
+  <div class="card" style="margin-top:16px"><div class="ch"><h3>${ic('grid')} ความครบถ้วนรายเดือน ปี ${y}</h3><div class="legend"><span><i style="background:var(--ok)"></i>≥ 80%</span><span><i style="background:color-mix(in oklab,var(--ok) 28%,var(--card))"></i>50–79%</span><span><i style="background:var(--warn-soft)"></i>1–49%</span><span><i style="background:var(--bad-soft)"></i>0%</span><span><i style="border:1px dashed var(--line2)"></i>ยังไม่ถึงกำหนด</span></div></div>
+    <p class="sub">ตัวเลขในช่อง = % ของกลุ่ม/รายในทำเนียบที่ส่งรายงานเดือนนั้น · ใช้ดูว่าหน่วยงานส่งต่อเนื่องหรือไม่</p>
+    <div style="overflow:auto"><div class="heat"><div></div>${MONTHS.map(x => `<div class="h">${x}</div>`).join('')}
+    ${PRODUCTS.map(p => `<div class="n"><img src="${img(p.id)}" alt="">${esc(p.name)}</div>${MONTHS.map((_, i) => { const fut = (y - 543) * 12 + i > now.getFullYear() * 12 + now.getMonth() - 1; if (fut) return '<div class="c fut">·</div>'; const s = statusOf(p.id, y, i + 1); if (!s.n) return '<div class="c" title="ยังไม่มีทำเนียบ">–</div>'; const l = s.p >= 80 ? 3 : s.p >= 50 ? 2 : s.p > 0 ? 1 : 0; return `<div class="c l${l}" title="${esc(p.name)} ${MONTHS_FULL[i]}: ส่ง ${s.k}/${s.n}">${s.p}%</div>`; }).join('')}`).join('')}</div></div></div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card"><div class="ch"><h3>${ic('alert')} จุดที่ควรตรวจสอบ</h3><span class="pill ${issues.length ? 'warn' : 'ok'}">${issues.length} รายการ</span></div><p class="sub">ระบบตรวจอัตโนมัติจากข้อมูล ${ym(y, mo)} และทำเนียบ</p>
+      <div style="max-height:420px;overflow:auto">${issues.length ? issues.slice(0, 80).map(x => `<div class="issue ${x.t}"><span class="ic">${ic(x.t === 'b' ? 'alert' : x.t === 'w' ? 'alert' : 'info')}</span><div><b style="font:500 14px var(--f-h)">${esc(x.m)}</b><div class="small muted">${esc(x.who)}</div></div><span class="sp"></span><a class="btn sm g" href="#/entry/${x.pid}">แก้ไข</a></div>`).join('') : emptyBox('ไม่พบจุดผิดปกติ', 'ข้อมูลผ่านการตรวจทั้งหมด', 'checkc')}</div></div>
+    <div class="card"><div class="ch"><h3>${ic('info')} เกณฑ์การตรวจสถานะ</h3></div><p class="sub">ใช้เกณฑ์เดียวกันทุกสินค้า</p>
+      <ul class="insight">
+        <li><span class="ic">${ic('users')}</span><span><b>ความครบถ้วน</b> = จำนวนกลุ่ม/รายที่มีปริมาณหรือรายได้ในเดือนนั้น ÷ จำนวนในทำเนียบ (ไม่นับรายการที่ลบ)</span></li>
+        <li><span class="ic">${ic('book')}</span><span><b>วงแหวนทำเนียบ</b> = ค่าเฉลี่ยการกรอกข้อมูลสำคัญ 12 ช่อง เช่น อำเภอ ที่อยู่ เบอร์โทร ผลิตภัณฑ์ ราคา มาตรฐาน ช่องทางขาย ปัญหา</span></li>
+        <li><span class="ic">${ic('sliders')}</span><span><b>ข้อมูลประกอบ</b> = รายงานแต่ละแถวกรอกครบ 6 มิติหรือไม่: ปริมาณ/รายได้ ต้นทุน การขาย/คงเหลือ ช่องทางตลาด แรงงาน ปัจจัยที่ส่งผล</span></li>
+        <li><span class="ic">${ic('alert')}</span><span><b>จุดที่ควรตรวจสอบ</b> เช่น ไม่ระบุหน่วย มีรายได้แต่ไม่มีปริมาณ รายได้เปลี่ยน ≥ 100% โดยไม่ระบุเหตุผล สัดส่วนช่องทางรวมไม่เท่ากับ 100%</span></li>
+        <li><span class="ic">${ic('cal')}</span><span>กำหนดส่งรายงานประจำเดือน: <b>ภายในวันที่ 10 ของเดือนถัดไป</b> (ปรับได้ตามที่จังหวัดกำหนด)</span></li>
+      </ul></div>
+  </div>`;
+  $('#sy').onchange = e => setQ({y: e.target.value}); $('#sm').onchange = e => setQ({m: e.target.value});
+  $('#reload').onclick = async () => { await loadData(true); render(); toast('โหลดข้อมูลล่าสุดแล้ว'); };
+  $$('[data-miss]', m).forEach(b => b.onclick = () => { const p = PMAP[b.dataset.miss], s = statusOf(p.id, y, mo);
+    modal({title: `${p.name} · ยังไม่ส่งรายงาน ${ymFull(y, mo)}`, wide: false, body: `<p class="sub" style="margin-top:0">${s.missing.length} จาก ${s.n} ${p.individual ? 'ราย' : 'กลุ่ม'} · หน่วยงาน: ${esc(p.agency)}</p><div class="tw" style="max-height:60vh"><table class="t"><thead><tr><th>ชื่อ</th><th>อำเภอ</th><th>โทร</th></tr></thead><tbody>${s.missing.map(e => `<tr><td>${esc(e.name)}</td><td>${esc(e.district)}</td><td>${e.phone ? `<a href="tel:${esc(String(e.phone).split(',')[0])}">${esc(e.phone)}</a>` : '–'}</td></tr>`).join('')}</tbody></table></div>`,
+      foot: `<a class="btn p" href="#/entry/${p.id}?tab=month&y=${y}&m=${mo}" data-x>${ic('edit')} ไปกรอกข้อมูล</a>`}); });
+  $('#exS').onclick = () => { const rows = [['สินค้า', 'หน่วยงาน', 'ชื่อกลุ่ม/ผู้ประกอบการ', 'อำเภอ', 'โทรศัพท์', 'เดือน']]; S.forEach(({p, s}) => s.missing.forEach(e => rows.push([p.name, p.agency, e.name, e.district, e.phone, ymFull(y, mo)]))); download(`ยังไม่ส่งรายงาน_${y}-${String(mo).padStart(2, '0')}.csv`, toCSV(rows)); };
+}
+
+/* ====================== ENTRY: pick product ====================== */
+function viewEntryPick(m) {
+  const s = Session.get(), lm = prevMonth();
+  m.innerHTML = `${demoBanner()}
+  <div class="ph"><div><div class="crumb"><a href="#/">หน้าแรก</a> › ระบบกรอกข้อมูล</div><h1>ระบบกรอกข้อมูล</h1><p>เลือกสินค้าที่หน่วยงานรับผิดชอบ แล้วเข้าสู่ระบบด้วยรหัส 6 หลัก ทุกการแก้ไขจะบันทึกชื่อผู้กรอกและเวลาไว้เพื่อตรวจสอบย้อนหลัง</p></div>
+   ${s ? `<span class="pill ok"><span class="dot"></span>เข้าสู่ระบบ: ${esc(Session.label())} · ${esc(s.name)}</span>` : `<button class="btn" id="adm">${ic('lock')} เข้าสู่ระบบผู้ดูแล</button>`}</div>
+  <div class="steps" style="margin-bottom:20px">
+    <div class="step"><b>เลือกสินค้า</b><p>กดการ์ดสินค้าด้านล่าง</p></div>
+    <div class="step"><b>ใส่ชื่อผู้กรอกและรหัส</b><p>ระบบจำการเข้าสู่ระบบไว้ 12 ชั่วโมง</p></div>
+    <div class="step"><b>กรอกทำเนียบ → รายเดือน → รายปี</b><p>ทำตามเช็กลิสต์ในหน้าภาพรวมของสินค้า</p></div>
+    <div class="step"><b>กดบันทึก</b><p>แดชบอร์ดอัปเดตทันที</p></div>
+  </div>
+  <div class="pick">${PRODUCTS.map(p => { const st = statusOf(p.id, lm.y, lm.m); return `<a class="pk" href="#/entry/${p.id}" style="--pc:${p.color}"><img src="${img(p.id)}" alt=""><div><b>${p.no}. ${esc(p.name)}</b><small>${esc(p.agency)}</small><small style="margin-top:4px">${stPill(st)} <span class="muted">${ym(lm.y, lm.m)} ${st.n ? st.k + '/' + st.n : ''}</span></small></div><span class="lk">${ic(Session.can(p.id) ? 'unlock' : 'lock')}</span></a>`; }).join('')}</div>`;
+  const a = $('#adm'); if (a) a.onclick = () => loginBox('admin');
+}
+function loginBox(key, after) {
+  const label = key === 'admin' ? 'ผู้ดูแลระบบ (สำนักงานสถิติจังหวัด)' : PMAP[key].name + ' · ' + PMAP[key].agency;
+  modal({title: 'เข้าสู่ระบบกรอกข้อมูล', icon: 'lock', body: `
+    <p style="margin:0 0 14px">บัญชี: <b>${esc(label)}</b></p>
+    <label class="lbl" for="lgN">ชื่อ-สกุล ผู้กรอกข้อมูล <span class="req">*</span></label><input id="lgN" class="in" autocomplete="name" placeholder="เช่น นางสาวสมใจ ใจดี" value="${esc(LS.get('lastName', ''))}">
+    <div class="hint">ใช้บันทึกเป็น "ผู้รายงานข้อมูล" และประวัติการแก้ไข</div>
+    <label class="lbl" style="margin-top:16px">รหัสผ่าน 6 หลัก <span class="req">*</span></label>
+    <div class="pin">${[0, 1, 2, 3, 4, 5].map(i => `<input inputmode="numeric" maxlength="1" aria-label="รหัสหลักที่ ${i + 1}" data-i="${i}">`).join('')}</div>
+    <div class="hint" style="text-align:center">${DEMO ? 'โหมดสาธิต: รหัส <b>123456</b>' : 'ไม่มีรหัส? ติดต่อสำนักงานสถิติจังหวัดหนองบัวลำภู โทร 0 4231 6736'}</div>
+    <div id="lgE" class="small" style="color:var(--bad);text-align:center;margin-top:8px"></div>
+    ${key !== 'admin' ? `<p class="small muted" style="text-align:center;margin:14px 0 0">เป็นผู้ดูแลระบบ? <a href="#" id="lgA">เข้าสู่ระบบด้วยรหัสผู้ดูแล</a></p>` : ''}`,
+    foot: `<button class="btn g" data-x>ยกเลิก</button><button class="btn p" id="lgB">${ic('unlock')} เข้าสู่ระบบ</button>`,
+    onOpen(ov, close) {
+      const ins = $$('.pin input', ov);
+      ins.forEach((el, i) => { el.oninput = () => { el.value = el.value.replace(/\D/g, '').slice(-1); if (el.value && ins[i + 1]) ins[i + 1].focus(); if (ins.every(x => x.value) && $('#lgN', ov).value.trim()) $('#lgB', ov).click(); };
+        el.onkeydown = e => { if (e.key === 'Backspace' && !el.value && ins[i - 1]) ins[i - 1].focus(); };
+        el.onpaste = e => { const t = (e.clipboardData.getData('text') || '').replace(/\D/g, '').slice(0, 6); if (t) { e.preventDefault(); t.split('').forEach((c, j) => ins[j] && (ins[j].value = c)); ins[Math.min(5, t.length)].focus(); } }; });
+      ($('#lgN', ov).value ? ins[0] : $('#lgN', ov)).focus();
+      const A = $('#lgA', ov); if (A) A.onclick = e => { e.preventDefault(); close(); loginBox('admin', after); };
+      $('#lgB', ov).onclick = async () => {
+        const name = $('#lgN', ov).value.trim(), pin = ins.map(x => x.value).join('');
+        if (!name) { $('#lgE', ov).textContent = 'กรุณาใส่ชื่อผู้กรอกข้อมูล'; $('#lgN', ov).focus(); return; }
+        if (pin.length < 6) { $('#lgE', ov).textContent = 'กรุณาใส่รหัสให้ครบ 6 หลัก'; return; }
+        $('#lgB', ov).disabled = true;
+        const r = await API.post('login', {key, pin, name});
+        $('#lgB', ov).disabled = false;
+        if (!r.ok) { $('#lgE', ov).textContent = r.error; ins.forEach(x => x.value = ''); ins[0].focus(); return; }
+        Session.set(r); LS.set('lastName', name); close(); toast('ยินดีต้อนรับ ' + name); renderHeader(); after ? after() : render();
+      };
+    }});
+}
+
+/* ====================== ENTRY: workspace ====================== */
+const TABS = [['home', 'grid', 'ภาพรวมและเช็กลิสต์'], ['dir', 'users', 'ทำเนียบเครือข่าย'], ['month', 'cal', 'รายงานรายเดือน'], ['year', 'chart', 'รายงานรายปี'], ['io', 'up', 'นำเข้า / ส่งออก'], ['log', 'clock', 'ประวัติการแก้ไข']];
+function viewWorkspace(m, pid, q) {
+  const p = PMAP[pid];
+  document.title = 'กรอกข้อมูล · ' + p.name;
+  if (!Session.can(pid)) {
+    m.innerHTML = `${demoBanner()}<div class="crumb"><a href="#/entry">ระบบกรอกข้อมูล</a> › ${esc(p.name)}</div>
+    <section class="phero" style="--pc:${p.color}"><img src="${img(pid)}" alt=""><div style="flex:1"><span class="en">สินค้าลำดับที่ ${p.no} · ${esc(p.en)}</span><h1>${esc(p.name)}</h1><p>หน่วยงานเจ้าของข้อมูล: <b>${esc(p.agency)}</b><br>กรุณาเข้าสู่ระบบด้วยรหัสของหน่วยงานเพื่อเพิ่มหรือแก้ไขข้อมูล</p></div><button class="btn p lg" id="lg">${ic('unlock')} เข้าสู่ระบบ</button></section>
+    <div class="grid g3">${[['users', 'ทำเนียบเครือข่าย', 'ชื่อกลุ่ม ที่อยู่ เบอร์โทร ผลิตภัณฑ์ ราคา มาตรฐาน ช่องทางขาย ปัญหาและความต้องการ'], ['cal', 'รายงานรายเดือน', 'ปริมาณ รายได้ ต้นทุน การขาย/คงเหลือ ช่องทางตลาด แรงงาน ปัจจัย และประมาณการเดือนถัดไป'], ['chart', 'รายงานรายปีย้อนหลัง', 'ข้อมูลปี ' + YEAR_BACK.join(' / ') + ' สำหรับดูแนวโน้มระยะยาว']].map(([i, t, d]) => `<div class="card"><h3>${ic(i)} ${t}</h3><p class="muted" style="margin:6px 0 0">${d}</p></div>`).join('')}</div>`;
+    $('#lg').onclick = () => loginBox(pid); if (!Session.get()) loginBox(pid); return;
+  }
+  const tab = TABS.some(t => t[0] === q.tab) ? q.tab : 'home';
+  const E = ents(pid), lm = prevMonth(), st = statusOf(pid, lm.y, lm.m);
+  m.innerHTML = `${demoBanner()}<div class="crumb"><a href="#/entry">ระบบกรอกข้อมูล</a> › ${esc(p.name)} › ${TABS.find(t => t[0] === tab)[2]}</div>
+  <div class="ws"><aside class="side">
+    <div class="pbox" style="--pc:${p.color}"><img src="${img(pid)}" alt=""><div><b>${esc(p.name)}</b><small class="muted">${esc(p.agency)}</small></div></div>
+    <nav class="tabs">${TABS.map(([k, i, l]) => `<a href="#/entry/${pid}?tab=${k}" class="${k === tab ? 'on' : ''}">${ic(i)}${l}${k === 'dir' ? `<span class="cnt">${E.length}</span>` : k === 'month' ? `<span class="cnt">${st.k}/${st.n}</span>` : ''}</a>`).join('')}</nav>
+    <a class="btn" href="#/dashboard/${pid}">${ic('chart')} ดูแดชบอร์ดสินค้านี้</a>
+    ${Session.get().key === 'admin' ? `<select class="in sm" id="swP" aria-label="สลับสินค้า">${PRODUCTS.map(x => `<option value="${x.id}" ${x.id === pid ? 'selected' : ''}>${x.no}. ${esc(x.name)}</option>`).join('')}</select>` : ''}
+  </aside><section id="wsb" style="min-width:0"></section></div>`;
+  const sw = $('#swP'); if (sw) sw.onchange = e => go('entry/' + e.target.value, {tab});
+  const b = $('#wsb');
+  ({home: tabHome, dir: tabDir, month: tabGrid, year: tabGrid, io: tabIO, log: tabLog})[tab](b, pid, q, tab);
+}
+
+function tabHome(b, pid) {
+  const p = PMAP[pid], E = ents(pid), lm = prevMonth(), st = statusOf(pid, lm.y, lm.m);
+  const dc = E.length ? Math.round(sum(E.map(entComplete)) / E.length) : 0;
+  const ys = YEAR_BACK.map(y => statusYear(pid, y)); const yk = ys.filter(x => x.k).length;
+  const R = repsM({pid, y: lm.y, m: lm.m}).filter(reported); const fs = R.length ? Math.round(sum(R.map(factorScore)) / R.length / FACTOR_KEYS.length * 100) : 0;
+  const ck = (cls, icon, t, d, href, btn) => `<div class="ck ${cls}"><span class="ic">${ic(icon)}</span><div style="flex:1"><b>${t}</b><small>${d}</small></div><a class="btn sm ${cls === 'ok' ? '' : 'p'}" href="${href}">${btn}</a></div>`;
+  const iss = qualityIssues(pid, lm.y, lm.m);
+  b.innerHTML = `<div class="ph" style="margin-top:0"><div><h1>สวัสดี ${esc(Session.get().name)}</h1><p>เช็กลิสต์งานของ <b>${esc(p.name)}</b> — ทำให้ครบทุกข้อ ข้อมูลบนแดชบอร์ดจะสมบูรณ์</p></div></div>
+  <div class="check">
+    ${ck(E.length ? (dc >= 70 ? 'ok' : 'part') : 'none', 'users', `1. ทำเนียบเครือข่าย · ${E.length} ${p.individual ? 'ราย' : 'กลุ่ม'}`, E.length ? `ความครบถ้วนเฉลี่ย ${dc}% — ${dc >= 70 ? 'ดีมาก' : 'ควรเติมเบอร์โทร ราคา มาตรฐาน ช่องทางขาย'}` : 'ยังไม่มีรายชื่อ — เริ่มจากเพิ่มกลุ่ม/ผู้ประกอบการ', `#/entry/${pid}?tab=dir`, E.length ? 'ตรวจ/แก้ไข' : 'เพิ่มรายชื่อ')}
+    ${ck(st.cls === 'na' ? 'none' : st.cls, 'cal', `2. รายงานประจำเดือน ${ymFull(lm.y, lm.m)}`, st.n ? `ส่งแล้ว ${st.k}/${st.n} (${st.p}%)${st.k ? ` · ข้อมูลประกอบครบ ${fs}%` : ''}` : 'ต้องมีทำเนียบก่อน', `#/entry/${pid}?tab=month&y=${lm.y}&m=${lm.m}`, 'กรอกรายเดือน')}
+    ${ck(yk === 3 ? 'ok' : yk ? 'part' : 'none', 'chart', `3. รายงานรายปีย้อนหลัง ${YEAR_BACK.join(' / ')}`, ys.map((x, i) => `${YEAR_BACK[i]}: ${x.k}/${x.n}`).join(' · '), `#/entry/${pid}?tab=year`, 'กรอกรายปี')}
+    ${ck(iss.length ? 'part' : 'ok', 'alert', `4. ตรวจคุณภาพข้อมูล`, iss.length ? `${iss.length} จุดที่ควรตรวจสอบ` : 'ไม่พบจุดผิดปกติ', `#/status`, 'ดูสถานะ')}
+  </div>
+  ${iss.length ? `<div class="card" style="margin-top:16px"><h3>${ic('alert')} จุดที่ควรตรวจสอบ</h3><div style="margin-top:8px">${iss.slice(0, 12).map(x => `<div class="issue ${x.t}"><span class="ic">${ic(x.t === 'i' ? 'info' : 'alert')}</span><div><b style="font:500 14px var(--f-h)">${esc(x.m)}</b><div class="small muted">${esc(x.who)}</div></div></div>`).join('')}</div></div>` : ''}
+  <div class="card" style="margin-top:16px"><h3>${ic('box')} ชนิดสินค้าที่รายงานได้</h3><p class="sub">ตามแบบรายงานของหน่วยงาน · เพิ่มชนิดใหม่ได้ในหน้ารายงาน</p><div class="chips">${linesOf(pid).map(l => `<span class="chip static">${l.g ? `<span class="muted">${esc(l.g)} ·</span> ` : ''}${esc(l.n)}</span>`).join('')}</div>
+    ${p.variety ? `<p class="small" style="margin:12px 0 0">สายพันธุ์: ${p.variety.map(v => `<span class="tag">${esc(v)}</span>`).join(' ')}</p>` : ''}${p.note ? `<p class="small muted" style="margin:10px 0 0">${ic('info')} ${esc(p.note)}</p>` : ''}</div>`;
+}
+
+/* ---------- ทำเนียบเครือข่าย ---------- */
+function tabDir(b, pid) {
+  const p = PMAP[pid];
+  b.innerHTML = `<div class="ph" style="margin-top:0"><div><h1>ทำเนียบเครือข่าย</h1><p>${esc(p.member)} ของ${esc(p.name)} — ข้อมูลส่วนนี้ใช้เป็นรายชื่อในตารางรายงาน และแสดงในแดชบอร์ดสำหรับผู้สนใจติดต่อ</p></div><button class="btn p" id="add">${ic('plus')} เพิ่ม${p.individual ? 'สมาชิก' : 'กลุ่ม/ผู้ประกอบการ'}</button></div>
+  <div class="filters"><div class="fld" style="flex:1;min-width:220px"><label class="lbl" for="dq">ค้นหา</label><input id="dq" class="in sm" placeholder="ชื่อ ตำบล เบอร์โทร"></div>
+    <div class="fld"><label class="lbl" for="dd">อำเภอ</label><select id="dd" class="in sm"><option value="">ทุกอำเภอ</option>${DISTRICTS.map(d => `<option>${d}</option>`).join('')}</select></div>
+    <div class="fld"><label class="lbl" for="dc">ความครบถ้วน</label><select id="dc" class="in sm"><option value="">ทั้งหมด</option><option value="lo">ต่ำกว่า 50%</option><option value="hi">ตั้งแต่ 50%</option></select></div></div>
+  <div class="tw"><table class="t"><thead><tr><th>#</th><th>ชื่อ</th><th>อำเภอ / ตำบล</th><th>โทรศัพท์</th><th>${pid === 'p12' ? 'พื้นที่ / ต้น' : 'ผลิตภัณฑ์ / ราคา'}</th><th class="c">ครบถ้วน</th><th>แก้ไขล่าสุด</th><th></th></tr></thead><tbody id="dl"></tbody></table></div>`;
+  const draw = () => {
+    const t = $('#dq').value.trim(), d = $('#dd').value, c = $('#dc').value;
+    const L = ents(pid).filter(e => (!t || [e.name, e.tambon, e.phone, e.products].join(' ').includes(t)) && (!d || e.district === d) && (!c || (c === 'lo' ? entComplete(e) < 50 : entComplete(e) >= 50)));
+    $('#dl').innerHTML = L.length ? L.map((e, i) => `<tr><td class="muted">${i + 1}</td><td><b style="font:500 14.5px var(--f-h)">${esc(e.name)}</b>${e.member_status ? `<br><span class="tag">${esc(e.member_status)}</span>` : ''}</td><td>${esc(e.district || '–')}<br><span class="small muted">${e.tambon ? 'ต.' + esc(e.tambon) : ''}</span></td><td class="small">${esc(e.phone || '–')}</td>
+      <td class="small">${pid === 'p12' ? `${fmt(e.area_rai)} ไร่ · ${fmt(e.trees)} ต้น` : `${esc(e.products || '–')}${has(e.price) ? `<br><b>${fmt(e.price)}</b> ${esc(e.price_unit || '')}` : ''}`}</td><td class="c">${ring(entComplete(e))}</td><td class="small muted">${esc(ago(e.updated_at))}</td>
+      <td><div class="row" style="flex-wrap:nowrap"><button class="btn sm" data-ed="${e.id}">${ic('edit')} แก้ไข</button><button class="btn sm g" data-cp="${e.id}" title="ทำสำเนา">${ic('copy')}</button><button class="btn sm g d" data-del="${e.id}" title="ลบ">${ic('trash')}</button></div></td></tr>`).join('')
+      : `<tr><td colspan="8">${emptyBox(ents(pid).length ? 'ไม่พบรายชื่อตามเงื่อนไข' : 'ยังไม่มีรายชื่อในทำเนียบ', ents(pid).length ? '' : 'กดปุ่ม "เพิ่ม" ด้านบน หรือนำเข้าจากไฟล์ CSV ในแท็บ นำเข้า/ส่งออก', 'users')}</td></tr>`;
+  };
+  ['dq', 'dd', 'dc'].forEach(id => $('#' + id).oninput = draw); draw();
+  $('#add').onclick = () => entForm(pid, null, draw);
+  b.onclick = async e => {
+    const ed = e.target.closest('[data-ed]'), cp = e.target.closest('[data-cp]'), del = e.target.closest('[data-del]');
+    if (ed) entForm(pid, entById(ed.dataset.ed), draw);
+    if (cp) { const o = {...entById(cp.dataset.cp)}; delete o.id; o.name += ' (สำเนา)'; entForm(pid, o, draw); }
+    if (del) { const x = entById(del.dataset.del); if (await confirmBox('ลบรายชื่อออกจากทำเนียบ', `ลบ <b>${esc(x.name)}</b> ?<br><span class="small muted">รายงานที่เคยบันทึกจะถูกซ่อนจากแดชบอร์ด ผู้ดูแลระบบกู้คืนได้ในชีต (คอลัมน์ status)</span>`, 'ลบรายชื่อ', true)) {
+      const r = await API.post('deleteEnterprise', {id: x.id}); if (r.ok) { x.status = 'deleted'; toast('ลบแล้ว'); draw(); } else toast(r.error, 'bad'); } }
+  };
+}
+function entForm(pid, e, done) {
+  const p = PMAP[pid], isNew = !e || !e.id; e = e || {pid, kind: p.individual ? 'สมาชิกรายบุคคล' : 'วิสาหกิจชุมชน', district: pid === 'p12' ? 'สุวรรณคูหา' : '', tambon: pid === 'p12' ? 'บุญทัน' : ''};
+  const fld = f => {
+    const v = e[f.k] ?? '', id = 'f_' + f.k, w = f.w === 2 ? 'w2' : '';
+    const L = `<label class="lbl" for="${id}">${f.l}${f.req ? ' <span class="req">*</span>' : ''}</label>`;
+    let inp;
+    if (f.type === 'select') inp = `<select id="${id}" class="in" data-k="${f.k}"><option value="">— เลือก —</option>${f.opt.concat(v && !f.opt.includes(v) ? [v] : []).map(o => `<option ${o === v ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    else if (f.type === 'area') inp = `<textarea id="${id}" class="in" data-k="${f.k}" rows="3" placeholder="${esc(f.ph || '')}">${esc(v)}</textarea>`;
+    else if (['chips', 'lines', 'chipsarea'].includes(f.type)) {
+      const opts = f.type === 'lines' ? linesOf(pid).map(l => l.n) : f.opt; const cur = split(v);
+      const other = cur.filter(x => !opts.includes(x));
+      inp = `<div class="chips" data-chips="${f.k}">${opts.map(o => `<span class="chip ${cur.includes(o) ? 'on' : ''}" role="checkbox" tabindex="0" aria-checked="${cur.includes(o)}">${esc(o)}</span>`).join('')}</div>
+        <input class="in sm" style="margin-top:8px" data-other="${f.k}" placeholder="อื่น ๆ (พิมพ์เพิ่ม คั่นด้วยเครื่องหมายจุลภาค ,)" value="${esc(other.join(', '))}">`;
+    } else if (f.type === 'unit') inp = `<input id="${id}" class="in" data-k="${f.k}" list="dlU" value="${esc(v)}" placeholder="เช่น ${esc(p.units[0])}">`;
+    else inp = `<input id="${id}" class="in" data-k="${f.k}" ${f.type === 'num' ? 'inputmode="decimal"' : f.type === 'tel' ? 'type="tel"' : f.type === 'url' ? 'type="url"' : ''} value="${esc(f.type === 'num' && has(v) ? v : v)}" placeholder="${esc(f.ph || '')}">`;
+    return `<div class="fld ${w}">${L}${inp}${f.hint ? `<div class="hint">${f.hint}</div>` : ''}</div>`;
+  };
+  const secs = ENT_SECTIONS.filter(s => !s.only || s.only === pid).map(s => `<div class="formsec"><h4>${s.t}</h4><p class="sub">${s.d}</p><div class="fgrid">${s.f.filter(f => !f.only || f.only === pid).map(fld).join('')}</div></div>`).join('');
+  modal({title: (isNew ? 'เพิ่ม' : 'แก้ไข') + (p.individual ? 'สมาชิก' : 'กลุ่ม/ผู้ประกอบการ') + ' · ' + p.name, wide: true, icon: 'users',
+    body: `<datalist id="dlU">${p.units.map(u => `<option>${esc(u)}</option>`).join('')}</datalist>${secs}<p class="small muted" style="margin:0">${ic('info')} ช่องที่มี <span style="color:var(--bad)">*</span> จำเป็นต้องกรอก ที่เหลือกรอกเท่าที่ทราบ ยิ่งครบ แดชบอร์ดยิ่งมีประโยชน์</p>`,
+    foot: `<span class="small muted" id="fC" style="margin-right:auto"></span><button class="btn g" data-x>ยกเลิก</button><button class="btn p" id="fS">${ic('check')} บันทึก</button>`,
+    onOpen(ov, close) {
+      const collect = () => { const o = {...e, pid}; $$('[data-k]', ov).forEach(el => o[el.dataset.k] = el.value.trim());
+        $$('[data-chips]', ov).forEach(el => { const k = el.dataset.chips; o[k] = $$('.chip.on', el).map(c => c.textContent).concat(split($(`[data-other="${k}"]`, ov).value)).join(', '); }); return o; };
+      const upd = () => { $('#fC', ov).innerHTML = 'ความครบถ้วน ' + entComplete(collect()) + '%'; };
+      ov.addEventListener('click', ev => { const c = ev.target.closest('.chip:not(.static)'); if (c) { c.classList.toggle('on'); c.setAttribute('aria-checked', c.classList.contains('on')); upd(); } });
+      ov.addEventListener('keydown', ev => { const c = ev.target.closest('.chip'); if (c && (ev.key === ' ' || ev.key === 'Enter')) { ev.preventDefault(); c.click(); } });
+      ov.addEventListener('input', upd); upd();
+      $('#fS', ov).onclick = async () => {
+        const o = collect();
+        if (!o.name) { toast('กรุณาระบุชื่อ', 'bad'); $('#f_name', ov).focus(); return; }
+        if (!o.district) { toast('กรุณาเลือกอำเภอ', 'bad'); $('#f_district', ov).focus(); return; }
+        if (isNew && ents(pid).some(x => x.name.trim() === o.name)) { if (!await confirmBox('ชื่อซ้ำ', `มี <b>${esc(o.name)}</b> ในทำเนียบแล้ว ต้องการเพิ่มซ้ำหรือไม่?`, 'เพิ่มต่อ')) return; }
+        ['price', 'capacity', 'area_rai', 'trees', 'base_cherry', 'base_parchment', 'base_green', 'base_roast'].forEach(k => { if (o[k] !== undefined && o[k] !== '' && !has(o[k])) o[k] = ''; });
+        $('#fS', ov).disabled = true;
+        const r = await API.post('saveEnterprise', {data: o});
+        $('#fS', ov).disabled = false;
+        if (!r.ok) { toast(r.error, 'bad'); return; }
+        const i = DB.ents.findIndex(x => x.id === r.enterprise.id); if (i >= 0) DB.ents[i] = r.enterprise; else DB.ents.push(r.enterprise);
+        close(); toast('บันทึกทำเนียบแล้ว'); done && done();
+      };
+    }});
+}
+
+/* ---------- ตารางรายงาน (รายเดือน / รายปี) ---------- */
+let GRID = null;
+function tabGrid(b, pid, q, tab) {
+  const p = PMAP[pid], M = tab === 'month';
+  const lm = prevMonth();
+  const y = +q.y || (M ? lm.y : YEAR_BACK[YEAR_BACK.length - 1]), mo = M ? (+q.m || lm.m) : '';
+  const lines = linesOf(pid); const line = lines.some(l => l.n === q.line) ? q.line : lines[0].n;
+  const variety = p.variety ? (q.v !== undefined ? q.v : p.variety[0]) : '';
+  const E = ents(pid);
+  const ctx = {pid, period: M ? 'M' : 'Y', year: y, month: mo, line, variety};
+  const match = r => r.pid === pid && r.period === ctx.period && r.year === y && (!M || r.month === mo) && r.line === line && (r.variety || '') === (variety || '');
+  const existing = Object.fromEntries(DB.reps.filter(match).map(r => [r.eid, r]));
+  const prevOf = eid => { if (M) { const pv = addMonth(y, mo, -1); return DB.reps.find(r => r.pid === pid && r.period === 'M' && r.eid === eid && r.year === pv.y && r.month === pv.m && r.line === line && (r.variety || '') === (variety || '')); } return DB.reps.find(r => r.pid === pid && r.period === 'Y' && r.eid === eid && r.year === y - 1 && r.line === line && (r.variety || '') === (variety || '')); };
+  const draftKey = ['draft', pid, ctx.period, y, mo, line, variety].join('|');
+  const draft = LS.get(draftKey, null);
+  GRID = {ctx, rows: {}, orig: {}, prevOf, draftKey};
+  E.forEach(e => { const r = existing[e.id] || {}; const o = {}; REP_FIELDS_NUM.concat(REP_FIELDS_TXT).forEach(k => o[k] = r[k] ?? ''); GRID.orig[e.id] = JSON.stringify(o); GRID.rows[e.id] = draft && draft[e.id] ? {...o, ...draft[e.id]} : o; });
+  const lineCount = l => new Set(DB.reps.filter(r => r.pid === pid && r.period === ctx.period && r.year === y && (!M || r.month === mo) && r.line === l && reported(r)).map(r => r.eid)).size;
+  const groups = [...new Set(lines.map(l => l.g || ''))];
+  const reporter = LS.get('reporter-' + pid, Session.get().name);
+  b.innerHTML = `<div class="ph" style="margin-top:0"><div><h1>${M ? 'รายงานข้อมูลการผลิตและรายได้ รายเดือน' : 'รายงานข้อมูลการผลิตและรายได้ รายปี'}</h1><p>${M ? 'กรอก 1 ครั้งต่อเดือนต่อชนิดสินค้า · ช่อง "ประมาณการเดือนถัดไป" ใช้ให้พาณิชย์จังหวัดหาตลาดล่วงหน้า' : `ข้อมูลย้อนหลัง ${YEAR_BACK.join(' / ')} ตามแบบรายงานรายปี`} · กดปุ่ม <b>${ic('sliders')} ปัจจัย</b> ในแต่ละแถวเพื่อบันทึกต้นทุน ตลาด แรงงาน และปัจจัยที่ส่งผล</p></div></div>
+  ${draft ? `<div class="banner warn">${ic('info')}<div>พบข้อมูลที่กรอกค้างไว้ยังไม่ได้บันทึก — นำมาแสดงในตารางแล้ว <button class="btn sm" id="dropDraft">ทิ้งข้อมูลค้าง</button></div></div>` : ''}
+  <div class="card" style="margin-bottom:14px"><div class="ctx">
+    <div class="fld"><label class="lbl" for="gy">ปี พ.ศ.</label><select id="gy" class="in">${(M ? uniq([BE_NOW, BE_NOW - 1, ...YEAR_BACK, y]) : uniq([...YEAR_BACK, BE_NOW - 3, y])).sort((a, b) => b - a).map(v => `<option ${v === y ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
+    ${M ? `<div class="fld"><label class="lbl" for="gm">เดือนที่รายงาน</label><select id="gm" class="in">${MONTHS_FULL.map((n, i) => `<option value="${i + 1}" ${mo === i + 1 ? 'selected' : ''}>${n}</option>`).join('')}</select></div>` : ''}
+    <div class="fld" style="grid-column:span 2"><label class="lbl" for="gl">ชนิดสินค้า / ประเภทผลผลิต</label><select id="gl" class="in">${groups.map(g => { const ls = lines.filter(l => (l.g || '') === g); return (g ? `<optgroup label="${esc(g)}">` : '') + ls.map(l => `<option value="${esc(l.n)}" ${l.n === line ? 'selected' : ''}>${esc(l.n)}${lineCount(l.n) ? ` ✓ ${lineCount(l.n)}` : ''}</option>`).join('') + (g ? '</optgroup>' : ''); }).join('')}<option value="__add">＋ เพิ่มชนิดสินค้าใหม่…</option></select></div>
+    ${p.variety ? `<div class="fld"><label class="lbl" for="gv">สายพันธุ์</label><select id="gv" class="in">${p.variety.concat(variety && !p.variety.includes(variety) ? [variety] : []).map(v => `<option ${v === variety ? 'selected' : ''}>${esc(v)}</option>`).join('')}<option value="__add">＋ สายพันธุ์อื่น…</option></select></div>` : ''}
+    <div class="fld"><label class="lbl" for="gr">ผู้รายงานข้อมูล</label><input id="gr" class="in" value="${esc(reporter)}"></div>
+  </div>
+  <div class="chips linechips" style="margin-top:12px" aria-label="ชนิดสินค้าที่มีข้อมูลแล้ว">${lines.map(l => { const c = lineCount(l.n); return `<span class="chip ${l.n === line ? 'on' : ''}" data-line="${esc(l.n)}">${esc(l.n)}${c ? ` <b>✓${c}</b>` : ''}</span>`; }).join('')}</div></div>
+  <div class="row" style="margin-bottom:10px"><b style="font:500 15px var(--f-h)">${esc(line)}${variety ? ' · ' + esc(variety) : ''} · ${M ? ymFull(y, mo) : 'ปี ' + y}</b><span class="sp"></span>
+    <button class="btn sm" id="setU">${ic('box')} ใช้หน่วยเดียวกันทั้งหมด</button>
+    <button class="btn sm" id="cpPrev" title="คัดลอกเฉพาะหน่วย แรงงาน และสัดส่วนช่องทาง (ไม่คัดลอกตัวเลขผลผลิต/รายได้)">${ic('copy')} ดึงข้อมูลคงที่จาก${M ? 'เดือน' : 'ปี'}ก่อน</button>
+    <button class="btn sm g" id="wiz">${ic('wand')} กรอกทีละ${p.individual ? 'ราย' : 'กลุ่ม'}</button></div>
+  ${E.length ? `<div class="tw" style="overflow:visible;border:0;background:transparent"><table class="gridin"><thead><tr><th>${p.individual ? 'สมาชิก' : 'กลุ่ม/ผู้ประกอบการ'}</th><th style="width:130px">ปริมาณผลผลิต</th><th style="width:120px">หน่วย</th><th style="width:150px">รายได้ (บาท)</th>${M ? '<th style="width:140px">ประมาณการเดือนถัดไป</th>' : '<th style="width:130px">ต้นทุน (บาท)</th>'}<th style="width:130px">ปัจจัย/รายละเอียด</th><th class="st"></th></tr></thead>
+    <tbody>${E.map(e => `<tr data-e="${e.id}"><td class="nm"><b>${esc(e.name)}</b><small>${esc(e.district || '')}${e.tambon ? ' · ต.' + esc(e.tambon) : ''}</small></td>
+      <td data-l="ปริมาณผลผลิต"><input class="r" data-c="qty" inputmode="decimal" aria-label="ปริมาณ ${esc(e.name)}"></td>
+      <td data-l="หน่วย"><input data-c="unit" list="dlU2" aria-label="หน่วย"></td>
+      <td data-l="รายได้ (บาท)"><input class="r" data-c="revenue" inputmode="decimal" aria-label="รายได้"></td>
+      ${M ? `<td data-l="ประมาณการเดือนถัดไป"><input class="r" data-c="forecast_qty" inputmode="decimal" aria-label="ประมาณการเดือนถัดไป"></td>` : `<td data-l="ต้นทุน (บาท)"><input class="r" data-c="cost" inputmode="decimal" aria-label="ต้นทุน"></td>`}
+      <td data-l="ปัจจัย/รายละเอียด"><button class="btn sm" data-fx style="width:100%"></button></td><td class="st"></td></tr>`).join('')}</tbody>
+    <tfoot><tr><td>รวม ${E.length} ${p.individual ? 'ราย' : 'กลุ่ม'} · กรอกแล้ว <span id="tN">0</span></td><td class="r num" id="tQ"></td><td></td><td class="r num" id="tR"></td><td class="r num" id="tF"></td><td colspan="2"></td></tr></tfoot></table></div>
+    <datalist id="dlU2">${p.units.map(u => `<option>${esc(u)}</option>`).join('')}</datalist>
+    <div class="savebar"><span id="sbT">ยังไม่มีการเปลี่ยนแปลง</span><span class="sp"></span><span class="small" style="opacity:.75">${ic('info')} วางข้อมูลจาก Excel ได้ (Ctrl+V) · Enter = ลงแถวถัดไป</span><button class="btn g" id="gReset">ยกเลิกการแก้ไข</button><button class="btn p" id="gSave">${ic('check')} บันทึกข้อมูล</button></div>`
+  : emptyBox('ยังไม่มีรายชื่อในทำเนียบ', `<a href="#/entry/${pid}?tab=dir">เพิ่มกลุ่ม/ผู้ประกอบการก่อน</a> แล้วจึงกรอกรายงาน`, 'users')}`;
+  const nav = patch => { if (gridDirty() && !confirm('มีข้อมูลที่ยังไม่ได้บันทึก — ข้อมูลจะถูกเก็บเป็นฉบับร่างไว้ ต้องการเปลี่ยนหน้าต่อหรือไม่?')) return render(); leaveGuard = null; setQ(patch); };
+  $('#gy').onchange = e => nav({y: e.target.value});
+  if (M) $('#gm').onchange = e => nav({m: e.target.value});
+  $('#gl').onchange = async e => { if (e.target.value === '__add') { const n = await askText('เพิ่มชนิดสินค้าใหม่', 'ชื่อชนิดสินค้า/ผลิตภัณฑ์ (จะเพิ่มในรายการของ' + p.name + ')'); if (!n) return render(); const list = uniq((DB.cfg['lines_' + pid] || []).concat(n)); const r = await API.post('saveConfig', {key: 'lines_' + pid, value: list}); if (!r.ok) { toast(r.error, 'bad'); return render(); } DB.cfg['lines_' + pid] = list; nav({line: n}); } else nav({line: e.target.value}); };
+  if (p.variety) $('#gv').onchange = async e => { if (e.target.value === '__add') { const n = await askText('ระบุสายพันธุ์', 'ชื่อสายพันธุ์'); if (!n) return render(); nav({v: n}); } else nav({v: e.target.value}); };
+  $$('[data-line]', b).forEach(c => c.onclick = () => nav({line: c.dataset.line}));
+  $('#gr').onchange = e => LS.set('reporter-' + pid, e.target.value.trim());
+  const dd = $('#dropDraft'); if (dd) dd.onclick = () => { LS.del(draftKey); render(); };
+  if (!E.length) return;
+  const tb = $('.gridin tbody', b);
+  // เติมค่า
+  $$('tr[data-e]', tb).forEach(tr => { const r = GRID.rows[tr.dataset.e]; $$('[data-c]', tr).forEach(i => i.value = has(r[i.dataset.c]) && i.classList.contains('r') ? r[i.dataset.c] : r[i.dataset.c] ?? ''); });
+  const cols = M ? ['qty', 'unit', 'revenue', 'forecast_qty'] : ['qty', 'unit', 'revenue', 'cost'];
+  tb.addEventListener('input', e => { const i = e.target.closest('[data-c]'); if (!i) return; const eid = i.closest('tr').dataset.e; GRID.rows[eid][i.dataset.c] = i.value.trim(); refreshRow(eid); refreshTotals(); saveDraft(); });
+  tb.addEventListener('keydown', e => { const i = e.target.closest('[data-c]'); if (!i || e.key !== 'Enter') return; e.preventDefault(); const tr = i.closest('tr'); const nx = (e.shiftKey ? tr.previousElementSibling : tr.nextElementSibling); if (nx) $(`[data-c="${i.dataset.c}"]`, nx).focus(); });
+  tb.addEventListener('paste', e => {
+    const i = e.target.closest('[data-c]'); if (!i) return; const t = e.clipboardData.getData('text'); if (!/[\t\n]/.test(t.trim())) return;
+    e.preventDefault(); const rows = parseCSV(t.includes('\t') ? t : t.replace(/,/g, '\t')); let tr = i.closest('tr'); const c0 = cols.indexOf(i.dataset.c); let n = 0;
+    rows.forEach(r => { if (!tr) return; r.forEach((v, j) => { const k = cols[c0 + j]; if (!k) return; const el = $(`[data-c="${k}"]`, tr); if (el) { el.value = String(v).trim().replace(k === 'unit' ? /$^/ : /,/g, ''); GRID.rows[tr.dataset.e][k] = el.value; } }); refreshRow(tr.dataset.e); n++; tr = tr.nextElementSibling; });
+    refreshTotals(); saveDraft(); toast(`วางข้อมูล ${n} แถวแล้ว — ตรวจสอบก่อนกดบันทึก`, 'info');
+  });
+  tb.addEventListener('click', e => { const f = e.target.closest('[data-fx]'); if (f) factorModal(f.closest('tr').dataset.e); });
+  $('#setU').onclick = async () => { const u = await askText('ใช้หน่วยเดียวกันทุกแถว', 'หน่วย (เติมเฉพาะแถวที่ยังว่าง)', p.units[0], p.units); if (!u) return; E.forEach(e => { if (!GRID.rows[e.id].unit) GRID.rows[e.id].unit = u; }); syncInputs(); };
+  $('#cpPrev').onclick = () => { let n = 0; E.forEach(e => { const pv = prevOf(e.id); if (!pv) return; const r = GRID.rows[e.id]; ['unit', 'workers', ...CHANNEL_MIX.map(c => c[0])].forEach(k => { if (!r[k] && pv[k] !== '' && pv[k] !== undefined) { r[k] = pv[k]; n++; } }); }); syncInputs(); toast(n ? `ดึงหน่วย/แรงงาน/สัดส่วนช่องทางมา ${n} ช่อง` : `ไม่พบข้อมูล${M ? 'เดือน' : 'ปี'}ก่อนของชนิดสินค้านี้`, n ? 'ok' : 'info'); };
+  $('#wiz').onclick = () => factorModal(E[0].id, true);
+  $('#gReset').onclick = async () => { if (await confirmBox('ยกเลิกการแก้ไข', 'คืนค่าตารางเป็นข้อมูลล่าสุดที่บันทึกไว้?', 'คืนค่า', true)) { LS.del(draftKey); leaveGuard = null; render(); } };
+  $('#gSave').onclick = saveGrid;
+  leaveGuard = gridDirty;
+  function syncInputs() { $$('tr[data-e]', tb).forEach(tr => { const r = GRID.rows[tr.dataset.e]; $$('[data-c]', tr).forEach(i => i.value = r[i.dataset.c] ?? ''); refreshRow(tr.dataset.e); }); refreshTotals(); saveDraft(); }
+  GRID.sync = syncInputs;
+  syncInputs(); if (!draft) LS.del(draftKey);
+}
+const gridDirty = () => GRID && Object.keys(GRID.rows).some(id => JSON.stringify(GRID.rows[id]) !== GRID.orig[id]);
+function saveDraft() { if (!GRID) return; const d = {}; Object.keys(GRID.rows).forEach(id => { if (JSON.stringify(GRID.rows[id]) !== GRID.orig[id]) d[id] = GRID.rows[id]; }); Object.keys(d).length ? LS.set(GRID.draftKey, d) : LS.del(GRID.draftKey); }
+function rowChecks(eid, r) {
+  const e = entById(eid) || {}, out = [], q = N(r.qty), rv = N(r.revenue), M = GRID.ctx.period === 'M';
+  if (r.qty !== '' && q === null) out.push(['b', 'ปริมาณต้องเป็นตัวเลข', 'qty']);
+  if (r.revenue !== '' && rv === null) out.push(['b', 'รายได้ต้องเป็นตัวเลข', 'revenue']);
+  if (q !== null && q < 0 || rv !== null && rv < 0) out.push(['b', 'ค่าต้องไม่ติดลบ', 'qty']);
+  if (q !== null && !r.unit) out.push(['b', 'กรุณาระบุหน่วยของปริมาณ', 'unit']);
+  if (rv !== null && q === null) out.push(['w', 'มีรายได้แต่ยังไม่ระบุปริมาณ']);
+  if (q && rv && has(e.price) && N(e.price) > 0) { const avg = rv / q, d = Math.abs(avg - N(e.price)) / N(e.price); if (d > .5) out.push(['i', `ราคาเฉลี่ย ${fmt(avg, 2)} บาท/${r.unit || 'หน่วย'} ต่างจากราคาในทำเนียบ (${fmt(e.price)} ${e.price_unit || ''}) — ตรวจหน่วยอีกครั้ง`]); }
+  const pv = GRID.prevOf(eid);
+  if (pv && has(pv.revenue) && rv !== null && N(pv.revenue) > 0) { const c = (rv - N(pv.revenue)) / N(pv.revenue); if (Math.abs(c) >= 1 && !r.reason) out.push(['w', `รายได้เปลี่ยน ${c > 0 ? '+' : ''}${fmt(c * 100)}% จาก${M ? 'เดือน' : 'ปี'}ก่อน (${fmt(pv.revenue)} บาท) — ควรระบุเหตุผลในส่วนปัจจัย`]); }
+  if (pv && pv.unit && r.unit && pv.unit !== r.unit) out.push(['i', `หน่วยต่างจาก${M ? 'เดือน' : 'ปี'}ก่อน (${pv.unit})`]);
+  if (has(r.cost) && rv && N(r.cost) > rv) out.push(['i', 'ต้นทุนสูงกว่ารายได้ (ขาดทุน) — ถูกต้องหรือไม่']);
+  const mix = sum(CHANNEL_MIX.map(([k]) => r[k])); if (mix && Math.abs(mix - 100) > 2) out.push(['w', `สัดส่วนช่องทางตลาดรวม ${fmt(mix)}% (ควรเท่ากับ 100%)`]);
+  if (M && has(r.forecast_qty) && has(e.capacity) && N(r.forecast_qty) > N(e.capacity) * 1.5) out.push(['i', `ประมาณการสูงกว่ากำลังการผลิตในทำเนียบ (${fmt(e.capacity)} ${e.capacity_unit || ''}/เดือน)`]);
+  if (has(r.sold_qty) && q !== null && N(r.sold_qty) > q + (N(r.stock_qty) || 0) && N(r.sold_qty) > q * 1.5) out.push(['i', 'ปริมาณจำหน่ายสูงกว่าผลผลิตมาก (มีสต็อกเดิมหรือไม่)']);
+  return out;
+}
+function refreshRow(eid) {
+  const tr = $(`tr[data-e="${eid}"]`); if (!tr) return; const r = GRID.rows[eid];
+  const dirty = JSON.stringify(r) !== GRID.orig[eid]; const ch = rowChecks(eid, r); const bad = ch.filter(c => c[0] === 'b');
+  tr.classList.toggle('dirty', dirty); tr.classList.toggle('err', !!bad.length);
+  $$('[data-c]', tr).forEach(i => i.classList.toggle('bad', bad.some(c => c[2] === i.dataset.c)));
+  const sc = factorScore(r), filled = reported(r);
+  $('[data-fx]', tr).innerHTML = `${ic('sliders')} ${filled ? sc + '/' + FACTOR_KEYS.length : 'ปัจจัย'}${ch.some(c => c[0] === 'w') ? ' <span style="color:var(--warn)">●</span>' : ''}`;
+  const st = $('.st', tr); st.innerHTML = bad.length ? `<span title="${esc(bad.map(c => c[1]).join('\n'))}" style="color:var(--bad)">${ic('alert')}</span>` : ch.length ? `<span title="${esc(ch.map(c => c[1]).join('\n'))}" style="color:var(--warn)">${ic('info')}</span>` : filled && !dirty ? `<span title="บันทึกแล้ว" style="color:var(--ok)">${ic('checkc')}</span>` : '';
+}
+function refreshTotals() {
+  const R = Object.values(GRID.rows); const units = uniq(R.filter(r => has(r.qty)).map(r => r.unit || 'หน่วย'));
+  $('#tN').textContent = R.filter(reported).length;
+  $('#tQ').innerHTML = units.length === 1 ? fmt(sum(R.map(r => r.qty)), 2) + ' ' + esc(units[0]) : units.length ? '<span class="small muted">หลายหน่วย</span>' : '';
+  $('#tR').textContent = fmt(sum(R.map(r => r.revenue)));
+  $('#tF').textContent = GRID.ctx.period === 'M' ? (sum(R.map(r => r.forecast_qty)) ? fmt(sum(R.map(r => r.forecast_qty)), 2) : '') : (sum(R.map(r => r.cost)) ? fmt(sum(R.map(r => r.cost))) : '');
+  const n = Object.keys(GRID.rows).filter(id => JSON.stringify(GRID.rows[id]) !== GRID.orig[id]).length;
+  $('#sbT').innerHTML = n ? `<b>${n}</b> แถวที่แก้ไข ยังไม่ได้บันทึก` : 'ยังไม่มีการเปลี่ยนแปลง';
+  $('#gSave').disabled = !n;
+}
+async function saveGrid() {
+  const ids = Object.keys(GRID.rows).filter(id => JSON.stringify(GRID.rows[id]) !== GRID.orig[id]);
+  const bad = ids.filter(id => rowChecks(id, GRID.rows[id]).some(c => c[0] === 'b'));
+  if (bad.length) { toast(`มี ${bad.length} แถวที่ต้องแก้ก่อนบันทึก (ดูช่องสีแดง)`, 'bad'); $(`tr[data-e="${bad[0]}"] input.bad`)?.focus(); return; }
+  const warn = ids.filter(id => rowChecks(id, GRID.rows[id]).some(c => c[0] === 'w'));
+  if (warn.length && !await confirmBox('ตรวจสอบก่อนบันทึก', `มี ${warn.length} แถวที่ระบบแนะนำให้ตรวจสอบ เช่น รายได้เปลี่ยนมากโดยไม่ระบุเหตุผล หรือมีรายได้แต่ไม่มีปริมาณ<br><br>ต้องการบันทึกต่อหรือไม่?`, 'บันทึกต่อ')) return;
+  const reporter = ($('#gr') || {}).value || Session.get().name;
+  const rows = ids.map(id => ({...GRID.ctx, eid: id, ...GRID.rows[id], reporter: GRID.rows[id].reporter || reporter}));
+  const btn = $('#gSave'); btn.disabled = true; btn.innerHTML = '<span class="spin" style="width:16px;height:16px;border-width:2px"></span> กำลังบันทึก…';
+  const r = await API.post('saveReports', {rows});
+  btn.innerHTML = ic('check') + ' บันทึกข้อมูล';
+  if (!r.ok) { btn.disabled = false; toast(r.error || 'บันทึกไม่สำเร็จ', 'bad', 6000); return; }
+  const C = GRID.ctx, key = x => [x.eid, x.period, x.year, x.period === 'M' ? +x.month : '', x.line, x.variety || ''].join('|');
+  const keys = new Set(rows.map(x => key({...x, period: C.period})));
+  DB.reps = DB.reps.filter(x => !(x.pid === C.pid && keys.has(key(x)))).concat((r.rows || []).map(normRep));
+  LS.set('cache', {ents: DB.ents, reps: DB.reps, cfg: DB.cfg, time: DB.time});
+  LS.del(GRID.draftKey); leaveGuard = null;
+  toast(`บันทึกแล้ว · เพิ่ม ${r.created} แก้ไข ${r.updated}${r.removed ? ' ลบ ' + r.removed : ''} รายการ`);
+  render();
+}
+function askText(title, label, def = '', opts) {
+  return new Promise(res => { modal({title, body: `<label class="lbl" for="aT">${esc(label)}</label><input id="aT" class="in" value="${esc(def)}" ${opts ? 'list="aTl"' : ''}>${opts ? `<datalist id="aTl">${opts.map(o => `<option>${esc(o)}</option>`).join('')}</datalist>` : ''}`,
+    foot: `<button class="btn g" data-x>ยกเลิก</button><button class="btn p" id="aO">ตกลง</button>`,
+    onOpen(ov, close) { const i = $('#aT', ov); i.focus(); i.select(); const ok = () => { const v = i.value.trim(); close(); res(v); }; $('#aO', ov).onclick = ok; i.onkeydown = e => e.key === 'Enter' && ok(); ov.addEventListener('click', e => { if (e.target.closest('[data-x]') || e.target === ov) res(''); }); }}); });
+}
+/* หน้าต่างปัจจัย/รายละเอียดของแถว (ใช้เป็นโหมด "กรอกทีละกลุ่ม" ได้ด้วย) */
+function factorModal(eid, wizard) {
+  const C = GRID.ctx, p = PMAP[C.pid], ids = Object.keys(GRID.rows), M = C.period === 'M';
+  const e = entById(eid), r = {...GRID.rows[eid]}, idx = ids.indexOf(eid), pv = GRID.prevOf(eid);
+  const unit = r.unit || 'หน่วย';
+  const nf = (k, l, u, ph) => `<div class="fld"><label class="lbl" for="x_${k}">${l}</label><div class="row" style="flex-wrap:nowrap"><input id="x_${k}" class="in" data-x="${k}" inputmode="decimal" value="${esc(r[k] ?? '')}" placeholder="${esc(ph || '')}">${u ? `<span class="small muted" style="white-space:nowrap" data-u>${esc(u)}</span>` : ''}</div></div>`;
+  const facSel = split(r.factors);
+  const m = modal({title: `${wizard ? `(${idx + 1}/${ids.length}) ` : ''}${e.name}`, wide: true, icon: 'sliders',
+    body: `<p class="sub" style="margin-top:-6px">${esc(p.name)} · ${esc(C.line)}${C.variety ? ' · ' + esc(C.variety) : ''} · ${M ? ymFull(C.year, C.month) : 'ปี ' + C.year}${pv ? ` · ${M ? 'เดือน' : 'ปี'}ก่อน: ${fmt(pv.qty, 2)} ${esc(pv.unit || '')} / ${fmt(pv.revenue)} บาท` : ''}</p>
+    <div id="xChk"></div>
+    <div class="formsec"><h4>1. การผลิตและการจำหน่าย</h4><p class="sub">ปริมาณที่ผลิตได้ ขายได้ คงเหลือ รายได้ และต้นทุนในช่วงนี้</p><div class="fgrid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      ${nf('qty', 'ปริมาณผลผลิต', '')}<div class="fld"><label class="lbl" for="x_unit">หน่วย</label><input id="x_unit" class="in" data-x="unit" list="dlU2" value="${esc(r.unit)}"></div>${nf('revenue', 'รายได้จากการจำหน่าย', 'บาท')}
+      ${nf('sold_qty', 'ปริมาณที่จำหน่ายได้', unit)}${nf('stock_qty', 'คงเหลือ/สต็อกปลายงวด', unit)}${nf('cost', 'ต้นทุนการผลิตรวม', 'บาท', 'วัตถุดิบ แรงงาน บรรจุภัณฑ์ ขนส่ง')}</div>
+      <div class="row small" id="xCalc" style="margin-top:10px;color:var(--ink2)"></div></div>
+    <div class="formsec"><h4>2. ตลาดปลายทาง (% ของยอดขาย)</h4><p class="sub">ประมาณสัดส่วนว่าขายไปที่ใด รวมกันให้ได้ 100%</p><div class="fgrid" style="grid-template-columns:repeat(5,minmax(0,1fr))">${CHANNEL_MIX.map(([k, l]) => nf(k, l, '%')).join('')}</div><div class="small" id="xMix" style="margin-top:8px"></div></div>
+    <div class="formsec"><h4>3. แรงงานและการมีส่วนร่วม</h4><div class="fgrid">${nf('workers', 'จำนวนสมาชิก/แรงงานที่ร่วมผลิตในช่วงนี้', 'คน')}</div></div>
+    <div class="formsec"><h4>4. ปัจจัยที่ส่งผลต่อการผลิตและการขาย</h4><p class="sub">เลือกได้หลายข้อ และระบุทิศทางเทียบกับ${M ? 'เดือน' : 'ปี'}ก่อน</p>
+      ${FACTORS.map(g => `<div style="margin-bottom:10px"><div class="small muted" style="margin-bottom:6px">${esc(g.g)}</div><div class="chips">${g.n.map(n => `<span class="chip ${facSel.includes(n) ? 'on' : ''}" data-fac tabindex="0">${esc(n)}</span>`).join('')}</div></div>`).join('')}
+      <input class="in sm" id="xFo" placeholder="ปัจจัยอื่น ๆ (คั่นด้วย ,)" value="${esc(facSel.filter(f => !FACTORS.some(g => g.n.includes(f))).join(', '))}">
+      <div class="fgrid" style="margin-top:12px"><div class="fld"><span class="lbl">ผลผลิต/ยอดขายเทียบ${M ? 'เดือน' : 'ปี'}ก่อน</span><div class="seg" id="xImp">${IMPACT.map(v => `<button type="button" class="${r.impact === v ? 'on' : ''}">${v}</button>`).join('')}</div></div>
+      <div class="fld w2"><label class="lbl" for="x_reason">อธิบายเหตุผลโดยย่อ</label><textarea id="x_reason" class="in" data-x="reason" rows="2" placeholder="เช่น ฝนทิ้งช่วงทำให้ผลผลิตลดลง / มีออเดอร์จากงานกาชาด">${esc(r.reason)}</textarea></div></div></div>
+    ${M ? `<div class="formsec"><h4>5. แผนเดือนถัดไปและความต้องการตลาด</h4><p class="sub">ให้พาณิชย์จังหวัดและหน่วยงานใช้หาตลาดล่วงหน้า</p><div class="fgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      ${nf('forecast_qty', 'ประมาณการผลผลิตเดือนถัดไป', unit)}${nf('market_qty', 'ปริมาณที่ต้องการให้ช่วยหาตลาด', unit)}${nf('market_price', 'ราคาที่ต้องการขาย', 'บาท/' + unit)}
+      <div class="fld"><label class="lbl" for="x_ready">พร้อมจำหน่ายช่วง</label><input id="x_ready" class="in" data-x="ready" value="${esc(r.ready)}" placeholder="เช่น ต้นเดือน / ตลอดเดือน"></div></div></div>` : ''}
+    <div class="formsec"><h4>${M ? 6 : 5}. หมายเหตุ</h4><textarea class="in" data-x="note" rows="2" placeholder="ข้อมูลอื่นที่ควรทราบ">${esc(r.note)}</textarea></div>`,
+    foot: `<span class="small muted" id="xSc" style="margin-right:auto"></span>${idx > 0 ? `<button class="btn g" id="xPrev">${ic('back')} ก่อนหน้า</button>` : ''}<button class="btn" id="xOk">${ic('check')} ใส่ในตาราง</button>${idx < ids.length - 1 ? `<button class="btn p" id="xNext">ใส่ในตาราง แล้วไปถัดไป ${ic('arrow')}</button>` : `<button class="btn p" id="xSave">${ic('check')} ใส่ในตาราง แล้วบันทึก</button>`}`,
+    onOpen(ov, close) {
+      const collect = () => { $$('[data-x]', ov).forEach(i => r[i.dataset.x] = i.value.trim()); r.factors = $$('[data-fac].on', ov).map(c => c.textContent).concat(split($('#xFo', ov).value)).join(', '); r.impact = ($('#xImp .on', ov) || {}).textContent || ''; return r; };
+      const upd = () => {
+        collect(); const q = N(r.qty), rv = N(r.revenue), c = N(r.cost);
+        $$('[data-u]', ov).forEach(s => { if (!s.textContent.startsWith('บาท') && s.textContent !== '%' && s.textContent !== 'คน') s.textContent = r.unit || 'หน่วย'; });
+        $('#xCalc', ov).innerHTML = [q && rv ? `ราคาเฉลี่ย <b>${fmt(rv / q, 2)}</b> บาท/${esc(r.unit || 'หน่วย')}` : '', rv && c !== null ? `กำไรขั้นต้น <b class="${rv - c >= 0 ? 'up' : 'down'}">${fmt(rv - c)}</b> บาท (${fmt(pct(rv - c, rv))}%)` : '', q && has(r.sold_qty) ? `อัตราขายออก <b>${fmt(pct(N(r.sold_qty), q))}%</b>` : ''].filter(Boolean).join(' · ') || '<span class="muted">กรอกปริมาณ รายได้ และต้นทุน ระบบจะคำนวณราคาเฉลี่ยและกำไรให้ดู (ไม่บันทึกค่าที่คำนวณ)</span>';
+        const mix = sum(CHANNEL_MIX.map(([k]) => r[k])); $('#xMix', ov).innerHTML = mix ? `รวม <b style="color:var(--${Math.abs(mix - 100) <= 2 ? 'ok' : 'warn'})">${fmt(mix)}%</b>` : '';
+        const ch = rowChecks(eid, r); $('#xChk', ov).innerHTML = ch.map(x => `<div class="issue ${x[0]}" style="padding:6px 0"><span class="ic">${ic(x[0] === 'i' ? 'info' : 'alert')}</span><span>${esc(x[1])}</span></div>`).join('');
+        $('#xSc', ov).innerHTML = `ข้อมูลครบ ${factorScore(r)}/${FACTOR_KEYS.length} มิติ`;
+      };
+      ov.addEventListener('click', ev => { const c = ev.target.closest('[data-fac]'); if (c) { c.classList.toggle('on'); upd(); } const s = ev.target.closest('#xImp button'); if (s) { const on = s.classList.contains('on'); $$('#xImp button', ov).forEach(x => x.classList.remove('on')); if (!on) s.classList.add('on'); upd(); } });
+      ov.addEventListener('input', upd); upd(); $('#x_qty', ov).focus();
+      const apply = () => { collect(); if (rowChecks(eid, r).some(c => c[0] === 'b')) { toast('กรุณาแก้ไขช่องที่ไม่ถูกต้องก่อน', 'bad'); return false; } GRID.rows[eid] = {...r}; GRID.sync(); return true; };
+      $('#xOk', ov).onclick = () => { if (apply()) close(); };
+      const nx = $('#xNext', ov); if (nx) nx.onclick = () => { if (apply()) { close(); factorModal(ids[idx + 1], wizard); } };
+      const pvb = $('#xPrev', ov); if (pvb) pvb.onclick = () => { if (apply()) { close(); factorModal(ids[idx - 1], wizard); } };
+      const sv = $('#xSave', ov); if (sv) sv.onclick = () => { if (apply()) { close(); saveGrid(); } };
+    }});
+}
+
+/* ---------- นำเข้า / ส่งออก ---------- */
+const REP_COLS = [['eid', 'รหัสกลุ่ม'], ['name', 'ชื่อกลุ่ม/ผู้ประกอบการ'], ['year', 'ปี พ.ศ.'], ['month', 'เดือน (1-12)'], ['line', 'ชนิดสินค้า'], ['variety', 'สายพันธุ์'], ['qty', 'ปริมาณผลผลิต'], ['unit', 'หน่วย'], ['revenue', 'รายได้ (บาท)'], ['forecast_qty', 'ประมาณการเดือนถัดไป'], ['cost', 'ต้นทุน (บาท)'], ['sold_qty', 'ปริมาณที่จำหน่าย'], ['stock_qty', 'คงเหลือ'], ['ch_local', '% ในชุมชน'], ['ch_prov', '% ในจังหวัด'], ['ch_out', '% ต่างจังหวัด'], ['ch_online', '% ออนไลน์'], ['ch_export', '% ส่งออก'], ['workers', 'แรงงาน (คน)'], ['factors', 'ปัจจัยที่ส่งผล'], ['impact', 'ทิศทาง'], ['reason', 'เหตุผล'], ['market_qty', 'ต้องการให้หาตลาด'], ['market_price', 'ราคาที่ต้องการ'], ['ready', 'พร้อมจำหน่าย'], ['note', 'หมายเหตุ']];
+const ENT_COLS = [['id', 'รหัสกลุ่ม']].concat(ENT_SECTIONS.flatMap(s => s.f.map(f => [f.k, f.l.replace(/\s*\(.*?\)/, '')])));
+function tabIO(b, pid) {
+  const p = PMAP[pid], lm = prevMonth();
+  b.innerHTML = `<div class="ph" style="margin-top:0"><div><h1>นำเข้า / ส่งออกข้อมูล</h1><p>สำหรับหน่วยงานที่เก็บข้อมูลใน Excel อยู่แล้ว — ดาวน์โหลดแบบฟอร์ม กรอก แล้วอัปโหลดกลับได้ครั้งละหลายร้อยแถว</p></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>${ic('dl')} 1. ดาวน์โหลดแบบฟอร์มรายงาน</h3><p class="sub">ไฟล์ CSV เปิดด้วย Excel ได้ มีรายชื่อกลุ่มในทำเนียบใส่ไว้ให้แล้ว</p>
+      <div class="fgrid"><div class="fld"><label class="lbl" for="tP">ประเภท</label><select id="tP" class="in"><option value="M">รายเดือน</option><option value="Y">รายปี</option></select></div>
+      <div class="fld"><label class="lbl" for="tY">ปี พ.ศ.</label><input id="tY" class="in" inputmode="numeric" value="${lm.y}"></div>
+      <div class="fld"><label class="lbl" for="tM">เดือน</label><select id="tM" class="in">${MONTHS_FULL.map((n, i) => `<option value="${i + 1}" ${i + 1 === lm.m ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+      <div class="fld"><label class="lbl" for="tL">ชนิดสินค้า</label><select id="tL" class="in"><option value="*">ทุกชนิด (1 แถวต่อกลุ่มต่อชนิด)</option>${linesOf(pid).map(l => `<option>${esc(l.n)}</option>`).join('')}</select></div></div>
+      <button class="btn p" id="tDl" style="margin-top:14px">${ic('dl')} ดาวน์โหลดแบบฟอร์ม</button></div>
+    <div class="card"><h3>${ic('up')} 2. อัปโหลดไฟล์ที่กรอกแล้ว</h3><p class="sub">รองรับ .csv หรือคัดลอกตารางจาก Excel มาวางในกล่องด้านล่าง</p>
+      <label class="drop" id="drop"><input type="file" accept=".csv,.txt" hidden id="fI">${ic('file')}<br><b>ลากไฟล์มาวาง หรือกดเพื่อเลือกไฟล์</b><br><span class="small muted">หัวคอลัมน์ต้องตรงกับแบบฟอร์ม</span></label>
+      <textarea class="in" id="pasteI" rows="3" placeholder="หรือวางข้อมูลจาก Excel (รวมแถวหัวตาราง) ที่นี่" style="margin-top:10px"></textarea>
+      <button class="btn" id="pasteB" style="margin-top:8px">${ic('search')} ตรวจข้อมูลที่วาง</button></div>
+  </div>
+  <div id="prev"></div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>${ic('users')} ทำเนียบเครือข่าย</h3><p class="sub">ส่งออก หรือนำเข้า/ปรับปรุงทั้งชุด (จับคู่ด้วยรหัสกลุ่ม หรือชื่อ)</p><div class="row"><button class="btn" id="eDl">${ic('dl')} ส่งออกทำเนียบ</button><label class="btn">${ic('up')} นำเข้าทำเนียบ<input type="file" accept=".csv" hidden id="eI"></label></div></div>
+    <div class="card"><h3>${ic('list')} ข้อมูลรายงานทั้งหมด</h3><p class="sub">ทุกเดือน ทุกปี ของ${esc(p.name)} ในรูปแบบตาราง</p><button class="btn" id="aDl">${ic('dl')} ส่งออกรายงานทั้งหมด</button></div>
+    <div class="card"><h3>${ic('book')} รูปแบบระบบบัญชีข้อมูลจังหวัด</h3><p class="sub">คอลัมน์ ปี · จังหวัด · อำเภอ · รายการ · ประเภท · ค่าของข้อมูล · หน่วย · แหล่งที่มา (สำหรับอัปโหลด GD Catalog)</p><button class="btn" id="gDl">${ic('dl')} ส่งออกรูปแบบ GD Catalog</button></div>
+  </div>`;
+  const E = ents(pid);
+  $('#tDl').onclick = () => {
+    const P = $('#tP').value, y = $('#tY').value, mo = P === 'M' ? $('#tM').value : '', L = $('#tL').value === '*' ? linesOf(pid).map(l => l.n) : [$('#tL').value];
+    const rows = [REP_COLS.map(c => c[1])];
+    E.forEach(e => L.forEach(l => { const ex = DB.reps.find(r => r.eid === e.id && r.period === P && r.year === +y && (P === 'Y' || r.month === +mo) && r.line === l) || {}; rows.push(REP_COLS.map(([k]) => k === 'eid' ? e.id : k === 'name' ? e.name : k === 'year' ? y : k === 'month' ? mo : k === 'line' ? l : ex[k] ?? '')); }));
+    download(`แบบรายงาน_${p.name}_${P === 'M' ? 'รายเดือน_' + y + '-' + String(mo).padStart(2, '0') : 'รายปี_' + y}.csv`, toCSV(rows));
+  };
+  const drop = $('#drop');
+  ['dragover', 'dragenter'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('on'); }));
+  ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove('on')));
+  drop.addEventListener('drop', e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) f.text().then(t => preview(t, $('#tP').value)); });
+  $('#fI').onchange = e => e.target.files[0] && e.target.files[0].text().then(t => preview(t, $('#tP').value));
+  $('#pasteB').onclick = () => preview($('#pasteI').value, $('#tP').value);
+  function preview(text, P) {
+    const rows = parseCSV(text); if (rows.length < 2) { toast('ไม่พบข้อมูลในไฟล์', 'bad'); return; }
+    const head = rows[0].map(h => h.trim()); const ix = Object.fromEntries(REP_COLS.map(([k, l]) => [k, head.indexOf(l)]));
+    if (ix.line < 0 || ix.year < 0) { toast('หัวคอลัมน์ไม่ตรงกับแบบฟอร์ม (ต้องมี "ปี พ.ศ." และ "ชนิดสินค้า")', 'bad', 5000); return; }
+    const out = [], errs = [];
+    rows.slice(1).forEach((r, i) => {
+      const g = k => ix[k] >= 0 ? String(r[ix[k]] ?? '').trim() : '';
+      let e = entById(g('eid')); if (!e || e.pid !== pid) e = E.find(x => x.name === g('name'));
+      const o = {pid, period: g('month') ? 'M' : P, eid: e ? e.id : '', year: +g('year'), month: +g('month') || '', line: g('line'), variety: g('variety'), reporter: Session.get().name};
+      REP_COLS.slice(6).forEach(([k]) => o[k] = REP_FIELDS_NUM.includes(k) ? g(k).replace(/,/g, '') : g(k));
+      const filled = REP_FIELDS_NUM.some(k => o[k] !== '');
+      if (!filled) return;
+      if (!e) errs.push(`แถว ${i + 2}: ไม่พบ "${g('name') || g('eid')}" ในทำเนียบ`);
+      else if (!o.year || o.year < 2500) errs.push(`แถว ${i + 2}: ปี พ.ศ. ไม่ถูกต้อง`);
+      else if (o.period === 'M' && !(o.month >= 1 && o.month <= 12)) errs.push(`แถว ${i + 2}: เดือนไม่ถูกต้อง`);
+      else if (!o.line) errs.push(`แถว ${i + 2}: ไม่ระบุชนิดสินค้า`);
+      else if (REP_FIELDS_NUM.some(k => o[k] !== '' && !has(o[k]))) errs.push(`แถว ${i + 2}: มีค่าที่ไม่ใช่ตัวเลข`);
+      else if (has(o.qty) && !o.unit) errs.push(`แถว ${i + 2}: ไม่ระบุหน่วย`);
+      else out.push({...o, _n: e.name});
+    });
+    $('#prev').innerHTML = `<div class="card" style="margin-top:16px"><div class="ch"><h3>${ic('search')} ตรวจข้อมูลก่อนนำเข้า</h3><span class="pill ${errs.length ? 'warn' : 'ok'}">พร้อมนำเข้า ${out.length} แถว${errs.length ? ' · มีปัญหา ' + errs.length : ''}</span></div>
+      ${errs.length ? `<div class="banner warn" style="margin-top:10px">${ic('alert')}<div>${errs.slice(0, 10).map(esc).join('<br>')}${errs.length > 10 ? '<br>…' : ''}<br><span class="small">แถวที่มีปัญหาจะไม่ถูกนำเข้า</span></div></div>` : ''}
+      <div class="tw" style="max-height:340px;margin-top:10px"><table class="t"><thead><tr><th>กลุ่ม</th><th>งวด</th><th>ชนิดสินค้า</th><th class="r">ปริมาณ</th><th class="r">รายได้</th><th class="r">ต้นทุน</th></tr></thead><tbody>${out.slice(0, 200).map(o => `<tr><td>${esc(o._n)}</td><td>${o.period === 'M' ? ym(o.year, o.month) : 'ปี ' + o.year}</td><td>${esc(o.line)}${o.variety ? ' · ' + esc(o.variety) : ''}</td><td class="r">${fmt(N(o.qty), 2)} ${esc(o.unit)}</td><td class="r">${fmt(N(o.revenue))}</td><td class="r">${fmt(N(o.cost))}</td></tr>`).join('')}</tbody></table></div>
+      <div class="row" style="margin-top:12px"><span class="small muted">ข้อมูลเดิมของกลุ่ม/งวด/ชนิดเดียวกันจะถูกแทนที่ด้วยค่าในไฟล์</span><span class="sp"></span><button class="btn p" id="doImp" ${out.length ? '' : 'disabled'}>${ic('up')} นำเข้า ${out.length} แถว</button></div></div>`;
+    $('#doImp').onclick = async () => { $('#doImp').disabled = true; const rs = out.map(({_n, ...o}) => o); const r = await API.post('saveReports', {rows: rs}); if (!r.ok) { toast(r.error, 'bad'); $('#doImp').disabled = false; return; } await loadData(true); toast(`นำเข้าแล้ว · เพิ่ม ${r.created} แก้ไข ${r.updated}`); $('#prev').innerHTML = ''; };
+  }
+  $('#eDl').onclick = () => download(`ทำเนียบ_${p.name}.csv`, toCSV([ENT_COLS.map(c => c[1])].concat(E.map(e => ENT_COLS.map(([k]) => e[k] ?? '')))));
+  $('#eI').onchange = async ev => {
+    const f = ev.target.files[0]; if (!f) return; const rows = parseCSV(await f.text()); const head = rows[0].map(h => h.trim());
+    const ix = Object.fromEntries(ENT_COLS.map(([k, l]) => [k, head.indexOf(l)])); if (ix.name < 0) { toast('ไม่พบคอลัมน์ชื่อ', 'bad'); return; }
+    const list = rows.slice(1).map(r => { const o = {pid}; ENT_COLS.forEach(([k]) => { if (ix[k] >= 0 && String(r[ix[k]] ?? '').trim() !== '') o[k] = String(r[ix[k]]).trim(); }); if (!o.id) { const m = E.find(x => x.name === o.name); if (m) o.id = m.id; } return o; }).filter(o => o.name);
+    if (!await confirmBox('นำเข้าทำเนียบ', `พบ ${list.length} รายชื่อ (ปรับปรุง ${list.filter(o => o.id).length} · เพิ่มใหม่ ${list.filter(o => !o.id).length}) ดำเนินการต่อ?`, 'นำเข้า')) return;
+    let n = 0; for (const o of list) { const r = await API.post('saveEnterprise', {data: {...(entById(o.id) || {}), ...o}}); if (r.ok) n++; }
+    await loadData(true); toast(`นำเข้าทำเนียบ ${n} รายชื่อ`); render();
+  };
+  $('#aDl').onclick = () => { const R = DB.reps.filter(r => r.pid === pid); download(`รายงานทั้งหมด_${p.name}.csv`, toCSV([['ประเภท'].concat(REP_COLS.map(c => c[1]), ['อำเภอ', 'ผู้รายงาน', 'แก้ไขล่าสุด'])].concat(R.map(r => { const e = entById(r.eid) || {}; return [r.period === 'M' ? 'รายเดือน' : 'รายปี'].concat(REP_COLS.map(([k]) => k === 'name' ? e.name : r[k] ?? ''), [e.district, r.reporter, r.updated_at]); })))); };
+  $('#gDl').onclick = () => {
+    const agg = {}; DB.reps.filter(r => r.pid === pid && reported(r)).forEach(r => { const e = entById(r.eid); if (!e || e.status === 'deleted') return;
+      const per = r.period === 'Y' ? r.year : r.year; const base = [per, CONFIG.PROVINCE.replace('จังหวัด', ''), e.district, `${p.name} - ${r.line}${r.variety ? ' (' + r.variety + ')' : ''}`];
+      if (r.period !== 'Y') return; // GD Catalog ใช้ข้อมูลรายปีตามแบบรายงาน
+      [['ปริมาณผลผลิต', r.qty, r.unit], ['รายได้', r.revenue, 'บาท']].forEach(([t, v, u]) => { if (!has(v)) return; const k = base.concat(t, u).join('|'); agg[k] = (agg[k] || 0) + N(v); }); });
+    const rows = [['ปี', 'จังหวัด', 'อำเภอ', 'รายการ', 'ประเภท', 'ค่าของข้อมูล', 'หน่วย', 'แหล่งที่มา']].concat(Object.entries(agg).map(([k, v]) => { const a = k.split('|'); return [a[0], a[1], a[2], a[3], a[4], v, a[5], p.agency]; }));
+    if (rows.length === 1) { toast('ยังไม่มีรายงานรายปีสำหรับส่งออก', 'info'); return; }
+    download(`gdcatalog_${p.name}.csv`, toCSV(rows));
+  };
+}
+async function tabLog(b, pid) {
+  b.innerHTML = `<div class="ph" style="margin-top:0"><div><h1>ประวัติการแก้ไข</h1><p>บันทึกทุกการเข้าสู่ระบบ เพิ่ม แก้ไข และลบข้อมูล พร้อมชื่อผู้ดำเนินการ</p></div></div><div class="loading"><span class="spin"></span>กำลังโหลด…</div>`;
+  const r = await API.post('getLog', {pid});
+  const A = {login: 'เข้าสู่ระบบ', 'login-fail': 'รหัสผิด', create: 'เพิ่มรายชื่อ', update: 'แก้ไขรายชื่อ', delete: 'ลบ', save: 'บันทึกรายงาน', config: 'ตั้งค่า', 'import-seed': 'นำเข้ารายชื่อเริ่มต้น', 'reset-pin': 'รีเซ็ตรหัส', setup: 'ติดตั้งระบบ'};
+  $('.loading', b).outerHTML = r.ok ? (r.log.length ? `<div class="tw"><table class="t"><thead><tr><th>เวลา</th><th>ผู้ดำเนินการ</th><th>การกระทำ</th><th>รายละเอียด</th></tr></thead><tbody>${r.log.map(l => `<tr><td class="small">${esc(thDate(l.time))}</td><td>${esc(String(l.who).split(':').slice(1).join(':') || l.who)}<br><span class="small muted">${esc(String(l.who).split(':')[0] === 'admin' ? 'ผู้ดูแลระบบ' : (PMAP[String(l.who).split(':')[0]] || {}).name || '')}</span></td><td><span class="tag">${esc(A[l.action] || l.action)}</span></td><td class="small">${esc(l.detail)}</td></tr>`).join('')}</tbody></table></div>` : emptyBox('ยังไม่มีประวัติ', '', 'clock')) : emptyBox(r.error, '', 'alert');
+}
+
+/* ====================== GUIDE ====================== */
+function viewGuide(m) {
+  m.innerHTML = `<div class="ph"><div><div class="crumb"><a href="#/">หน้าแรก</a> › คู่มือ</div><h1>คู่มือการใช้งาน</h1><p>อธิบายทุกส่วนของระบบแบบสั้น อ่านจบใน 5 นาที</p></div><a class="btn" href="${CONFIG.FORM_FOLDER}" target="_blank" rel="noopener">${ic('file')} แบบรายงาน Excel ต้นฉบับ</a></div>
+  <div class="grid g2 guide">
+    <div class="card"><h3>${ic('edit')} สำหรับหน่วยงานเจ้าของข้อมูล</h3><ol>
+      <li>ไปที่ <a href="#/entry">กรอกข้อมูล</a> → เลือกสินค้า → ใส่ชื่อผู้กรอกและรหัส 6 หลัก</li>
+      <li><b>ทำเนียบเครือข่าย</b>: ตรวจรายชื่อ เพิ่มเบอร์โทร ราคา มาตรฐาน ช่องทางขาย ปัญหา/ความต้องการ (วงแหวนสีเขียวคือครบถ้วน)</li>
+      <li><b>รายงานรายเดือน</b>: เลือกเดือนและชนิดสินค้า → กรอกปริมาณ หน่วย รายได้ ประมาณการเดือนถัดไป ในตาราง</li>
+      <li>กดปุ่ม <b>ปัจจัย</b> ในแต่ละแถว เพื่อบันทึก ต้นทุน · ปริมาณขาย/คงเหลือ · ตลาดปลายทาง (%) · แรงงาน · ปัจจัยที่ส่งผล · เหตุผล · ความต้องการตลาด</li>
+      <li>หรือกด <b>กรอกทีละกลุ่ม</b> เพื่อกรอกครบทุกมิติไล่ไปทีละกลุ่ม</li>
+      <li>สินค้ามีหลายชนิด (เช่น ข้าวหอมมรกต / ข้าวฮาง) ให้สลับชนิดแล้วกรอกต่อ ชิปที่มีเครื่องหมาย ✓ คือชนิดที่บันทึกแล้ว</li>
+      <li>กด <b>บันทึกข้อมูล</b> — ระบบตรวจค่าผิดปกติก่อนบันทึก และเก็บฉบับร่างไว้ให้หากปิดหน้าไปก่อน</li>
+      <li><b>รายงานรายปี</b>: กรอกย้อนหลัง ${YEAR_BACK.join(' / ')} วิธีเดียวกัน</li></ol></div>
+    <div class="card"><h3>${ic('chart')} สำหรับผู้บริหารและผู้ใช้ข้อมูล</h3><ul>
+      <li><a href="#/dashboard">แดชบอร์ดข้อมูล</a>: เลือก <b>รายเดือน / รายปี</b> · ปี · เดือน · อำเภอ ทุกกราฟปรับตามทันที</li>
+      <li>กราฟเรียงจากมากไปน้อย สินค้าที่ยังไม่มีข้อมูลจะไม่แสดง เพื่อไม่ให้สับสน</li>
+      <li>กดชื่อสินค้าเพื่อดูรายละเอียด: ชนิดสินค้า · อำเภอ · ตลาด · ปัจจัย · รายชื่อกลุ่มพร้อมเบอร์ติดต่อ</li>
+      <li>ตาราง <b>ผลผลิตที่พร้อมจำหน่ายเดือนถัดไป</b> ใช้ประสานหาตลาดล่วงหน้า</li>
+      <li><a href="#/status">สถานะข้อมูล</a>: ดูว่าหน่วยงานใดส่งครบ/ยังไม่ส่ง และส่งออกรายชื่อสำหรับติดตาม</li>
+      <li>กดปุ่ม <b>พิมพ์</b> เพื่อบันทึกเป็น PDF ใช้ประกอบการประชุม</li></ul></div>
+    <div class="card"><h3>${ic('info')} นิยามข้อมูล</h3><ul>
+      <li><b>ปริมาณผลผลิต</b> — ปริมาณที่ผลิต/แปรรูปได้ในงวด ตามหน่วยที่ระบุ (ไม่นำต่างหน่วยมารวมกัน)</li>
+      <li><b>รายได้</b> — มูลค่าการจำหน่ายในงวด (บาท) ก่อนหักต้นทุน</li>
+      <li><b>ต้นทุน</b> — ค่าวัตถุดิบ แรงงาน บรรจุภัณฑ์ ขนส่ง ในงวดเดียวกัน (กำไรขั้นต้น = รายได้ − ต้นทุน)</li>
+      <li><b>ตลาดปลายทาง</b> — สัดส่วน % ของยอดขาย รวมกัน 100%</li>
+      <li><b>ประมาณการเดือนถัดไป</b> — ปริมาณที่คาดว่าจะผลิตได้ในเดือนถัดจากเดือนที่รายงาน</li>
+      <li><b>ปี</b> ใช้ปีพุทธศักราช · ค่าที่ระบบคำนวณ (ราคาเฉลี่ย กำไร %) ใช้แสดงผลเท่านั้น ไม่บันทึกแทนค่าที่หน่วยงานกรอก</li></ul></div>
+    <div class="card"><h3>${ic('pulse')} ความหมายของสีสถานะ</h3><ul class="insight">
+      <li><span class="stp st-ok">ครบถ้วน</span><span>ส่งรายงานตั้งแต่ 80% ของรายชื่อในทำเนียบ</span></li>
+      <li><span class="stp st-part">บางส่วน</span><span>ส่งแล้วบางกลุ่ม ควรติดตามเพิ่ม</span></li>
+      <li><span class="stp st-none">ยังไม่รายงาน</span><span>มีทำเนียบแต่ยังไม่มีรายงานในเดือนนั้น</span></li>
+      <li><span class="stp st-na">ยังไม่มีทำเนียบ</span><span>ต้องเพิ่มรายชื่อกลุ่มก่อน</span></li></ul></div>
+  </div>
+  <div class="sec-t"><h2>คำถามที่พบบ่อย</h2></div>
+  <div class="faq">
+    <details><summary>ลืมรหัสผ่าน ทำอย่างไร?</summary><p>ติดต่อสำนักงานสถิติจังหวัดหนองบัวลำภู (ผู้ดูแลระบบ) โทร 0 4231 6736 เพื่อรีเซ็ตรหัสใหม่ รหัสเดิมจะใช้ไม่ได้ทันที</p></details>
+    <details><summary>กลุ่มไม่มีผลผลิตในเดือนนี้ ต้องกรอกอย่างไร?</summary><p>กรอกปริมาณ 0 และรายได้ 0 แล้วระบุเหตุผลในส่วนปัจจัย (เช่น นอกฤดูกาล) ระบบจะนับว่าส่งรายงานแล้ว ต่างจากการเว้นว่างซึ่งหมายถึงยังไม่ส่ง</p></details>
+    <details><summary>ต้องการลบค่าที่กรอกผิด?</summary><p>ลบตัวเลขในช่องให้ว่างทั้งแถว แล้วกดบันทึก ระบบจะลบรายการนั้นออก และบันทึกในประวัติการแก้ไข</p></details>
+    <details><summary>สินค้ามีชนิดใหม่ที่ไม่อยู่ในรายการ?</summary><p>ในหน้ารายงาน เลือก "＋ เพิ่มชนิดสินค้าใหม่…" ในช่องชนิดสินค้า ชนิดใหม่จะใช้ได้ทุกเดือนต่อไป</p></details>
+    <details><summary>อินเทอร์เน็ตหลุดระหว่างกรอก?</summary><p>ข้อมูลในตารางถูกเก็บเป็นฉบับร่างในเครื่องอัตโนมัติ เมื่อเปิดหน้าเดิมอีกครั้งจะแสดงข้อมูลค้างให้กดบันทึกต่อได้</p></details>
+    <details><summary>ใครเห็นข้อมูลได้บ้าง?</summary><p>แดชบอร์ดเปิดให้ทุกคนดูได้ (รวมชื่อกลุ่มและเบอร์ติดต่อเพื่อการตลาด) แต่การเพิ่ม/แก้ไขทำได้เฉพาะผู้มีรหัสของหน่วยงานนั้น ไม่ควรกรอกเลขบัตรประชาชนหรือข้อมูลส่วนบุคคลอ่อนไหวในระบบ</p></details>
+  </div>`;
+}
+
+/* ====================== SETTINGS ====================== */
+function viewSettings(m) {
+  const s = Session.get(), admin = s && s.key === 'admin';
+  m.innerHTML = `${demoBanner()}<div class="ph"><div><div class="crumb"><a href="#/">หน้าแรก</a> › ตั้งค่าระบบ</div><h1>ตั้งค่าระบบ</h1><p>สถานะการเชื่อมต่อ การจัดการรหัสหน่วยงาน และเครื่องมือผู้ดูแล</p></div>${admin ? '' : `<button class="btn p" id="adm">${ic('lock')} เข้าสู่ระบบผู้ดูแล</button>`}</div>
+  <div class="grid g2">
+    <div class="card"><h3>${ic('refresh')} การเชื่อมต่อข้อมูล</h3><p class="sub">ฐานข้อมูล Google Sheets ผ่าน Apps Script</p>
+      <table class="t"><tbody>
+      <tr><td class="muted">โหมด</td><td>${DEMO ? '<span class="pill info"><span class="dot"></span>โหมดสาธิต (localStorage)</span>' : DB.error ? '<span class="pill bad"><span class="dot"></span>เชื่อมต่อไม่ได้</span>' : '<span class="pill ok"><span class="dot"></span>เชื่อมต่อ Google Sheets</span>'}</td></tr>
+      <tr><td class="muted">Web App URL</td><td><div class="code">${esc(CONFIG.GAS_URL || '— ยังไม่ตั้งค่า (แก้ที่ CONFIG.GAS_URL ใน index.html)')}</div></td></tr>
+      <tr><td class="muted">ข้อมูล ณ</td><td>${esc(thDate(DB.time))}</td></tr>
+      <tr><td class="muted">จำนวนข้อมูล</td><td>ทำเนียบ ${fmt(ents().length)} รายชื่อ · รายงาน ${fmt(DB.reps.length)} แถว</td></tr></tbody></table>
+      <div class="row" style="margin-top:12px"><button class="btn" id="ping">${ic('pulse')} ทดสอบการเชื่อมต่อ</button><button class="btn" id="rl">${ic('refresh')} โหลดข้อมูลใหม่</button></div></div>
+    <div class="card"><h3>${ic('users')} นำเข้ารายชื่อเริ่มต้น</h3><p class="sub">ทำเนียบจากแบบรายงานของหน่วยงาน: ข้าวหอมมรกต 17 กลุ่ม · กาแฟภูซาง 23 ราย (พื้นที่ปลูก จำนวนต้น ผลผลิตตามทำเนียบ)</p>
+      <p class="small muted">รายชื่อที่มีอยู่แล้ว (ชื่อซ้ำในสินค้าเดียวกัน) จะไม่ถูกเพิ่มซ้ำ</p>
+      <button class="btn ${admin ? 'p' : ''}" id="seed" ${admin ? '' : 'disabled'}>${ic('up')} นำเข้ารายชื่อเริ่มต้น ${SEED.length} รายชื่อ</button>${admin ? '' : '<div class="hint">ต้องเข้าสู่ระบบผู้ดูแล</div>'}</div>
+    <div class="card span2"><h3>${ic('lock')} รหัสผ่านหน่วยงาน</h3><p class="sub">แต่ละสินค้ามีรหัส 6 หลักของตนเอง แก้ไขได้เฉพาะสินค้านั้น · ผู้ดูแลแก้ไขได้ทุกสินค้า · ระบบเก็บเฉพาะค่าแฮช (SHA-256 + pepper)</p>
+      ${admin ? `<div class="tw"><table class="t"><thead><tr><th>บัญชี</th><th>หน่วยงาน</th><th></th></tr></thead><tbody>${[['admin', 'ผู้ดูแลระบบ', CONFIG.OWNER]].concat(PRODUCTS.map(p => [p.id, p.no + '. ' + p.name, p.agency])).map(([k, n, a]) => `<tr><td><b>${esc(n)}</b> <span class="muted small">${k}</span></td><td class="small">${esc(a)}</td><td class="r"><button class="btn sm" data-rp="${k}">${ic('refresh')} ออกรหัสใหม่</button></td></tr>`).join('')}</tbody></table></div>` : emptyBox('เฉพาะผู้ดูแลระบบ', 'เข้าสู่ระบบด้วยรหัสผู้ดูแลเพื่อจัดการรหัสหน่วยงาน', 'lock')}</div>
+    ${DEMO ? `<div class="card span2"><h3>${ic('wand')} เครื่องมือโหมดสาธิต</h3><p class="sub">ใช้ทดลองหน้าตาแดชบอร์ดก่อนเชื่อมฐานข้อมูลจริง — ข้อมูลตัวอย่างจะมีหมายเหตุ "ข้อมูลตัวอย่าง" ทุกแถว และไม่ถูกส่งไปที่ใด</p>
+      <div class="row"><button class="btn p" id="dGen">${ic('wand')} สร้างข้อมูลตัวอย่าง</button><button class="btn d" id="dClr">${ic('trash')} ล้างข้อมูลโหมดสาธิตทั้งหมด</button></div></div>` : ''}
+    <div class="card span2"><h3>${ic('book')} พจนานุกรมข้อมูล (Data dictionary)</h3><p class="sub">โครงสร้างชีตใน Google Sheets</p>
+      <div class="grid g3">${[['enterprises', 'ทำเนียบเครือข่าย', ENT_COLS.map(c => c[0] + ' — ' + c[1])], ['reports', 'รายงานรายเดือน/รายปี', ['id', 'pid — รหัสสินค้า p01–p14', 'eid — รหัสกลุ่ม', 'period — M รายเดือน / Y รายปี', 'year — ปี พ.ศ.', 'month — 1–12'].concat(REP_COLS.slice(4).map(c => c[0] + ' — ' + c[1]), ['reporter — ผู้รายงาน', 'updated_at / updated_by'])], ['config · log', 'ค่าตั้งระบบ และประวัติ', ['config.key — lines_pXX = ชนิดสินค้าที่หน่วยงานเพิ่ม', 'log.time / who / action / entity / ref / detail', 'Script Properties: PEPPER, PIN_admin, PIN_p01…p14 (ค่าแฮช)']]].map(([t, d, f]) => `<div><b style="font:500 14.5px var(--f-h)">${t}</b><div class="small muted">${d}</div><ul class="small" style="margin:8px 0 0;padding-left:18px;color:var(--ink2)">${f.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>
+  </div>`;
+  const a = $('#adm'); if (a) a.onclick = () => loginBox('admin');
+  $('#ping').onclick = async () => { const t = Date.now(); const r = await API.get('ping').catch(e => ({ok: false, error: e.message})); toast(r.ok ? `เชื่อมต่อสำเร็จ · เวอร์ชัน ${r.version} · ${Date.now() - t} ms` : 'เชื่อมต่อไม่ได้: ' + r.error, r.ok ? 'ok' : 'bad', 5000); };
+  $('#rl').onclick = async () => { await loadData(true); render(); toast('โหลดข้อมูลใหม่แล้ว'); };
+  $('#seed').onclick = async () => { if (!await confirmBox('นำเข้ารายชื่อเริ่มต้น', `นำเข้า ${SEED.length} รายชื่อจากแบบรายงานของหน่วยงาน?`, 'นำเข้า')) return; const r = await API.post('importSeed', {rows: SEED}); if (!r.ok) return toast(r.error, 'bad'); await loadData(true); render(); toast(`เพิ่ม ${r.added} รายชื่อ`); };
+  $$('[data-rp]', m).forEach(bt => bt.onclick = async () => { const k = bt.dataset.rp; if (!await confirmBox('ออกรหัสใหม่', `รหัสเดิมของ <b>${esc(k === 'admin' ? 'ผู้ดูแลระบบ' : PMAP[k].name)}</b> จะใช้ไม่ได้ทันที ดำเนินการต่อ?`, 'ออกรหัสใหม่', true)) return; const r = await API.post('resetPin', {key: k}); if (!r.ok) return toast(r.error, 'bad');
+    modal({title: 'รหัสใหม่', icon: 'lock', body: `<p style="margin:0">บัญชี <b>${esc(k === 'admin' ? 'ผู้ดูแลระบบ' : PMAP[k].name)}</b></p><div style="font:600 44px var(--f-h);letter-spacing:.2em;text-align:center;margin:18px 0;color:var(--pri)">${esc(r.pin)}</div><p class="small muted" style="margin:0">แสดงครั้งเดียว — จดและส่งให้หน่วยงานทางช่องทางที่ปลอดภัย ระบบไม่เก็บรหัสนี้ในรูปที่อ่านได้</p>`, foot: `<button class="btn p" data-x>รับทราบ</button>`}); });
+  const g = $('#dGen'); if (g) g.onclick = async () => { await demoGenerate(); toast('สร้างข้อมูลตัวอย่างแล้ว'); go('dashboard'); };
+  const c = $('#dClr'); if (c) c.onclick = async () => { if (await confirmBox('ล้างข้อมูลโหมดสาธิต', 'ลบทำเนียบและรายงานทั้งหมดที่เก็บในเบราว์เซอร์นี้?', 'ล้างข้อมูล', true)) { Demo.reset(); LS.del('cache'); await loadData(true); render(); toast('ล้างข้อมูลแล้ว'); } };
+}
+/* ข้อมูลตัวอย่าง (เฉพาะโหมดสาธิต) */
+async function demoGenerate() {
+  const db = Demo.db(); const rnd = (a, b) => a + Math.random() * (b - a);
+  const ts = Demo.ts();
+  SEED.forEach(d => { if (!db.enterprises.some(e => e.pid === d.pid && e.name === d.name)) db.enterprises.push({...d, id: Demo.id('E'), status: 'active', created_at: ts, updated_at: ts}); });
+  PRODUCTS.forEach(p => { if (db.enterprises.some(e => e.pid === p.id)) return; const n = 3 + Math.floor(rnd(0, 5));
+    for (let i = 1; i <= n; i++) db.enterprises.push({id: Demo.id('E'), pid: p.id, kind: 'วิสาหกิจชุมชน', name: `กลุ่มตัวอย่าง${p.name.replace('GI ', '')} ${i}`, district: DISTRICTS[(i + p.no) % 6], phone: '08x-xxx-xxxx', products: p.lines[0].n, price: Math.round(rnd(60, 400)), price_unit: 'บาทต่อ' + p.units[0], standards: ['OTOP', 'มผช.', 'GAP', 'อย.'][i % 4], sale_place: CHANNEL_PLACE[i % 5], online_channel: CHANNEL_ONLINE[i % 3], problems: ['การตลาด', 'เงินทุน', 'บรรจุภัณฑ์', 'แหล่งน้ำ'][i % 4], needs: ['เพิ่มช่องทางจำหน่าย (ออฟไลน์/ออนไลน์)', 'พัฒนาบรรจุภัณฑ์', 'ขอรับรองมาตรฐาน'][i % 3], status: 'active', created_at: ts, updated_at: ts, note: 'ข้อมูลตัวอย่าง'}); });
+  db.reports = db.reports.filter(r => r.note !== 'ข้อมูลตัวอย่าง');
+  const end = prevMonth(); const allF = FACTORS.flatMap(g => g.n);
+  db.enterprises.forEach(e => { if (Math.random() < .15) return; const p = PMAP[e.pid]; const ln = p.lines.slice(0, 1 + Math.floor(rnd(0, Math.min(3, p.lines.length)))); const base = rnd(20000, 160000) / ln.length * (p.individual ? .25 : 1);
+    ln.forEach((l, li) => { for (let k = 13; k >= 0; k--) { const t = addMonth(end.y, end.m, -k); if (Math.random() < .12 && k) continue; const season = 1 + .35 * Math.sin((t.m + p.no) / 12 * 2 * Math.PI); const rev = Math.round(base * season * rnd(.75, 1.25) / 10) * 10; const price = rnd(40, 300); const q = Math.round(rev / price);
+      const r = {id: Demo.id('R'), pid: e.pid, eid: e.id, period: 'M', year: t.y, month: t.m, line: l.n, variety: p.variety ? p.variety[li % p.variety.length] : '', qty: q, unit: p.units[0], revenue: rev, forecast_qty: Math.round(q * rnd(.9, 1.2)), cost: Math.round(rev * rnd(.45, .75)), sold_qty: Math.round(q * rnd(.8, 1)), stock_qty: Math.round(q * rnd(0, .15)), workers: Math.round(rnd(3, 25)), note: 'ข้อมูลตัวอย่าง', reporter: 'ระบบสาธิต', updated_at: ts};
+      const a = rnd(20, 50), b = rnd(10, 30), c = rnd(5, 20), d = 100 - a - b - c; Object.assign(r, {ch_local: Math.round(a), ch_prov: Math.round(b), ch_out: Math.round(c), ch_online: Math.round(d), ch_export: 0}); r.ch_online = 100 - r.ch_local - r.ch_prov - r.ch_out;
+      if (Math.random() < .6) { r.factors = [allF[Math.floor(rnd(0, allF.length))], allF[Math.floor(rnd(0, allF.length))]].filter((v, i, x) => x.indexOf(v) === i).join(', '); r.impact = IMPACT[Math.floor(rnd(0, 3))]; }
+      if (k === 0 && Math.random() < .5) { r.market_qty = Math.round(q * .3); r.market_price = Math.round(price); r.ready = 'ตลอดเดือน'; }
+      db.reports.push(r); }
+      YEAR_BACK.forEach((y, yi) => { const rev = Math.round(base * 12 * rnd(.8, 1.1) * (1 + yi * .08)); db.reports.push({id: Demo.id('R'), pid: e.pid, eid: e.id, period: 'Y', year: y, month: '', line: l.n, variety: p.variety ? p.variety[li % p.variety.length] : '', qty: Math.round(rev / rnd(60, 250)), unit: p.units[0], revenue: rev, cost: Math.round(rev * .6), note: 'ข้อมูลตัวอย่าง', reporter: 'ระบบสาธิต', updated_at: ts}); }); }); });
+  Demo.save(db); LS.del('cache'); await loadData(true);
+}
+
+/* ====================== boot ====================== */
+(function boot() {
+  const t = LS.get('theme', matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = t;
+  let last = location.hash;
+  window.addEventListener('hashchange', () => {
+    if (leaveGuard && leaveGuard() && !confirm('มีข้อมูลที่ยังไม่ได้บันทึก (เก็บเป็นฉบับร่างไว้แล้ว) ต้องการออกจากหน้านี้หรือไม่?')) { history.replaceState(null, '', last); return; }
+    leaveGuard = null; last = location.hash; render(); window.scrollTo({top: 0, behavior: 'instant'});
+  });
+  window.addEventListener('beforeunload', e => { if (leaveGuard && leaveGuard()) { e.preventDefault(); e.returnValue = ''; } });
+  renderHeader();
+  $('#main').innerHTML = '<div class="loading"><span class="spin"></span>กำลังโหลดข้อมูล…</div>';
+  loadData().then(() => { render(); if (DB.stale === false) {} });
+  if (!DEMO) setInterval(() => { if (!leaveGuard && document.visibilityState === 'visible') loadData(true).then(() => { const r = route(); if (r.path[0] !== 'entry') render(); else renderHeader(); }); }, 5 * 60e3);
+})();
+
+</script>
+</body>
+</html>
